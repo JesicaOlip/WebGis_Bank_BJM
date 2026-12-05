@@ -1,0 +1,87 @@
+/* ===== Tombol ganti tema ===== */
+.tombol-tema { cursor: pointer; font-size: 16px; }
+
+/* Di peta (kontrol Leaflet) */
+.leaflet-bar .tombol-tema {
+    display: block;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    text-decoration: none;
+    background-color: #f8f8f8;
+    border-radius: 0 !important;
+}
+
+/* Di beranda */
+.tombol-tema-halaman {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--warna-garis);
+    background: var(--warna-kartu);
+    color: var(--warna-teks);
+    line-height: 1;
+}
+.tombol-tema.melayang {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 20;
+    box-shadow: var(--bayangan);
+}
+
+/* ===== Mode gelap: peta ===== */
+/* Latar & teks */
+[data-theme="dark"] .leaflet-container { background: var(--warna-latar); }
+[data-theme="dark"] .leaflet-container,
+[data-theme="dark"] .leaflet-container a,
+[data-theme="dark"] .leaflet-container .fa {
+    color: var(--warna-teks) !important;
+}
+
+/* Tombol kontrol (zoom, lokasi, cari, ukur, tema) */
+[data-theme="dark"] .leaflet-control-zoom-in,
+[data-theme="dark"] .leaflet-control-zoom-out,
+[data-theme="dark"] .leaflet-control-locate a,
+[data-theme="dark"] .leaflet-control-search .search-button,
+[data-theme="dark"] .leaflet-control-measure .leaflet-control-measure-interaction,
+[data-theme="dark"] .leaflet-touch .leaflet-control-measure .leaflet-control-measure-toggle,
+[data-theme="dark"] .leaflet-touch .leaflet-control-measure .leaflet-control-measure-toggle:hover,
+[data-theme="dark"] .leaflet-bar .tombol-tema {
+    background-color: var(--warna-kartu) !important;
+    color: var(--warna-teks) !important;
+}
+[data-theme="dark"] .leaflet-bar a:hover {
+    background-color: var(--warna-garis) !important;
+}
+
+/* Panel layer & legenda */
+[data-theme="dark"] .leaflet-control-layers,
+[data-theme="dark"] .leaflet-control-layers-expanded {
+    background-color: var(--warna-kartu) !important;
+    color: var(--warna-teks) !important;
+}
+
+/* Popup */
+[data-theme="dark"] .leaflet-popup-content-wrapper,
+[data-theme="dark"] .leaflet-popup-tip {
+    background: var(--warna-kartu);
+    color: var(--warna-teks);
+}
+
+/* Atribusi */
+[data-theme="dark"] .leaflet-control-attribution {
+    background: rgba(17, 24, 39, 0.8) !important;
+    color: var(--warna-teks-redup);
+}
+[data-theme="dark"] .leaflet-control-attribution a {
+    color: var(--warna-utama) !important;
+}
+
+/* Kotak pencarian */
+[data-theme="dark"] .leaflet-photon input,
+[data-theme="dark"] .photon-autocomplete {
+    background: var(--warna-kartu);
+    color: var(--warna-teks);
+}

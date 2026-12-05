@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Beranda | WebGIS Kantor Bank Banjarmasin</title>
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/beranda.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="nav">
+        <a class="nav-logo" href="#beranda">WebGIS <span>Bank BJM</span></a>
+        <nav class="nav-menu">
+            <a href="#tentang">Tentang</a>
+            <a href="#angka">Dalam Angka</a>
+            <a href="#fitur">Fitur</a>
+            <a href="#tim">Tim</a>
+            <a href="#sumber">Sumber Data</a>
+            <a class="btn btn-kecil" href="index.html">Buka Peta</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="beranda">
+        <div class="hero-isi">
+            <p class="eyebrow">Geoinformatika · Kota Banjarmasin</p>
+            <h1>Peta Sebaran <em>Kantor Bank</em> di Banjarmasin</h1>
+            <p class="hero-sub">Temukan kantor bank di lima kecamatan, bandingkan kepadatannya, dan lihat wilayah yang belum terjangkau layanan perbankan.</p>
+            <div class="hero-aksi">
+                <a class="btn" href="index.html">Masuk ke Peta →</a>
+                <a class="btn btn-garis" href="#tentang">Pelajari lebih lanjut</a>
+            </div>
+        </div>
+    </section>
+
+    <main>
+
+        <!-- Tentang proyek -->
+        <section class="bagian" id="tentang">
+            <h2 class="judul">Tentang Proyek</h2>
+            <p>WebGIS ini memetakan kantor bank umum (KCU, KCP, dan Unit) di lima kecamatan Kota Banjarmasin: Utara, Timur, Selatan, Barat, dan Tengah. Inklusi keuangan belum tentu berarti akses perbankan yang merata, sehingga peta ini menunjukkan sebaran, kepadatan, dan jangkauan layanan kantor bank per kecamatan.</p>
+            <p>Proyek ini dibuat sebagai tugas mata kuliah Geoinformatika.</p>
+        </section>
+
+        <!-- Dalam angka -->
+        <section class="bagian" id="angka">
+            <h2 class="judul">Dalam Angka</h2>
+            <div class="grid grid-4">
+                <div class="kartu angka">
+                    <strong>62</strong>
+                    <span>Kantor bank</span>
+                </div>
+                <div class="kartu angka">
+                    <strong>5</strong>
+                    <span>Kecamatan</span>
+                </div>
+                <div class="kartu angka">
+                    <strong>3</strong>
+                    <span>Kelompok bank</span>
+                </div>
+                <div class="kartu angka">
+                    <strong>2,5 km</strong>
+                    <span>Radius jangkauan</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fitur utama -->
+        <section class="bagian" id="fitur">
+            <h2 class="judul">Fitur Utama</h2>
+            <div class="grid grid-4">
+                <div class="kartu fitur">
+                    <div class="ikon">📍</div>
+                    <h3>Sebaran Kantor Bank</h3>
+                    <p>Titik kantor bank dibedakan menurut kelompok: BUMN, Swasta, dan BPD.</p>
+                </div>
+                <div class="kartu fitur">
+                    <div class="ikon">📊</div>
+                    <h3>Kepadatan per Kecamatan</h3>
+                    <p>Bandingkan jumlah dan kepadatan kantor bank di tiap kecamatan.</p>
+                </div>
+                <div class="kartu fitur">
+                    <div class="ikon">🎯</div>
+                    <h3>Jangkauan 2,5 km</h3>
+                    <p>Lihat area yang terlayani oleh kantor bank dalam radius 2,5 km.</p>
+                </div>
+                <div class="kartu fitur">
+                    <div class="ikon">🗺️</div>
+                    <h3>Wilayah Belum Terlayani</h3>
+                    <p>Temukan area di luar jangkauan layanan sebagai bahan evaluasi akses.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tentang kami -->
+        <section class="bagian" id="tim">
+            <h2 class="judul">Tentang Kami</h2>
+            <dl class="info">
+                <dt>Kelompok</dt>
+                <dd>Kelompok 4</dd>
+                <dt>Anggota</dt>
+                <dd>Farissa (NIM. 2510817120016)<br>Jesica Olivia Putri (NIM. 2510817120018)</dd>
+                <dt>Mata Kuliah</dt>
+                <dd>Geoinformatika</dd>
+                <dt>Dosen Pengampu</dt>
+                <dd>Erika Maulidya S.Kom, M.Kom</dd>
+            </dl>
+        </section>
+
+        <!-- Sumber data & kredit -->
+        <section class="bagian" id="sumber">
+            <h2 class="judul">Sumber Data &amp; Kredit</h2>
+            <ul class="daftar">
+                <li>Lokasi kantor bank dari Google Maps, diverifikasi dengan situs resmi bank dan OJK.</li>
+                <li>Batas wilayah kecamatan dari BPS.</li>
+                <li>Jalan, sungai, dan peta dasar dari © OpenStreetMap contributors.</li>
+                <li>Dibuat dengan QGIS dan Leaflet.</li>
+            </ul>
+        </section>
+
+        <!-- Ajakan masuk peta -->
+        <section class="cta">
+            <a class="btn" href="index.html">Masuk ke Peta →</a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>WebGIS Kantor Bank Banjarmasin · Kelompok 4 · Geoinformatika</p>
+    </footer>
+    <script src="js/features/theme.js"></script>
+</body>
+</html>
