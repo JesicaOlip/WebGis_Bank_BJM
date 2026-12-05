@@ -198,7 +198,7 @@
             white-space: nowrap;
         }
         
-        .css_BatasKecamatan_9 {
+        .css_WilayahKecamatan_0 {
             pointer-events: none!important;
             text-shadow: -2px -2px 0 #ffffff,
                 -2px -1px 0 #ffffff,
@@ -224,4 +224,58 @@
                 2px 0px 0 #ffffff,
                 2px 1px 0 #ffffff,
                 2px 2px 0 #ffffff;
+        }
+        .css_JumlahKantorperKecamatan_1 {
+            pointer-events: none!important;
+            text-shadow: -2px -2px 0 #fafafa,
+                -2px -1px 0 #fafafa,
+                -2px 0px 0 #fafafa,
+                -2px 1px 0 #fafafa,
+                -2px 2px 0 #fafafa,
+                -1px -2px 0 #fafafa,
+                -1px -1px 0 #fafafa,
+                -1px 0px 0 #fafafa,
+                -1px 1px 0 #fafafa,
+                -1px 2px 0 #fafafa,
+                0px -2px 0 #fafafa,
+                0px -1px 0 #fafafa,
+                0px 1px 0 #fafafa,
+                0px 2px 0 #fafafa,
+                1px -2px 0 #fafafa,
+                1px -1px 0 #fafafa,
+                1px 0px 0 #fafafa,
+                1px 1px 0 #fafafa,
+                1px 2px 0 #fafafa,
+                2px -2px 0 #fafafa,
+                2px -1px 0 #fafafa,
+                2px 0px 0 #fafafa,
+                2px 1px 0 #fafafa,
+                2px 2px 0 #fafafa;
+        }
+        .css_KepadatanKantorperKecamatan_2 {
+            pointer-events: none!important;
+            text-shadow: -2px -2px 0 #fafafa,
+                -2px -1px 0 #fafafa,
+                -2px 0px 0 #fafafa,
+                -2px 1px 0 #fafafa,
+                -2px 2px 0 #fafafa,
+                -1px -2px 0 #fafafa,
+                -1px -1px 0 #fafafa,
+                -1px 0px 0 #fafafa,
+                -1px 1px 0 #fafafa,
+                -1px 2px 0 #fafafa,
+                0px -2px 0 #fafafa,
+                0px -1px 0 #fafafa,
+                0px 1px 0 #fafafa,
+                0px 2px 0 #fafafa,
+                1px -2px 0 #fafafa,
+                1px -1px 0 #fafafa,
+                1px 0px 0 #fafafa,
+                1px 1px 0 #fafafa,
+                1px 2px 0 #fafafa,
+                2px -2px 0 #fafafa,
+                2px -1px 0 #fafafa,
+                2px 0px 0 #fafafa,
+                2px 1px 0 #fafafa,
+                2px 2px 0 #fafafa;
         }

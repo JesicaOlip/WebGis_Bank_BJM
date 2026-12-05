@@ -754,3 +754,56 @@ function fnc__specialcol_(values, context) {
 function fnc_project_color(values, context) {
     return false;
 };
+
+
+
+function exp_label_JumlahKantorperKecamatan_1_eval_expression(context) {
+    // kecamata || '\n' || JM_TOTAL || ' kantor'
+
+    var feature = context.feature;
+    
+    if (feature.properties) {
+        return (((feature.properties['kecamata']  + '\n') + feature.properties['JM_TOTAL'] ) + ' kantor');
+    } else {
+        return (((feature['kecamata']  + '\n') + feature['JM_TOTAL'] ) + ' kantor');
+    }
+}
+
+
+function exp_label_KepadatanKantorperKecamatan_2_eval_expression(context) {
+    // kecamata || '\n' || format_number(KPDT_KM2, 2, 'id', FALSE, FALSE) || ' kantor/km²'
+
+    var feature = context.feature;
+    
+    if (feature.properties) {
+        return (((feature.properties['kecamata']  + '\n') + fnc_format_number([feature.properties['KPDT_KM2'] ,2,'id',False,False], context)) + ' kantor/km²');
+    } else {
+        return (((feature['kecamata']  + '\n') + fnc_format_number([feature['KPDT_KM2'] ,2,'id',False,False], context)) + ' kantor/km²');
+    }
+}
+
+
+function exp_label_JumlahKantorperKecamatan_1_eval_expression(context) {
+    // kecamata || '\n' || JM_TOTAL || ' kantor'
+
+    var feature = context.feature;
+    
+    if (feature.properties) {
+        return (((feature.properties['kecamata']  + '\n') + feature.properties['JM_TOTAL'] ) + ' kantor');
+    } else {
+        return (((feature['kecamata']  + '\n') + feature['JM_TOTAL'] ) + ' kantor');
+    }
+}
+
+
+function exp_label_KepadatanKantorperKecamatan_2_eval_expression(context) {
+    // kecamata || '\n' || format_number(KPDT_KM2, 2, 'id', FALSE, FALSE) || ' kantor/km²'
+
+    var feature = context.feature;
+    
+    if (feature.properties) {
+        return (((feature.properties['kecamata']  + '\n') + fnc_format_number([feature.properties['KPDT_KM2'] ,2,'id',False,False], context)) + ' kantor/km²');
+    } else {
+        return (((feature['kecamata']  + '\n') + fnc_format_number([feature['KPDT_KM2'] ,2,'id',False,False], context)) + ' kantor/km²');
+    }
+}
