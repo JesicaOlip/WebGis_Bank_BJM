@@ -1,0 +1,9 @@
+/* Tampilan kustom peta (menimpa qgis2web.css) */
+
+/* Peta layar penuh */
+html, body, #map {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+}
