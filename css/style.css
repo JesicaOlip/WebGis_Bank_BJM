@@ -156,3 +156,65 @@ body { font-family: var(--font-isi); }
         max-width: 70vw;
     }
 }
+
+/* ===== Legenda (fitur #9) ===== */
+.legenda {
+    background: var(--warna-kartu);
+    color: var(--warna-teks);
+    border-radius: var(--radius);
+    font-family: var(--font-isi);
+    font-size: 12px;
+    max-width: 250px;
+    overflow: hidden;
+}
+.legenda-kepala {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 8px 12px;
+    border: 0;
+    cursor: pointer;
+    background: var(--warna-utama);
+    color: var(--warna-kartu);
+    font-family: var(--font-judul);
+    font-size: 14px;
+    font-weight: 700;
+}
+.legenda-panah { transition: transform .2s; }
+.legenda.tertutup .legenda-panah { transform: rotate(-90deg); }
+.legenda.tertutup .legenda-isi { display: none; }
+.legenda-isi {
+    max-height: 40vh;
+    overflow-y: auto;
+    padding: 8px 12px;
+}
+.legenda-bagian + .legenda-bagian {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--warna-garis);
+}
+.legenda-judul {
+    margin-bottom: 4px;
+    font-weight: 600;
+    color: var(--warna-utama);
+}
+.legenda-baris {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 3px 0;
+}
+.legenda-baris img { max-width: 28px; max-height: 28px; height: auto; }
+.legenda-kosong { color: var(--warna-teks-redup); }
+
+/* Panel layer: sembunyikan gambar legenda lama (sudah pindah ke kotak Legenda).
+   Hapus dua baris ini kalau mau legenda di panel layer tetap tampil. */
+.leaflet-control-layers-list img,
+.leaflet-control-layers-list table { display: none; }
+
+@media (max-width: 720px) {
+    .legenda { max-width: 70vw; }
+    .legenda-isi { max-height: 35vh; }
+}
