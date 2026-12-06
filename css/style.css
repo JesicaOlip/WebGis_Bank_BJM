@@ -103,7 +103,56 @@ body { font-family: var(--font-isi); }
     color: var(--warna-utama-terang) !important;
 }
 
-/* ===== Tampilan HP (fitur #4, ditambah nanti) ===== */
+/* ===== Tampilan HP (fitur #4) ===== */
+
+/* Hilangkan kilatan biru saat disentuh */
+.leaflet-container { -webkit-tap-highlight-color: transparent; }
+
+/* Gambar di popup selalu muat di layar (dipakai fitur foto nanti) */
+.leaflet-popup-content img { max-width: 100%; height: auto; }
+
 @media (max-width: 720px) {
-    .leaflet-container::before { display: none; }
+
+    /* Judul: dipendekkan supaya tidak menabrak tombol kiri dan kanan */
+    .leaflet-container::before {
+        content: "WebGIS Bank BJM";
+        top: 10px;
+        padding: 6px 14px;
+        font-size: 13px;
+    }
+
+    /* Jarak kontrol dari tepi layar */
+    .leaflet-top .leaflet-control    { margin-top: 8px; }
+    .leaflet-left .leaflet-control   { margin-left: 8px; }
+    .leaflet-right .leaflet-control  { margin-right: 8px; }
+    .leaflet-bottom .leaflet-control { margin-bottom: 8px; }
+
+    /* Kotak pencarian tidak melebihi layar */
+    .leaflet-control-search { max-width: calc(100vw - 70px); }
+    .leaflet-control-search input { max-width: 55vw; }
+
+    /* Panel layer: tidak melebar, bisa digulir */
+    .leaflet-control-layers { max-width: 80vw; font-size: 12px; }
+    .leaflet-control-layers-list {
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+
+    /* Popup lebih kecil */
+    .leaflet-popup-content-wrapper { max-width: 85vw; }
+    .leaflet-popup-content {
+        font-size: 13px;
+        max-width: 75vw;
+    }
+    .leaflet-popup-content th,
+    .leaflet-popup-content td { min-width: 60px; }
+
+    /* Label kecamatan lebih kecil supaya tidak saling tumpuk */
+    .leaflet-tooltip div { font-size: 7pt !important; }
+
+    /* Atribusi lebih kecil */
+    .leaflet-control-attribution {
+        font-size: 9px;
+        max-width: 70vw;
+    }
 }

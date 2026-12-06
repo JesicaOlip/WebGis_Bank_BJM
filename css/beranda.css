@@ -173,3 +173,14 @@ section[id] { scroll-margin-top: 70px; }
     .info { grid-template-columns: 1fr; gap: 4px; }
     .info dd { margin-bottom: 10px; }
 }
+
+/* ===== Tampilan HP (fitur #4) ===== */
+@media (max-width: 720px) {
+    .nav { padding: 10px 5%; }
+    .hero { min-height: 70vh; padding: 48px 6%; }
+    .hero-sub { font-size: 15px; }
+    .hero-aksi .btn { width: 100%; text-align: center; }
+    .bagian { padding-top: 40px; }
+    .judul { font-size: 26px; }
+    .angka strong { font-size: 32px; }
+}
