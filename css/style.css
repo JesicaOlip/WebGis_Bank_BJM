@@ -1,9 +1,109 @@
-/* Tampilan kustom peta (menimpa qgis2web.css) */
-
-/* Peta layar penuh */
+/* ===== Dasar halaman peta ===== */
 html, body, #map {
     width: 100%;
     height: 100%;
     padding: 0;
     margin: 0;
+}
+body { font-family: var(--font-isi); }
+
+/* ===== Latar, font & warna teks peta ===== */
+.leaflet-container {
+    background: var(--warna-latar);
+    font-family: var(--font-isi);
+}
+.fa, .leaflet-container, a {
+    color: var(--warna-teks) !important;
+}
+
+/* ===== Judul web di atas peta ===== */
+.leaflet-container::before {
+    content: "WebGIS Kantor Bank Banjarmasin";
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    padding: 8px 20px;
+    background: var(--warna-utama);
+    color: var(--warna-kartu);
+    font-family: var(--font-judul);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    white-space: nowrap;
+    border-radius: 999px;
+    box-shadow: var(--bayangan);
+    pointer-events: none;
+}
+
+/* ===== Tombol kontrol (zoom, lokasi, cari) ===== */
+.leaflet-control-zoom-in, .leaflet-control-zoom-out,
+.leaflet-control-locate a,
+.leaflet-touch .leaflet-control-geocoder-icon,
+.leaflet-control-search .search-button {
+    background-color: var(--warna-kartu) !important;
+    color: var(--warna-teks) !important;
+}
+.leaflet-bar a:hover,
+.leaflet-control-locate a:hover {
+    background-color: var(--warna-garis) !important;
+}
+
+/* ===== Bayangan, sudut & border kontrol ===== */
+.leaflet-control {
+    box-shadow: var(--bayangan) !important;
+    border-radius: var(--radius);
+}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar,
+.leaflet-control-search,
+.leaflet-control-measure {
+    border: 2px solid var(--warna-kartu) !important;
+}
+.leaflet-bar {
+    border-radius: var(--radius) !important;
+    overflow: hidden;
+}
+
+/* ===== Panel layer ===== */
+.leaflet-control-layers {
+    background-color: var(--warna-kartu) !important;
+    color: var(--warna-teks) !important;
+    border-radius: var(--radius) !important;
+    font-family: var(--font-isi);
+    font-size: 13px;
+}
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle::after {
+    color: var(--warna-teks) !important;
+}
+.leaflet-control-layers-expanded .leaflet-control-layers-list::before {
+    content: "Layer Peta";
+    display: block;
+    margin: 4px 4px 8px;
+    padding-bottom: 6px;
+    font-family: var(--font-judul);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--warna-utama);
+    border-bottom: 2px solid var(--warna-aksen);
+}
+
+/* ===== Label peta (nama kecamatan, jumlah, kepadatan) ===== */
+.leaflet-tooltip div {
+    font-family: var(--font-isi) !important;
+}
+
+/* ===== Atribusi ===== */
+.leaflet-control-attribution {
+    font-family: var(--font-isi);
+    font-size: 11px;
+}
+.leaflet-control-attribution a {
+    color: var(--warna-utama-terang) !important;
+}
+
+/* ===== Tampilan HP (fitur #4, ditambah nanti) ===== */
+@media (max-width: 720px) {
+    .leaflet-container::before { display: none; }
 }
