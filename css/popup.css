@@ -1,0 +1,95 @@
+/* ===== Popup kartu (fitur #11 & #12) ===== */
+
+/* Bungkus popup */
+.popup-kartu .leaflet-popup-content-wrapper {
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--warna-kartu);
+    color: var(--warna-teks);
+    box-shadow: var(--bayangan);
+}
+.popup-kartu .leaflet-popup-tip { background: var(--warna-kartu); }
+.popup-kartu .leaflet-popup-content {
+    margin: 0;
+    font-family: var(--font-isi);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Tombol tutup (x) */
+.popup-kartu a.leaflet-popup-close-button {
+    top: 8px;
+    right: 8px;
+    color: var(--warna-kartu) !important;
+}
+
+/* Kepala kartu */
+.pk-kepala {
+    padding: 12px 38px 12px 14px;
+    background: var(--warna-utama);
+    color: var(--warna-kartu);
+}
+.pk-kepala h3 {
+    margin: 3px 0 0;
+    font-family: var(--font-judul);
+    font-size: 16px;
+    line-height: 1.3;
+    color: inherit;
+}
+.pk-kelompok {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: .9;
+}
+
+/* Titik warna kelompok bank */
+.pk-titik {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--warna-kartu);
+}
+.pk-bumn   { background: var(--warna-bumn); }
+.pk-swasta { background: var(--warna-swasta); }
+.pk-bpd    { background: var(--warna-bpd); }
+
+/* Isi kartu */
+.pk-isi { padding: 8px 14px 14px; }
+.pk-baris {
+    display: grid;
+    grid-template-columns: 105px 1fr;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--warna-garis);
+}
+.pk-baris span { color: var(--warna-teks-redup); }
+.pk-baris b {
+    font-weight: 500;
+    color: var(--warna-teks);
+    word-break: break-word;
+}
+
+/* Tombol Google Maps */
+.leaflet-popup-content a.pk-tombol {
+    display: block;
+    margin-top: 12px;
+    padding: 9px 12px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    background: var(--warna-aksen);
+    color: #1f2937 !important;
+    border-radius: var(--radius);
+}
+.leaflet-popup-content a.pk-tombol:hover { filter: brightness(1.08); }
+
+/* HP */
+@media (max-width: 720px) {
+    .pk-baris { grid-template-columns: 90px 1fr; }
+}
