@@ -1,0 +1,111 @@
+.wgf-card { margin: 12px 12px 0; padding: 12px 12px 14px; border: 1px solid var(--f-line); border-radius: var(--f-radius); background: var(--f-surface); }
+.wgf-card:last-child { margin-bottom: 14px; }
+.wgf-card h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--f-primary); }
+.wgf-card h3 > i { color: var(--f-accent); font-size: 13px; }
+.wgf-help { margin: 0 0 10px; font-size: 12px; color: var(--f-text2); }
+.wgf-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.wgf-acts .wgf-btn { min-height: 36px; padding: 6px 12px; font-size: 12.5px; }
+.wgf-btn.is-on { background: var(--f-on); border-color: var(--f-accent); color: var(--f-primary); }
+.wgf-btn--primary.is-on { background: var(--f-primary); color: var(--f-surface); box-shadow: 0 0 0 3px color-mix(in srgb, var(--f-accent) 30%, transparent); }
+
+.wgf-note { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--f-bg); color: var(--f-text2); font-size: 12px; }
+.wgf-note--warn { background: color-mix(in srgb, var(--f-mid) 14%, var(--f-surface)); color: var(--f-text); border: 1px solid color-mix(in srgb, var(--f-mid) 45%, var(--f-line)); }
+.wgf-note i { margin-right: 4px; }
+.wgf-scope { margin: 8px 0 0; font-size: 11.5px; color: var(--f-text2); }
+.wgf-more { margin: 4px 0 0; font-size: 12px; color: var(--f-text2); text-align: center; }
+
+/* lokasi / titik yang dicek */
+.wgf-origin { display: flex; align-items: flex-start; gap: 10px; margin-top: 10px; padding: 8px 10px; border-radius: 10px; background: var(--f-bg); }
+.wgf-origin > i { color: var(--f-accent); margin-top: 3px; }
+.wgf-origin b { display: block; font-weight: 600; }
+.wgf-origin small { display: block; color: var(--f-text2); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+
+/* baris kantor bank */
+.wgf-blist { margin-top: 8px; display: flex; flex-direction: column; gap: 2px; }
+.wgf-brow { display: flex; align-items: center; gap: 8px; padding: 7px 4px 7px 6px; border-radius: 10px; }
+.wgf-brow:hover { background: var(--f-hover); }
+.wgf-brow.is-route { background: var(--f-on); }
+.wgf-brow-rank { flex: none; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--f-primary); color: var(--f-surface); font-size: 11.5px; font-weight: 600; }
+.wgf-brow-main { flex: 1; min-width: 0; display: block; }
+.wgf-brow-main b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; font-weight: 500; overflow: hidden; line-height: 1.3; word-break: break-word; }
+.wgf-brow-main small { display: block; font-size: 11.5px; color: var(--f-text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wgf-brow-d { flex: none; font-weight: 600; font-size: 12.5px; color: var(--f-primary); font-variant-numeric: tabular-nums; }
+.wgf-brow-a { flex: none; display: inline-flex; gap: 4px; }
+.wgf-mini { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--f-line); background: var(--f-surface); color: var(--f-text2); font-size: 12px; }
+.wgf-mini:hover { background: var(--f-hover); color: var(--f-accent); border-color: var(--f-accent); }
+.wgf-mini--route { color: var(--f-accent); }
+
+/* rute */
+.wgf-routebox { margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--f-accent); background: var(--f-on); }
+.wgf-routebox[hidden] { display: none; }
+.wgf-route-h { display: flex; align-items: center; gap: 8px; color: var(--f-primary); }
+.wgf-route-h i { color: var(--f-accent); }
+.wgf-route-h b { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.wgf-route-n { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 8px 0 6px; }
+.wgf-route-n div { background: var(--f-surface); border-radius: 8px; padding: 6px 10px; }
+.wgf-route-n b { display: block; font-size: 16px; font-weight: 600; color: var(--f-primary); }
+.wgf-route-n span { font-size: 11px; color: var(--f-text2); }
+
+/* status jangkauan */
+.wgf-status { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid; }
+.wgf-status > i { font-size: 24px; flex: none; }
+.wgf-status b { display: block; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.wgf-status small { display: block; font-size: 12px; color: var(--f-text); opacity: .85; }
+.wgf-status--ok { border-color: var(--f-good); background: color-mix(in srgb, var(--f-good) 13%, var(--f-surface)); }
+.wgf-status--ok > i, .wgf-status--ok b { color: var(--f-good); }
+.wgf-status--no { border-color: var(--f-low); background: color-mix(in srgb, var(--f-low) 12%, var(--f-surface)); }
+.wgf-status--no > i, .wgf-status--no b { color: var(--f-low); }
+.wgf-cmix { margin-top: 10px; }
+.wgf-layerrow { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--f-line); }
+.wgf-layerlink { font-weight: 500; text-decoration: none; }
+.wgf-layerlink i { margin-right: 2px; }
+
+/* ---- penanda di peta (di luar .wgf, jadi tidak pakai --f-*) ------------- */
+.wgf-me { background: transparent; }
+.wgf-me span {
+    display: block; width: 100%; height: 100%; border-radius: 50%;
+    background: var(--warna-aksen, #0072b2); border: 3px solid #fff;
+    box-shadow: 0 0 0 0 rgba(0, 114, 178, .55), 0 2px 6px rgba(0, 0, 0, .4);
+    animation: wgf-me 2s ease-out infinite;
+}
+@keyframes wgf-me { 0% { box-shadow: 0 0 0 0 rgba(0, 114, 178, .5), 0 2px 6px rgba(0, 0, 0, .4); } 100% { box-shadow: 0 0 0 16px rgba(0, 114, 178, 0), 0 2px 6px rgba(0, 0, 0, .4); } }
+.wgf-pin { background: transparent; text-align: center; }
+.wgf-pin i { font-size: 40px; line-height: 44px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .45)); -webkit-text-stroke: 1.5px #fff; paint-order: stroke fill; }
+.wgf-pin--ok i { color: #2e7d32; }
+.wgf-pin--no i { color: #c2410c; }
+
+/* ---- grafik + ranking ----------------------------------------------------- */
+.wgf-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; margin: 8px 0 10px; padding: 3px; border-radius: 999px; background: var(--f-bg); border: 1px solid var(--f-line); }
+.wgf-seg-b { min-height: 30px; padding: 3px 8px; border: 0; border-radius: 999px; background: transparent; color: var(--f-text2); font-size: 12px; font-weight: 500; }
+.wgf-seg-b:hover { color: var(--f-text); }
+.wgf-seg-b[aria-pressed="true"] { background: var(--f-surface); color: var(--f-primary); font-weight: 600; box-shadow: 0 1px 4px var(--f-shadow); }
+.wgf-charthost { min-height: 40px; }
+.wgf-chartbox { position: relative; height: 250px; }
+.wgf-rank { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.wgf-rk { width: 100%; display: flex; align-items: center; gap: 10px; padding: 6px 6px; border: 0; border-radius: 10px; background: none; text-align: left; }
+.wgf-rk:hover { background: var(--f-hover); }
+.wgf-rk.is-cur { background: var(--f-on); box-shadow: inset 3px 0 0 var(--f-accent); }
+.wgf-rk-n { flex: none; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 12px; font-weight: 600; background: var(--f-bg); color: var(--f-text2); border: 1px solid var(--f-line); }
+.wgf-rk-n--1 { background: #e5b400; color: #2a2100; border-color: #e5b400; }
+.wgf-rk-n--2 { background: #b9c2cc; color: #1f2933; border-color: #b9c2cc; }
+.wgf-rk-n--3 { background: #c98a4b; color: #2a1600; border-color: #c98a4b; }
+.wgf-rk-main { flex: 1; min-width: 0; display: block; }
+.wgf-rk-name { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.wgf-rk-name b { font-weight: 500; }
+.wgf-rk-name small { color: var(--f-text2); font-size: 11px; }
+.wgf-rk-bar { display: block; height: 6px; margin-top: 4px; border-radius: 3px; background: var(--f-line); overflow: hidden; }
+.wgf-rk-bar i { display: block; height: 100%; border-radius: 3px; background: var(--f-accent); transition: width .3s ease; }
+.wgf-rk-v { flex: none; min-width: 64px; text-align: right; }
+.wgf-rk-v b { display: block; font-weight: 600; color: var(--f-primary); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.wgf-rk-v small { display: block; font-size: 10.5px; color: var(--f-text2); }
+.wgf-insight { margin: 8px 0 0; font-size: 12px; color: var(--f-text2); }
+.wgf-insight b { color: var(--f-text); font-weight: 600; }
+.wgf-insight:empty { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .wgf-me span { animation: none; }
+    .wgf-rk-bar i { transition: none; }
+}
+@media (max-width: 720px) {
+    .wgf-chartbox { height: 220px; }
+}
