@@ -218,3 +218,19 @@ body { font-family: var(--font-isi); }
     .legenda { max-width: 70vw; }
     .legenda-isi { max-height: 35vh; }
 }
+
+/* ===== Tombol reset tampilan (fitur #22) ===== */
+.leaflet-bar a.tombol-reset {
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+    background-color: var(--warna-kartu) !important;
+    color: var(--warna-teks) !important;
+}
+.leaflet-bar a.tombol-reset:hover {
+    background-color: var(--warna-garis) !important;
+}
