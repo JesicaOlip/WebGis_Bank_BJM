@@ -238,10 +238,21 @@
         W.quick.refresh();
     }
 
-    // ----- Legenda: kotak legenda lama dipindahkan ke tab Info -----
+    // ----- Legenda: jendela sendiri di bawah panel Informasi -----
+    var jendelaLeg = h('aside', { 'class': 'wgf-legenda', 'aria-label': 'Legenda peta' });
+    L.DomEvent.disableClickPropagation(jendelaLeg);
+    L.DomEvent.disableScrollPropagation(jendelaLeg);
+    mapEl.appendChild(h('div', { 'class': 'wgf wgf-kolom' }, [root, jendelaLeg]));
+    secLeg.remove();
+
     var kotakLegenda = document.querySelector('.legenda');
-    if (kotakLegenda) secLeg.appendChild(kotakLegenda);
-    else secLeg.appendChild(h('p', { 'class': 'pkn-kosong', text: 'Legenda belum tersedia.' }));
+    if (kotakLegenda) {
+        var kepalaLeg = kotakLegenda.querySelector('.legenda-kepala');
+        kepalaLeg.insertBefore(icon('list'), kepalaLeg.firstChild);
+        jendelaLeg.appendChild(kotakLegenda);
+    } else {
+        jendelaLeg.remove();
+    }
 
     // ----- Tombol cepat "Info" di bawah peta -----
     W.quick.add({

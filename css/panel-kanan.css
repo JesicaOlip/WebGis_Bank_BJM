@@ -149,3 +149,52 @@
     flex: none;
     overflow: visible;
 }
+
+/* ===== Legenda jadi jendela terpisah ===== */
+.wgf-kolom {
+    position: absolute; z-index: 1100;
+    top: 12px; right: 12px; bottom: 30px;
+    width: var(--pk-w); max-width: calc(100% - 24px);
+    display: flex; flex-direction: column; gap: 10px;
+    pointer-events: none;
+}
+.wgf-kolom > * { pointer-events: auto; }
+.wgf-kolom .wgf-kanan {
+    position: relative; top: auto; right: auto; bottom: auto;
+    width: auto; max-width: none;
+    flex: 1 1 0; min-height: 0;
+}
+.wgf-legenda {
+    flex: 0 1 auto; min-height: 0; max-height: 34%; margin-top: auto;
+    display: flex; flex-direction: column; overflow: hidden;
+    background: var(--f-surface); border: 1px solid var(--f-line);
+    border-radius: 16px; box-shadow: 0 8px 28px var(--f-shadow);
+}
+.wgf-legenda .legenda.leaflet-control {
+    float: none; margin: 0; min-height: 0; width: 100%; max-width: none;
+    display: flex; flex-direction: column;
+    border-radius: 0; box-shadow: none !important;
+}
+.wgf-legenda .legenda-kepala {
+    flex: none; justify-content: flex-start; gap: 10px; padding: 12px 14px;
+    background: var(--f-surface); color: var(--f-primary);
+    font-family: var(--f-font); font-size: 15px;
+}
+.wgf-legenda .legenda-kepala i { color: var(--f-accent); }
+.wgf-legenda .legenda-panah { margin-left: auto; }
+.wgf-legenda .legenda-isi {
+    flex: 1 1 auto; min-height: 0; max-height: none;
+    padding: 6px 14px 12px; border-top: 1px solid var(--f-line);
+}
+.wgf-legenda .legenda-bagian + .legenda-bagian { margin-top: 4px; padding-top: 4px; }
+@media (min-width: 721px) {
+    body:not(.wgf-kanan-open) .wgf-legenda { margin-bottom: 54px; }
+}
+@media (max-width: 720px) {
+    .wgf-kolom { top: 0; right: 0; bottom: 0; left: 0; width: auto; max-width: none; gap: 0; }
+    .wgf-kolom .wgf-kanan { flex: 0 0 var(--f-sheet); margin-top: auto; }
+    .wgf-legenda {
+        order: -1; align-self: flex-end; margin: 10px 10px 0 0;
+        min-width: 150px; max-width: 70%; max-height: 28%; border-radius: 12px;
+    }
+}
