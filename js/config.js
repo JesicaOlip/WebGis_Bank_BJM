@@ -28,9 +28,46 @@ window.CONFIG = {
     // Tampilan heatmap (radius & blur dalam piksel; naikkan kalau terlalu tipis)
     heatmap: { radius: 25, blur: 20, max: 1 },
 
-    // Basemap: 0 = poligon transparan penuh, 1 = buram penuh
-    basemap: { transparansiPoligon: 0.55 }
-};
+        // Basemap: 0 = poligon transparan penuh, 1 = buram penuh
+    basemap: { transparansiPoligon: 0.55 },     // GANTI: tambahkan koma di ujung baris ini
+
+    // TAMBAH: Efek bayangan / volume wilayah kecamatan
+    bayangan: {
+        aktif: true,        // false = matikan efek bayangan
+        warna: '#1e3a5f',   // warna bayangan (biru tua, cocok dengan tema)
+        opacity: 0.45,      // 0 = hilang, 1 = pekat
+        offsetX: 3,         // geser ke kanan (px). Negatif = ke kiri
+        offsetY: 8,         // geser ke bawah (px). Negatif = ke atas
+        blur: 1.5,          // kehalusan tepi bayangan (px), 0 = tajam
+        tebalSisi: 4,        // tebal "sisi" poligon biar kelihatan 3D (px)
+        sembunyiDenganBasemap: true
+    },
+    // TAMBAH (Tahap 2): warna kecamatan lebih pucat saat TANPA peta dasar
+    kecamatanWarna: {
+        aktif: true,
+        opacityTanpaBasemap: 0.6,      // 1 = warna asli (pekat), 0.4 = sangat pucat
+        latarCadangan: '#e4eaf2'       // warna latar peta kalau gagal terbaca otomatis
+    },
+
+    // TAMBAH (Tahap 3): label nama kecamatan saat kursor menyentuh
+    kecamatanHover: {
+        aktif: true,
+        awalan: 'Kec.',                // teks di depan nama
+        tampilJumlahKantor: true,      // baris kecil "xx kantor bank"
+        jeda: 40                       // jeda pengecekan (ms), naikkan kalau terasa berat
+    },
+    
+    kecamatanSorot: {
+        redupOpacity: 0.7,              // seberapa redup area sekitar (0 = tidak redup, 1 = tertutup penuh)
+        warnaRedup: 'auto',             // 'auto' = ikut warna latar peta. Mau gelap seperti dulu: '#071b2e'
+        sinar: true,                    // false = garis tepi biasa tanpa cahaya
+        denyut: true,                   // false = sinar diam, tidak berdenyut
+        tebalGaris: 3.5,                // tebal garis inti kecamatan terpilih (px)
+        zoomKlikMaks: 18,               // zoom paling dekat lewat klik beruntun. Setelah ini, klik = kembali ke awal
+        langkahZoom: 2,                 // tiap klik zoom naik berapa level (1 = pelan, 2 = cepat)
+        matikanZoomDobelKlik: true      // true = zoom dobel-klik bawaan Leaflet dimatikan (bentrok dengan klik beruntun)
+    }
+};                                              // ini penutup CONFIG yang sudah ada, jangan dobel
 
 // ----- Terapkan layer awal (hanya di halaman peta) -----
 (function () {

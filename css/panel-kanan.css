@@ -1,0 +1,151 @@
+/* ===== Panel kanan (Tahap 3) ===== */
+
+:root { --pk-w: 344px; }   /* EDIT: lebar panel kanan (kalau diubah, ubah juga LEBAR_TOTAL di panel-kanan.js = lebar + 12) */
+
+/* Popup melayang titik bank & kartu kecamatan lama disembunyikan: isinya pindah ke panel kanan.
+   EDIT: hapus dua aturan ini kalau mau popup/kartu lama muncul lagi */
+.popup-bank { display: none !important; }
+.wgf-kecbox { display: none !important; }
+
+/* ---- Panel ---- */
+.wgf-kanan {
+    position: absolute;
+    z-index: 1100;
+    top: 12px; right: 12px; bottom: 30px;      /* EDIT: bottom 30px menyisakan ruang untuk tulisan atribusi peta */
+    width: var(--pk-w);
+    max-width: calc(100% - 24px);
+    display: flex;
+    flex-direction: column;
+    background: var(--f-surface);
+    border: 1px solid var(--f-line);
+    border-radius: 16px;
+    box-shadow: 0 8px 28px var(--f-shadow);
+    overflow: hidden;
+    transform: translateX(calc(100% + 24px));
+    visibility: hidden;
+    transition: transform .26s ease, visibility 0s linear .26s;
+}
+.wgf-kanan.is-open { transform: none; visibility: visible; transition: transform .26s ease; }
+.pkn-sec { padding: 12px 14px 14px; border-top: 1px solid var(--f-line); }
+.pkn-sec { padding: 12px 14px 14px; border-top: 1px solid var(--f-line); }
+.pkn-sec--leg { padding: 0; }
+
+/* Judul tiap bagian */
+.pkn-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; min-height: 30px; }
+.pkn-h-t {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--f-primary);
+}
+.pkn-h-t i { color: var(--f-accent); }
+.pkn-kosong { text-align: center; padding: 12px 6px 4px; color: var(--f-text2); }
+.pkn-kosong i { font-size: 22px; opacity: .6; }
+.pkn-kosong p { margin: 8px 0 0; font-size: 12.5px; }
+
+/* ---- Bagian 1: kartu titik bank ---- */
+.pkn-kartu {
+    border: 1px solid var(--f-line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--f-surface);
+    font-size: 13px;
+    line-height: 1.5;
+}
+.wgf-kanan .pk-kepala { background: var(--f-on); color: var(--f-primary); padding: 10px 14px; }   /* EDIT: warna kepala kartu */
+.wgf-kanan .pk-kepala h3 { font-size: 15px; }
+.wgf-kanan .pk-kelompok { color: var(--f-text2); opacity: 1; }
+.wgf-kanan .pk-titik { border-color: var(--f-surface); }
+.wgf-kanan .pk-isi { padding: 6px 12px 12px; }
+.wgf-kanan .pk-baris { grid-template-columns: 88px 1fr; }
+.wgf-kanan a.pk-tombol {
+    display: block;
+    margin-top: 12px;
+    padding: 9px 12px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    background: var(--warna-aksen);
+    color: #1f2937 !important;
+    border-radius: var(--radius);
+}
+.wgf-kanan a.pk-tombol:hover { filter: brightness(1.08); }
+
+/* ---- Bagian 2: info kecamatan ---- */
+.pkn-kec-nama { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.25; color: var(--f-primary); }
+.pkn-kec-sub { margin: 2px 0 10px; font-size: 11.5px; color: var(--f-text2); }
+.pkn-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+.pkn-g div { background: var(--f-bg); border-radius: 10px; padding: 6px 8px; text-align: center; }
+.pkn-g b { display: block; font-size: 17px; line-height: 1.2; color: var(--f-primary); }
+.pkn-g span { font-size: 11px; color: var(--f-text2); }
+.pkn-total { padding: 10px 12px; border-radius: 12px; background: var(--f-primary); color: var(--f-surface); }
+.pkn-total-r { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.pkn-total small { display: block; font-size: 11px; opacity: .85; }
+.pkn-total-n { display: block; font-size: 24px; line-height: 1.1; }
+.pkn-persen { text-align: right; font-size: 16px; font-weight: 700; color: var(--f-accent); }
+.pkn-persen small { color: var(--f-surface); font-weight: 400; }
+.pkn-bar { height: 6px; margin-top: 8px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--f-surface) 28%, transparent); }
+.pkn-bar i { display: block; height: 100%; border-radius: 3px; background: var(--f-accent); }
+.pkn-mix { margin-top: 10px; }
+.pkn-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.pkn-acts .wgf-btn { min-height: 34px; padding: 5px 12px; font-size: 12.5px; }
+
+/* ---- Bagian 3: legenda (kotak legenda lama dipindah ke sini) ---- */
+.wgf-kanan .legenda.leaflet-control {
+    box-shadow: none !important;
+    border-radius: 0;
+    max-width: none;
+    width: 100%;
+    background: var(--f-surface);
+}
+.wgf-kanan .legenda-kepala {
+    background: var(--f-surface);
+    color: var(--f-primary);
+    padding: 12px 14px 8px;
+    font-family: var(--f-font);
+    font-size: 11.5px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+.wgf-kanan .legenda-isi { max-height: none; padding: 0 14px 14px; }
+
+/* ---- Tombol cepat ikut bergeser kalau panel kanan terbuka (laptop) ---- */
+@media (min-width: 721px) {
+    body.wgf-kanan-open .wgf-quick {
+        left: calc(50% - (var(--pk-w) + 12px) / 2);
+        max-width: calc(100% - var(--pk-w) - 48px);
+    }
+    body.wgf-sb-open.wgf-kanan-open .wgf-quick {
+        left: calc(50% + (var(--f-sb-w) - var(--pk-w)) / 2);
+        max-width: calc(100% - var(--f-sb-w) - var(--pk-w) - 72px);
+    }
+}
+
+/* ---- HP: panel kanan jadi lembar bawah ---- */
+@media (max-width: 720px) {
+    .wgf-kanan {
+        top: auto; left: 0; right: 0; bottom: 0;
+        width: auto; max-width: none;
+        height: var(--f-sheet);
+        border-radius: 18px 18px 0 0;
+        border-width: 1px 0 0;
+        transform: translateY(105%);
+    }
+    .wgf-kanan.is-open { transform: none; }
+    body.wgf-kanan-open .wgf-quick { bottom: calc(var(--f-sheet) + 8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .wgf-kanan { transition: none !important; }
+}
+
+/* ===== Tab panel kanan (Tahap 3B) ===== */
+.pkn-tabs { flex: none; }
+.pkn-pane[hidden] { display: none; }
+.pkn-pane > .pkn-sec:first-child { border-top: 0; }
+
+/* Panel Analisis & Grafik yang dipindah dari panel kiri: selalu tampil di dalam tab-nya sendiri
+   (jangan hapus: tanpa ini isinya ikut tersembunyi saat tab panel kiri berganti) */
+.pkn-pane > .wgf-panel {
+    display: block !important;
+    flex: none;
+    overflow: visible;
+}

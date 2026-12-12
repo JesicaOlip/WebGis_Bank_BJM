@@ -2,9 +2,28 @@ var obj2 = {};
 var obj3 = {};
 
  // Inisialisasi peta & zoom awal ke Banjarmasin
-        var map = L.map('map', {
-            zoomControl:false, maxZoom:19, minZoom:1
-        }).fitBounds([[-3.4596243827055106,114.5510606957152],[-3.3186439655088087,114.72518824910534]]);
+    var map = L.map('map', {
+        zoomControl:false, maxZoom:19, minZoom:1,
+        rotate: true,
+        bearing: 0,
+        rotateControl: false,
+   }).fitBounds([[-3.4596243827055106,114.5510606957152],[-3.3186439655088087,114.72518824910534]]);
+   
+   if (map.shiftKeyRotate && map.shiftKeyRotate.disable) map.shiftKeyRotate.disable();
+   if (map.touchRotate && map.touchRotate.disable) map.touchRotate.disable();
+
+    // Pane buatan sendiri harus masuk ke rotatePane supaya ikut berputar.
+    (function () {
+        if (!map.getPane('rotatePane')) {
+            console.warn('rotatePane tidak ditemukan, plugin leaflet-rotate belum aktif');
+            return;
+        }
+        var asli = map.createPane;
+        map.createPane = function (nama, kontainer) {
+            return asli.call(this, nama, kontainer || this.getPane('rotatePane'));
+        };
+    })();
+    
         // Sinkronisasi posisi peta dengan URL
         var hash = new L.Hash(map);
         // Atribusi peta

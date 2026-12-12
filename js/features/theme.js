@@ -44,24 +44,10 @@
         terapkan(baru);
     }
 
-    // Tombol di halaman peta (kontrol Leaflet, kiri atas)
+    // Tombol di halaman peta: tombolnya sudah ada di navbar (index.html), tinggal disambungkan
     function buatTombolPeta() {
-        var TemaControl = L.Control.extend({
-            options: { position: 'topleft' },
-            onAdd: function () {
-                var wadah = L.DomUtil.create('div', 'leaflet-bar leaflet-control');
-                var tombol = L.DomUtil.create('a', 'tombol-tema', wadah);
-                tombol.href = '#';
-                tombol.setAttribute('role', 'button');
-                L.DomEvent.disableClickPropagation(wadah);
-                L.DomEvent.on(tombol, 'click', function (e) {
-                    L.DomEvent.preventDefault(e);
-                    ganti();
-                });
-                return wadah;
-            }
-        });
-        window.map.addControl(new TemaControl());
+        var tombol = document.querySelector('.nav-peta .tombol-tema');
+        if (tombol) tombol.addEventListener('click', ganti);
     }
 
     // Tombol di beranda (menu atas, atau melayang kalau tidak ada menu)

@@ -16,26 +16,6 @@ body { font-family: var(--font-isi); }
     color: var(--warna-teks) !important;
 }
 
-/* ===== Judul web di atas peta ===== */
-.leaflet-container::before {
-    content: "WebGIS Kantor Bank Banjarmasin";
-    position: absolute;
-    top: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 1000;
-    padding: 8px 20px;
-    background: var(--warna-utama);
-    color: var(--warna-kartu);
-    font-family: var(--font-judul);
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: .3px;
-    white-space: nowrap;
-    border-radius: 999px;
-    box-shadow: var(--bayangan);
-    pointer-events: none;
-}
 
 /* ===== Tombol kontrol (zoom, lokasi, cari) ===== */
 .leaflet-control-zoom-in, .leaflet-control-zoom-out,
@@ -112,14 +92,6 @@ body { font-family: var(--font-isi); }
 .leaflet-popup-content img { max-width: 100%; height: auto; }
 
 @media (max-width: 720px) {
-
-    /* Judul: dipendekkan supaya tidak menabrak tombol kiri dan kanan */
-    .leaflet-container::before {
-        content: "WebGIS Bank BJM";
-        top: 10px;
-        padding: 6px 14px;
-        font-size: 13px;
-    }
 
     /* Jarak kontrol dari tepi layar */
     .leaflet-top .leaflet-control    { margin-top: 8px; }

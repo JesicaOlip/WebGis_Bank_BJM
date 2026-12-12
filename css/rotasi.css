@@ -1,0 +1,31 @@
+.rotasi-control {
+  border: none !important;
+  box-shadow: 0 2px 10px rgba(80, 120, 170, .25);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+.rotasi-control a {
+  display: flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px;
+  color: #3b82c4;
+  background: #f4f9ff;
+  border-bottom: 1px solid #cfe4f7 !important;
+  transition: background .2s, transform .15s;
+}
+.rotasi-control a:last-child { border-bottom: none !important; }
+.rotasi-control a:hover { background: #dcecfb; }
+.rotasi-control a:active { transform: scale(.92); }
+
+/* jarum kompas: merah muda (utara) & biru (selatan) */
+.kompas-jarum {
+  width: 14px; height: 20px; position: relative;
+  transition: transform .1s linear;
+}
+.kompas-jarum::before, .kompas-jarum::after {
+  content: ""; position: absolute; left: 0;
+  border-left: 7px solid transparent; border-right: 7px solid transparent;
+}
+.kompas-jarum::before { top: 0;    border-bottom: 10px solid #f4768f; }
+.kompas-jarum::after  { bottom: 0; border-top: 10px solid #5aa9e6; }
+.rotasi-kompas.aktif { background: #e3f1ff; }

@@ -22,24 +22,71 @@
         <!-- CSS: kustom kita (urutan jangan diubah, dark-mode paling bawah) -->
         <link rel="stylesheet" href="css/variables.css">
         <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/navbar-peta.css">
         <link rel="stylesheet" href="css/popup.css">
         <link rel="stylesheet" href="css/sidebar.css">
         <link rel="stylesheet" href="css/analisis.css">
+        <link rel="stylesheet" href="css/panel-kiri.css">
+        <link rel="stylesheet" href="css/panel-kanan.css">
+        <link rel="stylesheet" href="css/tema.css">
+        <link rel="stylesheet" href="css/peta-efek.css">
+        <link rel="stylesheet" href="css/rotasi.css">
         <link rel="stylesheet" href="css/dark-mode.css">
-        <title>WebGIS Kantor Bank Banjarmasin</title>
+        <title>PARAKBANK | Peta Kantor Bank Banjarmasin</title>
     </head>
     <body>
+        <header class="nav-peta">
+            <!-- Logo -> klik untuk ke beranda -->
+            <a class="nav-peta-logo" href="beranda.html" aria-label="PARAKBANK, ke beranda">
+                <span class="nav-peta-ikon">
+                    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="gradLogoPeta" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#2f5d94"/>
+                                <stop offset="1" stop-color="#1e3a5f"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="32" height="32" rx="9" fill="url(#gradLogoPeta)"/>
+                        <path d="M16 5 L27 12 H5 Z" fill="#ffffff"/>
+                        <circle cx="16" cy="9.6" r="1.5" fill="#c9a227"/>
+                        <rect x="8" y="14" width="2.6" height="8" rx="1" fill="#ffffff"/>
+                        <rect x="12.7" y="14" width="2.6" height="8" rx="1" fill="#ffffff"/>
+                        <rect x="17.4" y="14" width="2.6" height="8" rx="1" fill="#ffffff"/>
+                        <rect x="22" y="14" width="2.6" height="8" rx="1" fill="#ffffff"/>
+                        <rect x="6" y="23.5" width="20" height="2.5" rx="1.2" fill="#ffffff"/>
+                    </svg>
+                </span>
+                <span class="nav-peta-teks">PARAK<span>BANK</span></span>
+            </a>
+
+            <!-- Tombol alat. EDIT: urutan boleh ditukar dengan memindah barisnya, JANGAN ubah id="nav-..." -->
+            <div class="nav-peta-alat">
+                <!-- Lokasi Saya: biru + tulisan supaya jelas fungsinya -->
+                <button type="button" class="nav-btn nav-lokasi" id="nav-lokasi" title="Tampilkan lokasi saya" aria-label="Tampilkan lokasi saya"><i class="fas fa-location-arrow"></i><span>Lokasi Saya</span></button>
+                <span class="nav-pemisah"></span>
+                <div class="nav-slot"><button type="button" class="nav-btn" id="nav-reset" title="Kembali ke tampilan awal" aria-label="Kembali ke tampilan awal"><i class="fas fa-expand"></i></button></div>
+                <!-- Tombol terang/gelap: ikonnya diisi otomatis oleh theme.js -->
+                <div class="nav-slot"><button type="button" class="nav-btn tombol-tema"></button></div>
+            </div>
+
+            <!-- Tombol ke beranda -->
+            <a class="nav-peta-beranda" href="beranda.html"><i class="fas fa-home"></i><span>Beranda</span></a>
+        </header>
+
         <!-- Container peta -->
         <div id="map">
         </div>
+        
+    
         <!-- JS: Library & plugin -->
         <script src="js/qgis2web_expressions.js"></script>
         <script src="js/leaflet.js"></script>
+        <script src="js/leaflet-rotate.min.js"></script>
+        <script src="https://unpkg.com/leaflet-rotate@0.2.8/dist/leaflet-rotate-src.js"></script>
         <script src="js/L.Control.Layers.Tree.min.js"></script>
         <script src="js/L.Control.Locate.min.js"></script>
         <script src="js/multi-style-layer.js"></script>
         <script src="js/leaflet-heat.js"></script>
-        <script src="js/leaflet.rotatedMarker.js"></script>
         <script src="js/leaflet.pattern.js"></script>
         <script src="js/leaflet-hash.js"></script>
         <script src="js/Autolinker.min.js"></script>
@@ -76,10 +123,17 @@
         <script src="js/features/sidebar.js"></script>
         <script src="js/features/filter.js"></script>
         <script src="js/features/kecamatan.js"></script>
+        <script src="js/features/bayangan.js"></script>
+        <script src="js/features/kecamatan-warna.js"></script>
+        <script src="js/features/kecamatan-hover.js"></script>
+        <script src="js/features/panel-kanan.js"></script>
         <script src="js/features/nearest.js"></script>
         <script src="js/features/coverage.js"></script>
         <script src="js/features/chart.js"></script>
         <script src="js/features/cluster.js"></script>
+        <script src="js/features/layer-peta.js"></script>
+        <script src="js/features/navbar-peta.js"></script>
+        <script src="js/features/rotasi.js"></script>
         <script src="js/app.js"></script>
     </body>
 </html>

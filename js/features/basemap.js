@@ -82,6 +82,7 @@
         }
         idAktif = id;
         aturPoligon();
+        document.dispatchEvent(new CustomEvent('basemapberubah', { detail: { id: id } }));
 
         if (wadah) {
             wadah.querySelectorAll('input').forEach(function (r) { r.checked = (r.value === id); });
@@ -150,4 +151,6 @@
 
     // Boleh dipanggil fitur lain
     window.pilihBasemap = function (id) { pilih(id, true); };
+    window.ambilBasemap = function () { return idAktif; };
+    window.daftarBasemap = DAFTAR.map(function (d) { return { id: d.id, nama: d.nama }; });
 })();

@@ -776,9 +776,9 @@ function exp_label_KepadatanKantorperKecamatan_2_eval_expression(context) {
     var feature = context.feature;
     
     if (feature.properties) {
-        return (((feature.properties['kecamata']  + '\n') + fnc_format_number([feature.properties['KPDT_KM2'] ,2,'id',False,False], context)) + ' kantor/km²');
+        return (((feature.properties['kecamata']  + '\n') + fnc_format_number([feature.properties['KPDT_KM2'] ,2,'id',false,false], context)) + ' kantor/km²');
     } else {
-        return (((feature['kecamata']  + '\n') + fnc_format_number([feature['KPDT_KM2'] ,2,'id',False,False], context)) + ' kantor/km²');
+        return (((feature['kecamata']  + '\n') + fnc_format_number([feature['KPDT_KM2'] ,2,'id',false,false], context)) + ' kantor/km²');
     }
 }
 
@@ -802,8 +802,8 @@ function exp_label_KepadatanKantorperKecamatan_2_eval_expression(context) {
     var feature = context.feature;
     
     if (feature.properties) {
-        return (((feature.properties['kecamata']  + '\n') + fnc_format_number([feature.properties['KPDT_KM2'] ,2,'id',False,False], context)) + ' kantor/km²');
+        return (((feature.properties['kecamata']  + '\n') + fnc_format_number([feature.properties['KPDT_KM2'] ,2,'id',false,false], context)) + ' kantor/km²');
     } else {
-        return (((feature['kecamata']  + '\n') + fnc_format_number([feature['KPDT_KM2'] ,2,'id',False,False], context)) + ' kantor/km²');
+        return (((feature['kecamata']  + '\n') + fnc_format_number([feature['KPDT_KM2'] ,2,'id',false,false], context)) + ' kantor/km²');
     }
 }

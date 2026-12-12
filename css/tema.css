@@ -1,0 +1,23 @@
+/* ===== Penyesuaian tema pastel + biru (Tahap 4) ===== */
+/* File BARU: css/tema.css. Warna dasar ada di variables.css; file ini menyambungkan panel ke warna itu */
+
+/* Panel kiri & kanan: sorotan (tab aktif, pilihan, hover, garis rute) pakai biru lembut, bukan emas */
+.wgf {
+    --f-accent: var(--warna-sorot, #4a8fd8);   /* EDIT: ganti ke var(--warna-aksen) kalau mau sorotan emas lagi */
+}
+
+/* Kepala panel: pastel lembut dari atas ke bawah */
+.wgf-head {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--f-accent) 12%, var(--f-surface)), var(--f-surface));
+}
+
+/* Titik lokasi saya (GPS) berwarna biru */
+.wgf-me span { background: var(--warna-sorot, #4a8fd8); }
+
+/* Scrollbar tipis dan pastel di dalam panel */
+.wgf-panel {
+    scrollbar-width: thin;
+    scrollbar-color: var(--f-line) transparent;
+}
+.wgf-panel::-webkit-scrollbar { width: 8px; }
+.wgf-panel::-webkit-scrollbar-thumb { background: var(--f-line); border-radius: 8px; }

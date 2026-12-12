@@ -203,26 +203,32 @@
 
     // ----- Ganti popup lama (tabel) dengan popup kartu -----
     var OPSI = { maxWidth: 300, minWidth: 230, maxHeight: 400, className: 'popup-kartu' };
-    function pasang(lapisan, buat) {
+    var OPSI_BANK = { maxWidth: 300, minWidth: 230, maxHeight: 400, className: 'popup-kartu popup-bank' };
+    function pasang(lapisan, buat, opsi) {
         if (!lapisan) return;
         lapisan.eachLayer(function (l) {
             l.off('popupopen');   // lepas penangan popup lama dari peta.js
             l.unbindPopup();      // buang popup lama
-            l.bindPopup(function (lyr) { return buat(lyr); }, OPSI);
+            l.bindPopup(function (lyr) { return buat(lyr); }, opsi || OPSI);
         });
     }
 
     BANK.forEach(function (g) {
         pasang(window[g.layer], function (lyr) {
             return htmlBank(lyr.feature.properties, lyr.getLatLng(), g);
-        });
+        }, OPSI_BANK);
     });
     KECAMATAN.forEach(function (nama) {
         pasang(window[nama], function (lyr) {
             return htmlKecamatan(lyr.feature.properties);
-        });
+        }, OPSI);
     });
 
     // Pasang penanganan foto setiap popup terbuka
     map.on('popupopen', function (e) { pasangFoto(e.popup); });
+    window.KartuBank = {
+        daftar: BANK,
+        html: htmlBank,
+        pasangFoto: pasangFoto
+    };
 })();

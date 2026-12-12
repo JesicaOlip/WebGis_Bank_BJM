@@ -1,14 +1,18 @@
 /* ===== Variabel tampilan (dipakai Jesica & Farissa) ===== */
+/* TEMA: pastel + biru. EDIT: ganti warna di sini, semua halaman ikut berubah */
 :root {
-    /* Warna */
-    --warna-utama: #1e3a5f;
-    --warna-utama-terang: #2f5d94;
-    --warna-aksen: #c9a227;
-    --warna-latar: #f8f8f8;
+    /* Warna utama */
+    --warna-utama: #1e3a5f;          /* biru tua: judul, tombol utama */
+    --warna-utama-terang: #2f5d94;   /* biru sedang: hover, tautan */
+    --warna-sorot: #4a8fd8;          /* BARU: biru lembut untuk pilihan aktif di panel (tab, filter, rute) */
+    --warna-aksen: #c9a227;          /* emas: tombol ajakan (Beranda, Google Maps) */
+
+    /* Warna pastel (latar & kartu) */
+    --warna-latar: #f2f7fd;          /* EDIT: latar pastel kebiruan */
     --warna-kartu: #ffffff;
     --warna-teks: #1f2937;
-    --warna-teks-redup: #6b7280;
-    --warna-garis: #e5e7eb;
+    --warna-teks-redup: #64748b;
+    --warna-garis: #dbe6f3;          /* EDIT: garis pembatas pastel */
 
     /* Warna kelompok bank (samakan dengan marker) */
     --warna-bumn: #1D4ED8;
@@ -20,8 +24,9 @@
     --font-isi: 'Poppins', Arial, Helvetica, sans-serif;
 
     /* Ukuran & bentuk */
-    --radius: 10px;
-    --bayangan: 0 3px 14px rgba(0, 0, 0, 0.25);
+    --radius: 12px;                  /* EDIT: kebulatan sudut (sebelumnya 10px) */
+    --bayangan: 0 3px 14px rgba(30, 58, 95, 0.18);
+    --warna-bayangan: rgba(30, 58, 95, 0.16);   /* BARU: bayangan panel */
     --lebar-sidebar: 320px;
 }
 
@@ -29,9 +34,12 @@
 [data-theme="dark"] {
     --warna-utama: #8fb4e3;
     --warna-utama-terang: #b5cdee;
+    --warna-sorot: #7fb2ee;
     --warna-latar: #111827;
     --warna-kartu: #1f2937;
     --warna-teks: #f3f4f6;
     --warna-teks-redup: #9ca3af;
     --warna-garis: #374151;
+    --bayangan: 0 3px 14px rgba(0, 0, 0, 0.45);
+    --warna-bayangan: rgba(0, 0, 0, 0.45);
 }

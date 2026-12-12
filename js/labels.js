@@ -11,8 +11,10 @@ labelEngine = new labelgun.default(hideLabel, showLabel);
 var id = 0;
 var labels = [];
 var totalMarkers = 0;
+var _lastLabelMarkers = null; // daftar layer terakhir, dipakai untuk hitung ulang saat peta berputar
 
 function resetLabels(markers) {
+    _lastLabelMarkers = markers;
     labelEngine.reset();
     var i = 0;
     for (var j = 0; j < markers.length; j++) {
@@ -38,12 +40,20 @@ function addLabel(layer, id) {
 
   if (label) {
 
-        // We need the bounding rectangle of the label itself
+        // Kotak label di layar (koordinat viewport)
         var rect = label.getBoundingClientRect();
+        // PERBAIKAN: ubah ke koordinat relatif terhadap kontainer peta.
+        // Tanpa ini, posisi salah ketika peta tidak berada di pojok kiri-atas
+        // halaman (misalnya ada navbar / panel kiri).
+        var mapRect = map.getContainer().getBoundingClientRect();
+        var left   = rect.left   - mapRect.left;
+        var right  = rect.right  - mapRect.left;
+        var top    = rect.top    - mapRect.top;
+        var bottom = rect.bottom - mapRect.top;
 
-        // We convert the container coordinates (screen space) to Lat/lng
-        var bottomLeft = map.containerPointToLatLng([rect.left, rect.bottom]);
-        var topRight = map.containerPointToLatLng([rect.right, rect.top]);
+        // containerPointToLatLng dari leaflet-rotate sudah memperhitungkan rotasi
+        var bottomLeft = map.containerPointToLatLng([left, bottom]);
+        var topRight = map.containerPointToLatLng([right, top]);
         var boundingBox = {
           bottomLeft : [bottomLeft.lng, bottomLeft.lat],
           topRight   : [topRight.lng, topRight.lat]
@@ -66,4 +76,13 @@ function addLabel(layer, id) {
           layer.added = true;
         }
   }
+}
+
+// Hitung ulang label setelah peta selesai berputar / digeser (ditunda supaya tidak berat)
+var _labelTimer = null;
+function jadwalkanResetLabel() {
+    clearTimeout(_labelTimer);
+    _labelTimer = setTimeout(function () {
+        if (_lastLabelMarkers) resetLabels(_lastLabelMarkers);
+    }, 200);
 }

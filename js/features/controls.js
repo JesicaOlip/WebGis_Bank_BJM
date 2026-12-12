@@ -35,5 +35,6 @@
             return wadah;
         }
     });
-    map.addControl(new ResetControl());
+    // DIMATIKAN: tombol reset sekarang ada di navbar (nav-reset)
+    // map.addControl(new ResetControl());
 })();

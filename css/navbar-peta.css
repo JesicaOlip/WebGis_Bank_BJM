@@ -1,0 +1,160 @@
+/* ===== Navbar halaman peta (Tahap 1, revisi 1) ===== */
+/* File: css/navbar-peta.css. GANTI SELURUH ISI file dengan kode ini */
+
+:root { --tinggi-nav: 64px; }   /* EDIT: tinggi navbar */
+
+/* Peta turun ke bawah navbar */
+#map {
+    position: absolute;
+    top: var(--tinggi-nav);
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: auto;
+}
+
+/* Navbar */
+.nav-peta {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1200;                       /* EDIT: kalau ada panel yang menutupi navbar, naikkan angka ini */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: var(--tinggi-nav);
+    padding: 0 20px;
+    background: var(--warna-kartu);
+    border-bottom: 1px solid var(--warna-garis);
+    box-shadow: 0 2px 12px rgba(30, 58, 95, .10);
+    font-family: var(--font-isi);
+}
+
+/* Logo (sama dengan beranda) */
+.nav-peta-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-peta-ikon {
+    display: flex;
+    width: 38px;                         /* EDIT: ukuran ikon logo */
+    height: 38px;
+    border-radius: 11px;
+    box-shadow: 0 2px 8px rgba(30, 58, 95, .25);
+}
+.nav-peta-ikon svg { display: block; width: 100%; height: 100%; }
+.nav-peta-teks {
+    font-size: 19px;                     /* EDIT: ukuran tulisan PARAKBANK */
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: var(--warna-teks);
+}
+.nav-peta-teks span { color: var(--warna-aksen); }   /* warna "BANK" */
+
+/* Kelompok tombol di kanan */
+.nav-peta-alat { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.nav-slot { position: relative; }
+.nav-pemisah { width: 1px; height: 24px; margin: 0 6px; background: var(--warna-garis); }
+
+/* Tombol ikon. Hover meniru menu beranda (biru lembut) */
+.nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;                         /* EDIT: ukuran tombol */
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--warna-garis);
+    border-radius: 12px;
+    background: var(--warna-kartu);
+    color: var(--warna-teks);
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+}
+.nav-btn:hover {
+    background: rgba(47, 93, 148, .1);
+    border-color: var(--warna-utama-terang);
+    color: var(--warna-utama-terang);
+}
+.nav-btn.aktif {
+    background: rgba(47, 93, 148, .18);
+    border-color: var(--warna-utama-terang);
+    color: var(--warna-utama-terang);
+}
+.nav-btn .fas { color: inherit; }
+
+/* Tombol Lokasi Saya: biru + tulisan supaya beda dari tombol lain */
+.nav-lokasi {
+    width: auto;
+    gap: 8px;
+    padding: 0 16px;
+    background: #2f5d94;                 /* EDIT: warna tombol Lokasi */
+    border-color: #2f5d94;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+}
+.nav-lokasi:hover { background: #1e3a5f; border-color: #1e3a5f; color: #ffffff; }
+
+/* Tombol Beranda: emas, sama dengan tombol "Masuk ke Peta" di beranda */
+.nav-peta-beranda {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 18px;
+    border-radius: var(--radius);
+    background: var(--warna-aksen);      /* EDIT: warna tombol Beranda */
+    color: #1f2937 !important;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+}
+.nav-peta-beranda:hover { transform: translateY(-2px); box-shadow: var(--bayangan); }
+
+/* ===== Kontrol Leaflet asli ===== */
+
+/* Lokasi: kontrol aslinya disembunyikan, diklik lewat tombol navbar */
+.leaflet-control-locate { display: none !important; }
+
+/* Pencarian: DIHILANGKAN (kotak + ikon kaca pembesar).
+   Mau memunculkannya lagi? Hapus blok ini */
+.leaflet-photon,
+.leaflet-control-search { display: none !important; }
+
+/* Ukur: tetap di peta (di bawah zoom). Gambar lama di belakang ikon dibuang */
+.leaflet-control-measure .leaflet-control-measure-toggle {
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    font-size: 16px;
+    background-image: none !important;
+    background-color: var(--warna-kartu) !important;
+    color: var(--warna-teks) !important;
+}
+.leaflet-container .leaflet-control-measure.leaflet-bar {
+    background: var(--warna-kartu) !important;
+    color: var(--warna-teks);
+}
+.leaflet-control-measure .leaflet-control-measure-interaction {
+    background: var(--warna-kartu);
+    color: var(--warna-teks);
+    border-radius: var(--radius);
+}
+
+/* Peta Dasar: kontrol lama di peta disembunyikan (pilihannya pindah ke panel kiri di Tahap 2).
+   Jangan dihapus dari basemap.js, fungsinya masih dipakai nanti */
+.kontrol-basemap { display: none !important; }
+
+/* ===== HP ===== */
+@media (max-width: 720px) {
+    .nav-peta { padding: 0 10px; gap: 6px; }
+    .nav-peta-teks { display: none; }               /* di HP tulisan PARAKBANK disembunyikan, ikon saja */
+    .nav-peta-beranda { padding: 0 12px; }
+    .nav-peta-beranda span { display: none; }
+    .nav-btn { width: 36px; height: 36px; }
+    .nav-lokasi { padding: 0; }
+    .nav-lokasi span { display: none; }              /* di HP "Lokasi Saya" jadi ikon saja */
+    .nav-pemisah { display: none; }
+}

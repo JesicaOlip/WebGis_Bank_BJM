@@ -3,7 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Beranda | WebGIS Kantor Bank Banjarmasin</title>
+    <title>PARAKBANK | Peta Sebaran Kantor Bank Banjarmasin</title>
+    <meta name="description" content="PARAKBANK: peta sebaran kantor bank di Kota Banjarmasin. Jelajahi kota, temukan kantor bank di sekitarmu.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231e3a5f'/%3E%3Cpath d='M16 5 L27 12 H5 Z' fill='%23fff'/%3E%3Crect x='8' y='14' width='2.6' height='8' rx='1' fill='%23fff'/%3E%3Crect x='12.7' y='14' width='2.6' height='8' rx='1' fill='%23fff'/%3E%3Crect x='17.4' y='14' width='2.6' height='8' rx='1' fill='%23fff'/%3E%3Crect x='22' y='14' width='2.6' height='8' rx='1' fill='%23fff'/%3E%3Crect x='6' y='23.5' width='20' height='2.5' rx='1.2' fill='%23fff'/%3E%3C/svg%3E">
     <!-- Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,126 +18,320 @@
 
     <!-- Navbar -->
     <header class="nav">
-        <a class="nav-logo" href="#beranda">WebGIS <span>Bank BJM</span></a>
-        <nav class="nav-menu">
-            <a href="#tentang">Tentang</a>
-            <a href="#angka">Dalam Angka</a>
-            <a href="#fitur">Fitur</a>
-            <a href="#tim">Tim</a>
-            <a href="#sumber">Sumber Data</a>
-            <a class="btn btn-kecil" href="index.html">Buka Peta</a>
+        <!-- Logo + nama web. EDIT: ganti teks "PARAK" / "BANK" kalau nama berubah -->
+        <a class="nav-logo" href="#beranda" aria-label="PARAKBANK, ke beranda">
+            <span class="nav-logo-ikon">
+                <!-- Ikon sementara: gedung bank. Nanti bisa diganti file gambar sendiri -->
+                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="gradLogo" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#2f5d94"/>
+                            <stop offset="1" stop-color="#1e3a5f"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="32" height="32" rx="9" fill="url(#gradLogo)"/>
+                    <path d="M16 5 L27 12 H5 Z" fill="#ffffff"/>
+                    <circle cx="16" cy="9.6" r="1.5" fill="#c9a227"/>
+                    <rect x="8" y="14" width="2.6" height="8" rx="1" fill="#ffffff"/>
+                    <rect x="12.7" y="14" width="2.6" height="8" rx="1" fill="#ffffff"/>
+                    <rect x="17.4" y="14" width="2.6" height="8" rx="1" fill="#ffffff"/>
+                    <rect x="22" y="14" width="2.6" height="8" rx="1" fill="#ffffff"/>
+                    <rect x="6" y="23.5" width="20" height="2.5" rx="1.2" fill="#ffffff"/>
+                </svg>
+            </span>
+            <span class="nav-logo-teks">PARAK<span>BANK</span></span>
+        </a>
+
+        <!-- Tombol menu untuk HP (muncul di layar kecil saja) -->
+        <button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu-utama">
+            <span></span><span></span><span></span>
+        </button>
+
+        <!-- Menu. EDIT: teks menu boleh diganti, href jangan diubah dulu -->
+        <nav class="nav-menu" id="menu-utama">
+            <a href="#beranda">Beranda</a>
+            <a href="#data">Sekilas Data</a>   
+            <a href="#tentang">Kenali Kami</a>  <!-- nanti diperbarui di Tahap 4 -->
+            <!-- Tombol terang/gelap disisipkan otomatis di sini oleh theme.js (jangan ditulis manual) -->
+            <a class="btn btn-kecil" href="index.html">Masuk ke Peta</a>
         </nav>
     </header>
 
     <!-- Hero -->
     <section class="hero" id="beranda">
-        <div class="hero-isi">
-            <p class="eyebrow">Geoinformatika · Kota Banjarmasin</p>
-            <h1>Peta Sebaran <em>Kantor Bank</em> di Banjarmasin</h1>
-            <p class="hero-sub">Temukan kantor bank di lima kecamatan, bandingkan kepadatannya, dan lihat wilayah yang belum terjangkau layanan perbankan.</p>
-            <div class="hero-aksi">
-                <a class="btn" href="index.html">Masuk ke Peta →</a>
-                <a class="btn btn-garis" href="#tentang">Pelajari lebih lanjut</a>
+        <div class="hero-wadah">
+
+            <!-- Kolom kiri: teks. EDIT: semua tulisan di sini boleh kamu ganti -->
+            <div class="hero-isi">
+                <p class="hero-label">WebGIS Interaktif · Kota Banjarmasin</p>
+                <h1>PARAK<span>BANK</span></h1>
+                <h2>Peta Sebaran <em>Kantor Bank</em> di Banjarmasin</h2>
+                <p class="hero-tagline">Jelajahi kota, temukan kantor bank di sekitarmu</p>
+                <div class="hero-aksi">
+                    <a class="btn" href="index.html">Mulai Menjelajah →</a>
+                    <a class="btn btn-garis" href="#data">Intip Sekilas Data</a> 
+                </div>
             </div>
+
+            <!-- Kolom kanan: carousel foto. EDIT: ganti nama file di src sesuai foto pilihanmu -->
+            <div class="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Foto kantor bank">
+                <div class="carousel-jalur">
+                    <figure class="carousel-slide"><img src="images/1.jpg" alt="Foto kantor bank 1"></figure>
+                    <figure class="carousel-slide"><img src="images/2.jpg" alt="Foto kantor bank 2"></figure>
+                    <figure class="carousel-slide"><img src="images/3.png" alt="Foto kantor bank 3"></figure>
+                    <figure class="carousel-slide"><img src="images/4.png" alt="Foto kantor bank 4"></figure>
+                    <figure class="carousel-slide"><img src="images/5.png" alt="Foto kantor bank 5"></figure>
+                    <!-- Mau tambah foto? Salin satu baris <figure> di atas, lalu ganti nama filenya -->
+                </div>
+                <button class="carousel-panah kiri" type="button" aria-label="Foto sebelumnya">‹</button>
+                <button class="carousel-panah kanan" type="button" aria-label="Foto berikutnya">›</button>
+                <div class="carousel-titik"></div> <!-- titik-titik dibuat otomatis oleh carousel.js -->
+            </div>
+
         </div>
     </section>
 
     <main>
 
-        <!-- Tentang proyek -->
-        <section class="bagian" id="tentang">
-            <h2 class="judul">Tentang Proyek</h2>
-            <p>WebGIS ini memetakan kantor bank umum (KCU, KCP, dan Unit) di lima kecamatan Kota Banjarmasin: Utara, Timur, Selatan, Barat, dan Tengah. Inklusi keuangan belum tentu berarti akses perbankan yang merata, sehingga peta ini menunjukkan sebaran, kepadatan, dan jangkauan layanan kantor bank per kecamatan.</p>
-            <p>Proyek ini dibuat sebagai tugas mata kuliah Geoinformatika.</p>
-        </section>
+        <!-- Sekilas Data (gabungan Dalam Angka + Fitur Utama) -->
+    <section class="data-bagian" id="data">
+        <span class="label-bagian">Cakupan Data</span>
+        <h2 class="data-judul">Akses perbankan Banjarmasin dalam angka</h2>
+        <p class="data-sub">Titik kantor bank, batas kecamatan, hingga zona jangkauan 2,5 km diolah dari data geospasial Kota Banjarmasin.</p>
 
-        <!-- Dalam angka -->
-        <section class="bagian" id="angka">
-            <h2 class="judul">Dalam Angka</h2>
-            <div class="grid grid-4">
-                <div class="kartu angka">
-                    <strong>62</strong>
-                    <span>Kantor bank</span>
-                </div>
-                <div class="kartu angka">
-                    <strong>5</strong>
-                    <span>Kecamatan</span>
-                </div>
-                <div class="kartu angka">
-                    <strong>3</strong>
-                    <span>Kelompok bank</span>
-                </div>
-                <div class="kartu angka">
-                    <strong>2,5 km</strong>
-                    <span>Radius jangkauan</span>
-                </div>
+        <!-- Kartu angka.
+            EDIT: data-hitung = angka tujuan animasi, tulisan di dalam <span> = angka yang tampil kalau JS mati.
+            Keduanya harus sama. data-desimal = jumlah angka di belakang koma, data-akhiran = satuan -->
+        <div class="statistik">
+            <div class="stat-kartu">
+                <span class="stat-label">Total Kantor Bank</span>
+                <span class="stat-angka" data-hitung="62">62</span>
+                <span class="stat-ket">KCU, KCP, dan Unit</span>
             </div>
-        </section>
+            <div class="stat-kartu">
+                <span class="stat-label">Wilayah Kecamatan</span>
+                <span class="stat-angka" data-hitung="5">5</span>
+                <span class="stat-ket">Utara, Timur, Selatan, Barat, Tengah</span>
+            </div>
+            <div class="stat-kartu">
+                <span class="stat-label">Kelompok Bank</span>
+                <span class="stat-angka" data-hitung="3">3</span>
+                <span class="stat-ket">BUMN, Swasta, dan BPD</span>
+            </div>
+            <div class="stat-kartu">
+                <span class="stat-label">Radius Jangkauan</span>
+                <span class="stat-angka" data-hitung="2.5" data-desimal="1" data-akhiran=" km">2,5 km</span>
+                <span class="stat-ket">Dihitung dari tiap kantor bank</span>
+            </div>
+        </div>
 
-        <!-- Fitur utama -->
-        <section class="bagian" id="fitur">
-            <h2 class="judul">Fitur Utama</h2>
-            <div class="grid grid-4">
-                <div class="kartu fitur">
-                    <div class="ikon">📍</div>
+        <!-- TAHAP 3B: panel "Distribusi per Kecamatan" akan ditaruh di sini -->
+
+        <!-- Panel distribusi + peringkat (diisi otomatis oleh distribusi.js dari file data) -->
+        <div class="panel-data">
+            <article class="panel-kartu">
+                <header class="panel-kepala">
+                    <div>
+                        <h3>Distribusi per Kecamatan</h3>
+                        <p>Jumlah kantor bank menurut jenis kantor</p>
+                    </div>
+                    <div class="legenda-dist" id="legenda-dist"></div>
+                </header>
+                <div id="distribusi"></div>
+            </article>
+
+            <article class="panel-kartu">
+                <header class="panel-kepala">
+                    <div>
+                        <h3>Kecamatan Terpadat</h3>
+                        <p>Kecamatan dengan kantor bank per km² tertinggi</p>
+                    </div>
+                </header>
+                <ol class="peringkat" id="peringkat"></ol>
+            </article>
+        </div>
+
+                <!-- Fitur utama. EDIT: judul, ikon (emoji), nama, dan deskripsi boleh diganti -->
+            <h2 class="judul fitur-judul">Yang Bisa Kamu Jelajahi</h2>
+            <div class="fitur-grid">
+                <div class="fitur-kartu">
+                    <div class="fitur-ikon">📍</div>
                     <h3>Sebaran Kantor Bank</h3>
                     <p>Titik kantor bank dibedakan menurut kelompok: BUMN, Swasta, dan BPD.</p>
                 </div>
-                <div class="kartu fitur">
-                    <div class="ikon">📊</div>
+                <div class="fitur-kartu">
+                    <div class="fitur-ikon">📊</div>
                     <h3>Kepadatan per Kecamatan</h3>
                     <p>Bandingkan jumlah dan kepadatan kantor bank di tiap kecamatan.</p>
                 </div>
-                <div class="kartu fitur">
-                    <div class="ikon">🎯</div>
+                <div class="fitur-kartu">
+                    <div class="fitur-ikon">🎯</div>
                     <h3>Jangkauan 2,5 km</h3>
                     <p>Lihat area yang terlayani oleh kantor bank dalam radius 2,5 km.</p>
                 </div>
-                <div class="kartu fitur">
-                    <div class="ikon">🗺️</div>
-                    <h3>Wilayah Belum Terlayani</h3>
-                    <p>Temukan area di luar jangkauan layanan sebagai bahan evaluasi akses.</p>
-                </div>
+            </div>
+        </section> <!-- PENUTUP section "data-bagian", jangan sampai hilang -->
+
+        <!-- Kenali Kami (gabungan Tentang Proyek + Tim + Sumber Data) -->
+        <section class="kenali" id="tentang">
+            <span class="label-bagian">Kenali Kami</span>
+            <h2 class="data-judul">Di balik PARAKBANK</h2>
+            <p class="data-sub">Proyek WebGIS yang memotret sebaran kantor bank di Kota Banjarmasin.</p>
+
+            <div class="kenali-grid">
+
+                <!-- Kartu 1: Tentang proyek. EDIT: isi paragraf boleh diganti -->
+                <article class="kenali-kartu kenali-proyek">
+                    <h3>Tentang Proyek</h3>
+                    <p>WebGIS ini memetakan kantor bank umum (KCU, KCP, dan Unit) di lima kecamatan Kota Banjarmasin: Utara, Timur, Selatan, Barat, dan Tengah. Inklusi keuangan belum tentu berarti akses perbankan yang merata, sehingga peta ini menunjukkan sebaran, kepadatan, dan jangkauan layanan kantor bank per kecamatan.</p>
+                    <p>Proyek ini dibuat sebagai tugas mata kuliah Geoinformatika.</p>
+                    <span class="lencana">Geoinformatika · Kelompok 4</span>
+                </article>
+
+                <!-- Kartu 2: Tim. EDIT: huruf di .avatar = inisial, nama dan NIM di bawahnya -->
+                <article class="kenali-kartu kenali-tim">
+                    <h3>Tim</h3>
+                    <ul class="anggota">
+                        <li>
+                            <span class="avatar">F</span>
+                            <div>
+                                <strong>Farissa</strong>
+                                <small>NIM. 2510817120016</small>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="avatar">J</span>
+                            <div>
+                                <strong>Jesica Olivia Putri</strong>
+                                <small>NIM. 2510817120018</small>
+                            </div>
+                        </li>
+                    </ul>
+                    <dl class="tim-info">
+                        <dt>Mata Kuliah</dt>
+                        <dd>Geoinformatika</dd>
+                        <dt>Dosen Pengampu</dt>
+                        <dd>Erika Maulidya S.Kom, M.Kom</dd>
+                    </dl>
+                </article>
+
+                <!-- Kartu 3: Sumber data (selebar penuh). EDIT: tiap <li> = satu sumber -->
+                <article class="kenali-kartu kenali-sumber">
+                    <h3>Sumber Data &amp; Kredit</h3>
+                    <ul class="sumber-daftar">
+                        <li>
+                            <span class="sumber-ikon">📍</span>
+                            <div>
+                                <strong>Lokasi kantor bank</strong>
+                                <small>Google Maps, diverifikasi dengan situs resmi bank dan OJK.</small>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="sumber-ikon">🗺️</span>
+                            <div>
+                                <strong>Batas wilayah kecamatan</strong>
+                                <small>Badan Pusat Statistik (BPS).</small>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="sumber-ikon">🛣️</span>
+                            <div>
+                                <strong>Jalan, sungai, dan peta dasar</strong>
+                                <small>© OpenStreetMap contributors.</small>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="sumber-ikon">🛠️</span>
+                            <div>
+                                <strong>Perangkat</strong>
+                                <small>Dibuat dengan QGIS dan Leaflet.</small>
+                            </div>
+                        </li>
+                    </ul>
+                </article>
+
             </div>
         </section>
 
-        <!-- Tentang kami -->
-        <section class="bagian" id="tim">
-            <h2 class="judul">Tentang Kami</h2>
-            <dl class="info">
-                <dt>Kelompok</dt>
-                <dd>Kelompok 4</dd>
-                <dt>Anggota</dt>
-                <dd>Farissa (NIM. 2510817120016)<br>Jesica Olivia Putri (NIM. 2510817120018)</dd>
-                <dt>Mata Kuliah</dt>
-                <dd>Geoinformatika</dd>
-                <dt>Dosen Pengampu</dt>
-                <dd>Erika Maulidya S.Kom, M.Kom</dd>
-            </dl>
-        </section>
-
-        <!-- Sumber data & kredit -->
-        <section class="bagian" id="sumber">
-            <h2 class="judul">Sumber Data &amp; Kredit</h2>
-            <ul class="daftar">
-                <li>Lokasi kantor bank dari Google Maps, diverifikasi dengan situs resmi bank dan OJK.</li>
-                <li>Batas wilayah kecamatan dari BPS.</li>
-                <li>Jalan, sungai, dan peta dasar dari © OpenStreetMap contributors.</li>
-                <li>Dibuat dengan QGIS dan Leaflet.</li>
-            </ul>
-        </section>
-
-        <!-- Ajakan masuk peta -->
+        <!-- Ajakan masuk peta. EDIT: judul, kalimat, dan teks tombol boleh diganti -->
         <section class="cta">
-            <a class="btn" href="index.html">Masuk ke Peta →</a>
+            <div class="cta-kotak">
+                <h2>Siap menjelajahi peta?</h2>
+                <p>Temukan kantor bank terdekat, bandingkan kepadatannya per kecamatan, dan lihat jangkauan layanannya langsung di peta interaktif.</p>
+                <a class="btn" href="index.html">Masuk ke Peta →</a>
+            </div>
         </section>
 
     </main>
 
-    <!-- Footer -->
+    <!-- Footer. EDIT: teks, link, dan nama boleh diganti -->
     <footer class="footer">
-        <p>WebGIS Kantor Bank Banjarmasin · Kelompok 4 · Geoinformatika</p>
+        <div class="footer-isi">
+
+            <!-- Kolom 1: merek -->
+            <div class="footer-merek">
+                <a class="nav-logo" href="#beranda" aria-label="PARAKBANK, ke beranda">
+                    <span class="nav-logo-ikon">
+                        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="gradLogoFooter" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#2f5d94"/>
+                                    <stop offset="1" stop-color="#1e3a5f"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="32" height="32" rx="9" fill="url(#gradLogoFooter)"/>
+                            <path d="M16 5 L27 12 H5 Z" fill="#ffffff"/>
+                            <circle cx="16" cy="9.6" r="1.5" fill="#c9a227"/>
+                            <rect x="8" y="14" width="2.6" height="8" rx="1" fill="#ffffff"/>
+                            <rect x="12.7" y="14" width="2.6" height="8" rx="1" fill="#ffffff"/>
+                            <rect x="17.4" y="14" width="2.6" height="8" rx="1" fill="#ffffff"/>
+                            <rect x="22" y="14" width="2.6" height="8" rx="1" fill="#ffffff"/>
+                            <rect x="6" y="23.5" width="20" height="2.5" rx="1.2" fill="#ffffff"/>
+                        </svg>
+                    </span>
+                    <span class="nav-logo-teks">PARAK<span>BANK</span></span>
+                </a>
+                <p>Jelajahi kota, temukan kantor bank di sekitarmu.</p>
+            </div>
+
+            <!-- Kolom 2: navigasi -->
+            <nav class="footer-kolom" aria-label="Navigasi footer">
+                <h4>Navigasi</h4>
+                <a href="#beranda">Beranda</a>
+                <a href="#data">Sekilas Data</a>
+                <a href="#tentang">Kenali Kami</a>
+                <a href="index.html">Masuk ke Peta</a>
+            </nav>
+
+            <!-- Kolom 3: proyek -->
+            <div class="footer-kolom">
+                <h4>Proyek</h4>
+                <span>Geoinformatika · Kelompok 4</span>
+                <span>Farissa &amp; Jesica Olivia Putri</span>
+                <span>Dosen: Erika Maulidya S.Kom, M.Kom</span>
+            </div>
+        </div>
+
+        <!-- Baris bawah -->
+        <div class="footer-bawah">
+            <p>© 2026 PARAKBANK · WebGIS Kantor Bank Kota Banjarmasin</p>
+            <p>Peta dasar © OpenStreetMap contributors</p>
+        </div>
     </footer>
+
+    <!-- Tombol kembali ke atas. EDIT: teks title/aria-label boleh diganti -->
+    <button class="ke-atas" id="ke-atas" type="button" title="Kembali ke atas" aria-label="Kembali ke atas">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+        </svg>
+    </button>
+
     <script src="js/features/theme.js"></script>
+    <script src="js/features/navbar.js"></script>
+    <script src="js/features/carousel.js"></script>
+    <script src="js/features/angka.js"></script>
+    <script src="data/JumlahKantorperKecamatan_1.js"></script>
+    <script src="js/features/distribusi.js"></script>
+    <script src="js/features/ke-atas.js"></script>
 </body>
 </html>
