@@ -1,5 +1,5 @@
 /* ============================================================
-   css/peta-efek.css   (FILE BARU)
+   css/peta-efek.css
    Gaya efek peta. Tahap 3: label hover kecamatan.
    ============================================================ */
 .hover-kec {
@@ -34,4 +34,23 @@
 }
 @media (prefers-reduced-motion: reduce) {
     .wgf-kec-glow-pane.denyut { animation: none; }
+}
+
+/* ============================================================
+   TAMBAH (Putaran 2): kecamatan "terangkat" saat disentuh kursor
+   ============================================================ */
+.wgf-kec-hover-pane {
+    opacity: 0;
+    transition: opacity .14s ease;
+    /* EDIT: bayangan di bawah kecamatan yang terangkat (angka pertama = arah ke bawah, kedua = seberapa kabur) */
+    filter: drop-shadow(0 4px 6px rgba(15, 40, 70, .45)) drop-shadow(0 0 3px rgba(255, 255, 255, .5));
+}
+.wgf-kec-hover-pane.tampil { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+    .wgf-kec-hover-pane { transition: none; }
+}
+
+/* TAMBAH (Putaran 2): titik bank diberi bayangan tipis supaya lebih menonjol dari warna kecamatan */
+img.leaflet-marker-icon[src*="markers/Bank"] {
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .4));
 }

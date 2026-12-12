@@ -1,6 +1,8 @@
 /* ============================================================
-   js/features/kecamatan-hover.js   (FILE BARU)  Tahap 3
-   Label kecil mengikuti kursor: nama kecamatan yang disentuh.
+   js/features/kecamatan-hover.js   Tahap 3 + Putaran 2
+   1. Label kecil mengikuti kursor: nama kecamatan yang disentuh.
+   2. TAMBAH (Putaran 2): kecamatan yang disentuh kursor "terangkat"
+      (garis tepi tebal, sedikit lebih terang, ada bayangan).
    Pengaturan: config.js -> kecamatanHover. Gaya: css/peta-efek.css
    ============================================================ */
 (function () {
@@ -15,12 +17,17 @@
         aktif: true,
         awalan: 'Kec.',
         tampilJumlahKantor: true,
-        jeda: 40
+        jeda: 40,
+        // TAMBAH (Putaran 2): pengaturan efek "terangkat"
+        sorot: true,          // false = efek terangkat dimatikan
+        tebalGaris: 3.4,      // EDIT: tebal garis tepi saat disentuh
+        isiOpacity: 0.22      // EDIT: seberapa terang isi kecamatan saat disentuh (0 - 1)
     }, (window.CONFIG && CONFIG.kecamatanHover) || {});
     if (!H.aktif) return;
 
     // ---------- 1. Siapkan data poligon (kotak pembatas + cincin) ----------
     var daftar = [];
+    var bentuk = {};     // TAMBAH: nama kecamatan -> koordinat Leaflet (untuk efek terangkat)
     window.json_WilayahKecamatan_0.features.forEach(function (f) {
         var nama = f.properties && f.properties['kecamata'];
         if (!nama || !f.geometry) return;
@@ -34,6 +41,8 @@
                 if (p[1] > b[3]) b[3] = p[1];
             });
             daftar.push({ nama: nama, poly: poly, bbox: b });
+            // TAMBAH: simpan juga dalam bentuk yang dipahami L.polygon
+            (bentuk[nama] = bentuk[nama] || []).push(L.GeoJSON.coordsToLatLngs(poly, 1));
         });
     });
 
@@ -98,11 +107,60 @@
         el.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
     }
 
+    /* ---------- TAMBAH (Putaran 2): efek kecamatan "terangkat" ----------
+       Satu poligon dipasang SEKALI saja ke peta, lalu hanya diganti bentuknya.
+       (Tidak memasang/melepas layer tiap kali kursor pindah, supaya label dan legenda tidak ikut dihitung ulang.) */
+    var paneHover = 'wgf-kec-hover';
+    var layerHover = null, namaHover = null;
+
+    (function siapkanHover() {
+        if (!H.sorot) return;
+        var pertama = Object.keys(bentuk)[0];
+        if (!pertama) return;
+        if (!map.getPane(paneHover)) {
+            var ph = map.createPane(paneHover);
+            ph.style.zIndex = 408;                  // di atas warna kecamatan & jalan, di bawah titik bank (409+)
+            ph.style.pointerEvents = 'none';
+            ph.classList.add('wgf-kec-hover-pane'); // bayangan & efek muncul diatur di peta-efek.css
+        }
+        layerHover = L.polygon(bentuk[pertama], {
+            pane: paneHover, interactive: false,
+            stroke: true, color: '#1e3a5f', weight: H.tebalGaris, opacity: 1, lineJoin: 'round',
+            fill: true, fillColor: '#ffffff', fillOpacity: H.isiOpacity
+        }).addTo(map);
+    })();
+
+    // Warna garis ikut tema (biru tua di mode terang, biru muda di mode gelap)
+    function warnaGaris() {
+        var c = getComputedStyle(document.body).getPropertyValue('--warna-utama').trim();
+        return c || '#1e3a5f';
+    }
+
+    function sorotHover(nama) {
+        if (!layerHover) return;
+        // kecamatan yang sudah dipilih lewat klik sudah punya sinar sendiri -> tidak perlu efek terangkat
+        if (nama && window.WGF && WGF.kecamatan && WGF.kecamatan.current() === nama) nama = null;
+        if (nama === namaHover) return;
+        namaHover = nama;
+        var pane = map.getPane(paneHover);
+        if (!nama || !bentuk[nama]) { pane.classList.remove('tampil'); return; }
+        layerHover.setLatLngs(bentuk[nama]);
+        layerHover.setStyle({ color: warnaGaris() });
+        pane.classList.add('tampil');
+    }
+
+    // Kecamatan dipilih / sorotan dihapus lewat klik -> sembunyikan efek terangkat dulu
+    // (akan muncul lagi sendiri begitu kursor digerakkan)
+    if (window.WGF && typeof WGF.on === 'function') {
+        WGF.on('kecamatan', function () { sorotHover(null); });
+    }
+
     var kecTerakhir = null, terakhirCek = 0, sedangGeser = false;
 
     function sembunyi() {
         el.classList.remove('tampil');
         kecTerakhir = null;
+        sorotHover(null);                 // TAMBAH: efek terangkat ikut hilang
     }
 
     function layerKecamatanAktif() {
@@ -125,6 +183,7 @@
             terakhirCek = now;
             kecTerakhir = cariKecamatan(e.latlng);
             if (kecTerakhir) isi(kecTerakhir);
+            sorotHover(kecTerakhir);      // TAMBAH: kecamatan di bawah kursor "terangkat"
         }
         if (!kecTerakhir) { sembunyi(); return; }
 

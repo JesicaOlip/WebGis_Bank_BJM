@@ -1,4 +1,5 @@
 // ===== Panel kanan (Tahap 3B): tab Info, Analisis, Grafik =====
+// EDIT (Putaran 2): legenda TIDAK lagi dipindah ke kolom kanan. Sekarang legenda tetap di kiri bawah (legend.js)
 
 (function () {
     'use strict';
@@ -23,11 +24,11 @@
     var kecNama = null;         // nama kecamatan yang sedang ditampilkan di bagian "Info kecamatan"
 
     /* =================================================================
-     * BAGIAN ISI TAB "INFO": titik bank, kecamatan, legenda
+     * BAGIAN ISI TAB "INFO": titik bank dan kecamatan
      * ================================================================= */
     var secBank = h('section', { 'class': 'pkn-sec', 'aria-live': 'polite' });
     var secKec = h('section', { 'class': 'pkn-sec', 'aria-live': 'polite' });
-    var secLeg = h('section', { 'class': 'pkn-sec pkn-sec--leg' });
+    // HAPUS (Putaran 2): var secLeg (bagian legenda di panel kanan) sudah tidak dipakai
 
     function kepala(judul, ikon, aksi) {
         return h('div', { 'class': 'pkn-h' }, [
@@ -210,11 +211,11 @@
         W.emit('tab', id);                  // chart.js menunggu kabar ini untuk menggambar grafik
     }
 
-    // ----- Tab "Info" (tiga bagian) -----
+    // ----- Tab "Info" (dua bagian: titik bank dan kecamatan) -----
     var panelInfo = buatTab('info', { label: 'Info', icon: 'info-circle', order: 10 });
     panelInfo.appendChild(secBank);
     panelInfo.appendChild(secKec);
-    panelInfo.appendChild(secLeg);
+    // HAPUS (Putaran 2): panelInfo.appendChild(secLeg);
 
     // ----- Cegat pembuatan tab: analisis & grafik dibuat di panel kanan, bukan di panel kiri -----
     var asliTab = W.ui.tab, asliShow = W.ui.show;
@@ -238,23 +239,11 @@
         W.quick.refresh();
     }
 
-    // ----- Legenda: jendela sendiri di bawah panel Informasi -----
-    var jendelaLeg = h('aside', { 'class': 'wgf-legenda', 'aria-label': 'Legenda peta' });
-    L.DomEvent.disableClickPropagation(jendelaLeg);
-    L.DomEvent.disableScrollPropagation(jendelaLeg);
-    mapEl.appendChild(h('div', { 'class': 'wgf wgf-kolom' }, [root, jendelaLeg]));
-    secLeg.remove();
+    // ----- Kolom kanan: sekarang hanya berisi panel Informasi -----
+    // EDIT (Putaran 2): jendela legenda (jendelaLeg) dihapus. Legenda tetap di kiri bawah (legend.js)
+    mapEl.appendChild(h('div', { 'class': 'wgf wgf-kolom' }, [root]));
 
-    var kotakLegenda = document.querySelector('.legenda');
-    if (kotakLegenda) {
-        var kepalaLeg = kotakLegenda.querySelector('.legenda-kepala');
-        kepalaLeg.insertBefore(icon('list'), kepalaLeg.firstChild);
-        jendelaLeg.appendChild(kotakLegenda);
-    } else {
-        jendelaLeg.remove();
-    }
-
-    /* ----- EDIT (Tahap 3): tombol "Info" bernama di kanan atas peta (menggantikan tombol cepat di bawah) ----- */
+    /* ----- Tombol "Info" bernama di kanan atas peta (gayanya ada di css/kontrol-peta.css) ----- */
     var tombolInfo = h('button', {
         type: 'button', 'class': 'wgf-pbtn', title: 'Buka / tutup panel informasi', 'aria-label': 'Buka / tutup panel informasi',
         onclick: function (e) { e.currentTarget.blur(); setBuka(!terbuka); }

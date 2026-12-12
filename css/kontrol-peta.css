@@ -1,0 +1,125 @@
+/* ===== Kontrol peta: tombol panel kiri & kanan (Putaran 1: Tahap 1 + 2) ===== */
+/* File BARU: css/kontrol-peta.css */
+
+:root {
+    --pbtn-kiri: 56px;   /* EDIT: jarak tombol "Kantor Bank" dari tepi kiri. Kalau menempel ke tombol zoom, besarkan; kalau terlalu jauh, kecilkan */
+    --pbtn-atas: 10px;   /* EDIT: jarak dari atas peta. Samakan dengan posisi atas tombol zoom */
+}
+
+/* ---------------------------------------------------------------
+   1. Kontrol layer bawaan Leaflet (ikon tumpukan kertas) disembunyikan.
+      Pilihan layer sekarang ada di panel kiri > tab "Peta".
+      EDIT: hapus blok ini kalau mau memunculkannya lagi
+   --------------------------------------------------------------- */
+.leaflet-control-layers { display: none !important; }
+
+/* ---------------------------------------------------------------
+   2. Gaya dasar kedua tombol (kiri "Kantor Bank" dan kanan "Info")
+   --------------------------------------------------------------- */
+.leaflet-control.wgf-pctl {
+    background: none;
+    border: 0;
+    box-shadow: none;
+}
+.leaflet-control.wgf-pctl .wgf-pbtn {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    height: 40px;                                   /* EDIT: tinggi tombol kiri */
+    padding: 0 16px 0 13px;
+    border: 1px solid var(--warna-garis, #dbe6f3);
+    border-radius: var(--radius, 12px);
+    background: var(--warna-kartu, #ffffff);
+    color: var(--warna-teks, #1f2937);
+    font: 600 13.5px/1 var(--font-isi, 'Poppins', Arial, sans-serif);
+    white-space: nowrap;
+    box-shadow: var(--bayangan, 0 3px 14px rgba(30, 58, 95, .18));
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s, transform .15s;
+}
+.leaflet-control.wgf-pctl .wgf-pbtn i {
+    font-size: 15px;
+    color: var(--warna-utama-terang, #2f5d94);
+}
+.leaflet-control.wgf-pctl .wgf-pbtn:hover {
+    background: color-mix(in srgb, var(--warna-sorot, #4a8fd8) 12%, var(--warna-kartu, #ffffff));
+    border-color: var(--warna-sorot, #4a8fd8);
+    transform: translateY(-1px);
+}
+.leaflet-control.wgf-pctl .wgf-pbtn:focus-visible {
+    outline: 2px solid var(--warna-sorot, #4a8fd8);
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------
+   3. Tombol KIRI "Kantor Bank": di samping tombol zoom (seperti contoh ZonaGerai)
+   --------------------------------------------------------------- */
+.leaflet-left .leaflet-control.wgf-pctl:not(.wgf-pctl--kanan) {
+    position: absolute;
+    top: var(--pbtn-atas);
+    left: var(--pbtn-kiri);
+    margin: 0;
+    float: none;
+    clear: none;
+}
+/* Panel kiri terbuka -> tombol berwarna "aktif" (body diberi class wgf-sb-open oleh sidebar.js) */
+body.wgf-sb-open .leaflet-control.wgf-pctl:not(.wgf-pctl--kanan) .wgf-pbtn {
+    background: color-mix(in srgb, var(--warna-sorot, #4a8fd8) 16%, var(--warna-kartu, #ffffff));
+    border-color: var(--warna-sorot, #4a8fd8);
+    color: var(--warna-utama, #1e3a5f);
+}
+
+/* ---------------------------------------------------------------
+   4. Tombol KANAN "Info": lebih besar dan berwarna penuh supaya jelas bisa diklik
+   --------------------------------------------------------------- */
+.leaflet-control.wgf-pctl--kanan .wgf-pbtn {
+    height: 44px;                                   /* EDIT: tinggi tombol Info */
+    padding: 0 20px 0 16px;
+    font-size: 14px;
+    background: var(--warna-utama-terang, #2f5d94); /* EDIT: warna tombol Info */
+    border-color: var(--warna-utama-terang, #2f5d94);
+    color: #ffffff;
+}
+.leaflet-control.wgf-pctl--kanan .wgf-pbtn i { font-size: 17px; color: #ffffff; }
+.leaflet-control.wgf-pctl--kanan .wgf-pbtn:hover {
+    background: var(--warna-utama, #1e3a5f);
+    border-color: var(--warna-utama, #1e3a5f);
+}
+/* Panel Info terbuka -> tombol jadi versi pucat (sebagai tanda "sedang terbuka") */
+body.wgf-kanan-open .leaflet-control.wgf-pctl--kanan .wgf-pbtn {
+    background: color-mix(in srgb, var(--warna-sorot, #4a8fd8) 16%, var(--warna-kartu, #ffffff));
+    border-color: var(--warna-sorot, #4a8fd8);
+    color: var(--warna-utama, #1e3a5f);
+}
+body.wgf-kanan-open .leaflet-control.wgf-pctl--kanan .wgf-pbtn i { color: var(--warna-utama-terang, #2f5d94); }
+
+/* Panel Info terbuka -> kontrol kanan bergeser ke kiri panel, supaya tombol Info tidak tertutup */
+.leaflet-top.leaflet-right { transition: right .26s ease; }
+body.wgf-kanan-open .leaflet-top.leaflet-right { right: calc(var(--pk-w, 344px) + 12px); }
+
+/* ---------------------------------------------------------------
+   5. Mode gelap
+   --------------------------------------------------------------- */
+[data-theme="dark"] .leaflet-control.wgf-pctl .wgf-pbtn i { color: var(--warna-sorot, #7fb2ee); }
+[data-theme="dark"] .leaflet-control.wgf-pctl--kanan .wgf-pbtn {
+    background: var(--warna-sorot, #7fb2ee);
+    border-color: var(--warna-sorot, #7fb2ee);
+    color: #0b1220;
+}
+[data-theme="dark"] .leaflet-control.wgf-pctl--kanan .wgf-pbtn i { color: #0b1220; }
+[data-theme="dark"] .leaflet-control.wgf-pctl--kanan .wgf-pbtn:hover { filter: brightness(1.1); background: var(--warna-sorot, #7fb2ee); }
+[data-theme="dark"] body.wgf-kanan-open .leaflet-control.wgf-pctl--kanan .wgf-pbtn,
+body.wgf-kanan-open [data-theme="dark"] .leaflet-control.wgf-pctl--kanan .wgf-pbtn { color: var(--warna-teks, #f3f4f6); }
+
+/* ---------------------------------------------------------------
+   6. HP: panel kanan jadi lembar bawah, jadi kontrol kanan tidak perlu bergeser
+   --------------------------------------------------------------- */
+@media (max-width: 720px) {
+    body.wgf-kanan-open .leaflet-top.leaflet-right { right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .leaflet-top.leaflet-right,
+    .leaflet-control.wgf-pctl .wgf-pbtn { transition: none !important; }
+}

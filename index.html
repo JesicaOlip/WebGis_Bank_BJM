@@ -29,12 +29,15 @@
         <link rel="stylesheet" href="css/panel-kiri.css">
         <link rel="stylesheet" href="css/panel-kanan.css">
         <link rel="stylesheet" href="css/tema.css">
+        <link rel="stylesheet" href="css/kontrol-peta.css">
+        <link rel="stylesheet" href="css/legenda.css">
+        <link rel="stylesheet" href="css/rute-bank.css">
         <link rel="stylesheet" href="css/peta-efek.css">
         <link rel="stylesheet" href="css/rotasi.css">
         <link rel="stylesheet" href="css/dark-mode.css">
         <title>PARAKBANK | Peta Kantor Bank Banjarmasin</title>
         <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231e3a5f'/%3E%3Cpath d='M16 5 L27 12 H5 Z' fill='%23fff'/%3E%3Crect x='8' y='14' width='2.6' height='8' rx='1' fill='%23fff'/%3E%3Crect x='12.7' y='14' width='2.6' height='8' rx='1' fill='%23fff'/%3E%3Crect x='17.4' y='14' width='2.6' height='8' rx='1' fill='%23fff'/%3E%3Crect x='22' y='14' width='2.6' height='8' rx='1' fill='%23fff'/%3E%3Crect x='6' y='23.5' width='20' height='2.5' rx='1.2' fill='%23fff'/%3E%3C/svg%3E">
-
+`
     </head>
     <body>
         <header class="nav-peta">
@@ -83,7 +86,9 @@
         <script src="js/qgis2web_expressions.js"></script>
         <script src="js/leaflet.js"></script>
         <script src="js/leaflet-rotate.min.js"></script>
+        <!-- DIMATIKAN (Putaran 3): dobel dengan baris di atas. Kalau rotasi jadi tidak jalan, aktifkan baris ini dan matikan yang atasnya
         <script src="https://unpkg.com/leaflet-rotate@0.2.8/dist/leaflet-rotate-src.js"></script>
+        -->
         <script src="js/L.Control.Layers.Tree.min.js"></script>
         <script src="js/L.Control.Locate.min.js"></script>
         <script src="js/multi-style-layer.js"></script>
@@ -128,6 +133,7 @@
         <script src="js/features/kecamatan-warna.js"></script>
         <script src="js/features/kecamatan-hover.js"></script>
         <script src="js/features/panel-kanan.js"></script>
+        <script src="js/features/rute-bank.js"></script>
         <script src="js/features/nearest.js"></script>
         <script src="js/features/coverage.js"></script>
         <script src="js/features/chart.js"></script>

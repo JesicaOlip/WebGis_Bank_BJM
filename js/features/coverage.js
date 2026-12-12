@@ -1,3 +1,4 @@
+// EDIT (Putaran 3): pin tidak lagi di pane alat (penyebab ikut berputar) + label radius & jarak terdekat
 (function () {
     'use strict';
 
@@ -84,7 +85,8 @@
         point = ll;
         var a = analyze(ll), ok = a.inside.length > 0;
         if (!pin) {
-            pin = L.marker(ll, { pane: TOOL_PANE, draggable: true, keyboard: false, title: 'Titik yang dicek (geser untuk memindahkan)', zIndexOffset: 900, icon: pinIcon(ok) }).addTo(map);
+            // GANTI (Putaran 3): "pane: TOOL_PANE" dihapus dari pin, supaya memakai pane titik yang tidak ikut berputar
+            pin = L.marker(ll, { draggable: true, keyboard: false, title: 'Titik yang dicek (geser untuk memindahkan)', zIndexOffset: 900, icon: pinIcon(ok) }).addTo(map);
             pin.on('dragend', function () { place(pin.getLatLng(), false); });
         } else { pin.setLatLng(ll); pin.setIcon(pinIcon(ok)); }
         var col = statusColor(ok);
@@ -100,7 +102,12 @@
         }
         if (a.nearest && !ok) {
             nearLine = L.polyline([ll, a.nearest.rec.ll], { pane: TOOL_PANE, color: col, weight: 2.5, dashArray: '6 7', interactive: false }).addTo(ringGroup);
+            // TAMBAH (Putaran 3): label jarak di garis ke bank terdekat
+            if (U.tag && U.titikPada) U.tag(U.titikPada([ll, a.nearest.rec.ll], 0.5), null, null, 'Terdekat ' + U.fmtDist(a.nearest.d)).addTo(ringGroup);
         }
+        // TAMBAH (Putaran 3): label radius di tepi atas lingkaran
+        if (U.tag) U.tag(L.latLng(ll.lat + RADIUS() / 111320, ll.lng), null, null, 'Radius ' + U.fmtNum(RADIUS() / 1000, 1) + ' km').addTo(ringGroup);
+
         render(a);
         btnClear.hidden = false;
         W.quick.refresh();

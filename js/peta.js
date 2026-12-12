@@ -1258,7 +1258,7 @@ var obj3 = {};
         rotationOrigin: 'center center',
         icon: L.icon({
             iconUrl: 'markers/BankBPD_9.svg',
-            iconSize: [14.44, 14.44]
+            iconSize: [22, 22]
         }),
                 interactive: true,
             }
@@ -1327,7 +1327,7 @@ var obj3 = {};
         rotationOrigin: 'center center',
         icon: L.icon({
             iconUrl: 'markers/BankSwasta_10.svg',
-            iconSize: [14.44, 14.44]
+            iconSize: [22, 22]
         }),
                 interactive: true,
             }
@@ -1396,7 +1396,7 @@ var obj3 = {};
         rotationOrigin: 'center center',
         icon: L.icon({
             iconUrl: 'markers/BankBUMN_11.svg',
-            iconSize: [14.44, 14.44]
+            iconSize: [22, 22]
         }),
                 interactive: true,
             }

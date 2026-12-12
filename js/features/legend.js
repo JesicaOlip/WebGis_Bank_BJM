@@ -1,7 +1,12 @@
 // ===== Fitur #9: Legenda yang bisa dilipat =====
 // Menampilkan legenda hanya untuk layer yang sedang aktif di peta
+// EDIT (Putaran 2): legenda tetap di kiri bawah peta (tidak lagi dipindah ke kolom kanan).
+//                   Ikon di kepala legenda dibuat di sini, bukan lagi oleh panel-kanan.js
 (function () {
     if (!window.map) return;
+
+    // TAMBAH: layar selebar ini atau lebih -> legenda terbuka saat web dibuka; kalau lebih sempit, terlipat
+    var BUKA_AWAL_MIN_LEBAR = 1000;
 
     // Daftar legenda: nama layer (variabel dari peta.js) + isi legenda (gambar di folder legend/)
     var FOLDER = 'legend/';
@@ -65,8 +70,10 @@
         options: { position: 'bottomleft' },
         onAdd: function () {
             wadah = L.DomUtil.create('div', 'legenda leaflet-control');
+            // EDIT: ditambah ikon daftar di kepala legenda
             wadah.innerHTML =
                 '<button type="button" class="legenda-kepala" aria-expanded="true">' +
+                '<i class="fas fa-list legenda-ikon" aria-hidden="true"></i>' +
                 '<span>Legenda</span><span class="legenda-panah">▾</span></button>' +
                 '<div class="legenda-isi"></div>';
             isi = wadah.querySelector('.legenda-isi');
@@ -80,8 +87,8 @@
                 kepala.setAttribute('aria-expanded', tutup ? 'false' : 'true');
             });
 
-            // Di layar kecil, awalnya terlipat
-            if (window.innerWidth < 650) {
+            // EDIT: di layar yang lebih sempit dari BUKA_AWAL_MIN_LEBAR, awalnya terlipat
+            if (window.innerWidth < BUKA_AWAL_MIN_LEBAR) {
                 wadah.classList.add('tertutup');
                 kepala.setAttribute('aria-expanded', 'false');
             }

@@ -1,4 +1,5 @@
 // ===== Fitur #11-#14: Popup kartu, Google Maps, foto kantor, status buka/tutup =====
+// EDIT (Putaran 3): kartu bank dapat bagian "Kantor bank terdekat · via jalan" (diisi rute-bank.js)
 (function () {
     if (!window.map) return;
 
@@ -60,9 +61,19 @@
             '" data-id="' + esc(id) + '" data-urut="0"></div>';
     }
     // Coba ekstensi lain kalau gagal, hapus kotak foto kalau semuanya gagal
+    // EDIT (Putaran 3): sekaligus mengisi bagian "Kantor bank terdekat" (jalan terus walau kartu tanpa foto)
     function pasangFoto(popup) {
         var el = (popup.getElement && popup.getElement()) || popup._container;
-        var img = el && el.querySelector('.pk-foto img');
+        if (!el) return;
+
+        // TAMBAH (Putaran 3): isi daftar bank terdekat (rute-bank.js)
+        var dekat = el.querySelector('.pk-dekat');
+        if (dekat) {
+            if (window.WGF && WGF.ruteBank) WGF.ruteBank.isiKartu(dekat, function () { if (popup.update) popup.update(); });
+            else dekat.hidden = true;
+        }
+
+        var img = el.querySelector('.pk-foto img');
         if (!img) return;
         var c = cfgFoto();
         var id = img.getAttribute('data-id');
@@ -161,6 +172,15 @@
         return '<div class="pk-baris"><span>Jam Operasional</span><b>' + badge + daftar + '</b></div>';
     }
 
+    // TAMBAH (Putaran 3): wadah "Kantor bank terdekat · via jalan" (isinya diisi rute-bank.js setelah kartu tampil)
+    function htmlDekat(p, ll) {
+        return '<div class="pk-dekat" data-id="' + esc(ada(p['ID']) ? p['ID'] : '') + '" data-lat="' + ll.lat + '" data-lng="' + ll.lng + '">' +
+            '<div class="pk-dekat-h"><span>Kantor bank terdekat · via jalan</span>' +
+            '<button type="button" class="pk-dekat-lihat">Lihat di peta</button></div>' +
+            '<div class="pk-dekat-isi"></div>' +
+        '</div>';
+    }
+
     // ----- Kartu popup bank (#11, #12) -----
     function htmlBank(p, ll, g) {
         // Tombol Google Maps memakai koordinat titik bank
@@ -177,6 +197,7 @@
                 baris('Kecamatan', p['Kecamatan']) +
                 baris('Alamat', p['Alamat']) +
                 htmlJam(p['Jam Operas']) +
+                htmlDekat(p, ll) +      // TAMBAH (Putaran 3)
                 '<a class="pk-tombol" href="' + maps + '" target="_blank" rel="noopener">Buka di Google Maps ↗</a>' +
             '</div>' +
         '</div>';
