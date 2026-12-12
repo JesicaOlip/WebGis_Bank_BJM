@@ -4,7 +4,7 @@ Pemetaan sebaran kantor bank (KCU/KCP/Unit) di 5 kecamatan Kota Banjarmasin.
 Mata kuliah Geoinformatika. Dibuat dengan QGIS + Leaflet (qgis2web).
 
 ## Struktur
-- `index.html`: halaman peta
+- `peta.html`: halaman peta
 - `js/peta.js`: layer & kontrol hasil ekspor qgis2web
 - `js/features/`: fitur kustom, satu file per fitur
 - `js/config.js`, `js/app.js`: pengaturan & inisialisasi
@@ -51,11 +51,11 @@ Mata kuliah Geoinformatika. Dibuat dengan QGIS + Leaflet (qgis2web).
 | File | Pemilik | Aturan |
 |---|---|---|
 | `css/variables.css`, `css/style.css`, `js/config.js` | Jesica | Farissa tidak mengedit. CSS Farissa ada di `sidebar.css` dan `analisis.css` |
-| `index.html` | Tidak ada | Daftar `<script>` dan `<link>` sudah lengkap, tidak diedit lagi |
+| `peta.html` | Tidak ada | Daftar `<script>` dan `<link>` sudah lengkap, tidak diedit lagi |
 | `js/app.js` | Tidak ada | Dikosongkan, tiap file fitur jalan sendiri saat dimuat |
 | `js/peta.js`, `css/qgis2web.css`, `data/` | Tidak ada | Hasil ekspor, tidak diedit |
 
-Elemen HTML baru (sidebar, tombol bawah, kotak grafik) dibuat lewat JavaScript di file fiturnya masing-masing, bukan ditambahkan ke `index.html`.
+Elemen HTML baru (sidebar, tombol bawah, kotak grafik) dibuat lewat JavaScript di file fiturnya masing-masing, bukan ditambahkan ke `peta.html`.
 Warna di CSS memakai variabel dari `variables.css`, misalnya `var(--warna-latar)`, supaya mode gelap otomatis berlaku.
 
 ### Fungsi bersama (dibuat Jesica, dipanggil Farissa)

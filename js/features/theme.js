@@ -1,5 +1,5 @@
 // ===== Fitur #2: Mode terang/gelap =====
-// Dipakai di index.html (peta) dan beranda.html
+// Dipakai di peta.html (peta) dan beranda.html
 (function () {
     var KUNCI = 'tema-webgis';
 
@@ -44,7 +44,7 @@
         terapkan(baru);
     }
 
-    // Tombol di halaman peta: tombolnya sudah ada di navbar (index.html), tinggal disambungkan
+    // Tombol di halaman peta: tombolnya sudah ada di navbar (peta.html), tinggal disambungkan
     function buatTombolPeta() {
         var tombol = document.querySelector('.nav-peta .tombol-tema');
         if (tombol) tombol.addEventListener('click', ganti);

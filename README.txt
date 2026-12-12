@@ -2,7 +2,7 @@
 
 This export is completely "self-contained".
 
-To view the map, simply open "index.html" by double-clicking it.
+To view the map, simply open "peta.html" by double-clicking it.
 No web server or additional software is required.
 
 The map works because all the required JavaScript libraries are included
@@ -12,8 +12,8 @@ directly from the local files.
 ## Publishing on a Website
 
 If you upload the entire folder to a web server, the map will work 
-immediately by opening the "index.html" file.
+immediately by opening the "peta.html" file.
 
 Example:
 
-"https://www.example.com/my-map/index.html"
+"https://www.example.com/my-map/peta.html"

@@ -1,5 +1,5 @@
 // ===== Animasi perpindahan halaman beranda <-> peta =====
-// File BARU: js/features/transisi.js  (dipasang di beranda.html DAN index.html, tepat di bawah <body>)
+// File BARU: js/features/transisi.js  (dipasang di beranda.html DAN peta.html, tepat di bawah <body>)
 (function () {
     'use strict';
 
@@ -32,7 +32,7 @@
     function tujuanDari(path) {
         var file = String(path || '').split('/').pop().toLowerCase();
         if (file === 'beranda.html') return 'beranda';
-        if (file === 'index.html' || file === 'peta.html') return 'peta';
+        if (file === 'peta.html' || file === 'peta.html') return 'peta';
         return null;
     }
 

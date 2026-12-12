@@ -1,13 +1,13 @@
 // ===== Navbar halaman peta (Tahap 1, revisi 2) =====
 // File: js/features/navbar-peta.js. GANTI SELURUH ISI file dengan kode ini
-// Dipakai di index.html saja (navbar.js itu milik beranda)
+// Dipakai di peta.html saja (navbar.js itu milik beranda)
 // Tugasnya: menyambungkan tombol navbar ke kontrol peta yang sudah ada
 (function () {
     if (!window.map) return;
 
     function el(id) { return document.getElementById(id); }
 
-    // Tombol di navbar (id-nya ada di index.html)
+    // Tombol di navbar (id-nya ada di peta.html)
     var tombolLokasi = el('nav-lokasi');
     var tombolReset = el('nav-reset');
 
