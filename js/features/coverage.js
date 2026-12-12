@@ -18,7 +18,7 @@
         return k ? window[k] : null;
     })();
 
-    var panel = W.ui.tab('analisis', { label: 'Analisis', icon: 'bullseye', order: 30 });
+    var panel = W.ui.tab('analisis', { label: 'Sekitarku', icon: 'location-arrow', order: 30 });
     var res = h('div', { 'class': 'wgf-cres', 'aria-live': 'polite' });
     var btnPick = h('button', { type: 'button', 'class': 'wgf-btn wgf-btn--primary', onclick: start }, [icon('bullseye'), h('span', { text: 'Pilih titik di peta' })]);
     var btnClear = h('button', { type: 'button', 'class': 'wgf-btn', hidden: true, onclick: clearAll }, [icon('times'), h('span', { text: 'Hapus' })]);
@@ -29,7 +29,7 @@
     var title = 'Cek jangkauan ' + U.fmtNum(RADIUS() / 1000, 1) + ' km';
     var card = h('section', { 'class': 'wgf-card', id: 'wgf-coverage', 'aria-labelledby': 'wgf-coverage-h' }, [
         h('h3', { id: 'wgf-coverage-h' }, [icon('bullseye'), title]),
-        h('p', { 'class': 'wgf-help', text: 'Klik sembarang titik di peta untuk melihat apakah ada kantor bank dalam radius ' + U.fmtNum(RADIUS() / 1000, 1) + ' km, dan berapa jumlahnya.' }),
+        h('p', { 'class': 'wgf-help', text: 'Klik titik di peta untuk melihat kantor bank dalam radius ' + U.fmtNum(RADIUS() / 1000, 1) + ' km.' }),
         h('div', { 'class': 'wgf-acts' }, [btnPick, btnClear]),
         res
     ]);
@@ -139,7 +139,7 @@
             icon('map-pin'),
             h('div', {}, [
                 h('b', { text: a.kec ? 'Kecamatan ' + a.kec.name.replace(/^Banjarmasin\s+/, 'Banjarmasin ') : 'Di luar batas Kota Banjarmasin' }),
-                h('small', { text: point.lat.toFixed(5) + ', ' + point.lng.toFixed(5) })
+                h('small', { text: 'Titik yang kamu pilih' })
             ])
         ]));
         if (!a.kec && W.kec.list.length) res.appendChild(h('p', { 'class': 'wgf-note wgf-note--warn', text: 'Titik ini di luar Kota Banjarmasin. Hasil hanya menghitung kantor di dalam kota.' }));
@@ -166,7 +166,7 @@
                 ], 1)
             ]));
         }
-        res.appendChild(h('p', { 'class': 'wgf-scope', text: (W.filterActive() ? 'Dihitung dari ' + a.pool.length + ' kantor yang tampil (filter aktif). ' : 'Dihitung dari semua ' + a.pool.length + ' kantor. ') + 'Jarak garis lurus.' }));
+        res.appendChild(h('p', { 'class': 'wgf-scope', text: (W.filterActive() ? 'Hanya dari ' + a.pool.length + ' kantor yang tampil (filter aktif). ' : '') + 'Jarak diukur lurus.' }));
         if (W.filterActive()) res.lastChild.appendChild(h('button', { type: 'button', 'class': 'wgf-link', text: 'Pakai semua kantor', onclick: W.resetFilter }));
     }
 

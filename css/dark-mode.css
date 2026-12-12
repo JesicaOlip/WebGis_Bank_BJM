@@ -85,3 +85,9 @@
     background: var(--warna-kartu);
     color: var(--warna-teks);
 }
+
+/* ===== Peta gelap: area kosong (basemap polos) ikut gelap (Tahap 1) ===== */
+html[data-theme="dark"] #map,
+html[data-theme="dark"] .leaflet-container {
+    background: var(--warna-latar) !important;
+}

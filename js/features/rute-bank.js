@@ -1,9 +1,8 @@
-// ===== Rute ke kantor bank terdekat (Putaran 3, Tahap 6) =====
-// File BARU: js/features/rute-bank.js
+// ===== Rute ke kantor bank terdekat (Tahap 3, revisi) =====
 // Tugas:
-//  1. Saat satu bank dipilih: cari kantor bank terdekat, ambil rute jalan (OSRM), gambar di peta
-//     lengkap dengan label "1 · Nama · 5,9 km · 8 mnt".
-//  2. Mengisi bagian "Kantor bank terdekat · via jalan" di kartu info (lihat popup.js).
+//  1. Saat satu bank dipilih: cari SEMUA kantor bank lain dalam radius 2,5 km,
+//     ambil jarak lewat jalan (OSRM), gambar rute 3 terdekat di peta.
+//  2. Mengisi bagian "Kantor bank terdekat" di kartu info (lihat popup.js).
 //  3. Menyediakan U.tag (label di peta) dan U.titikPada (titik di sepanjang garis),
 //     dipakai juga oleh nearest.js dan coverage.js.
 (function () {
@@ -17,13 +16,16 @@
 
     // EDIT: pengaturan
     var CFG = {
-        JUMLAH: 2,                                 // berapa kantor terdekat yang dicari (rute digambar untuk semuanya)
+        GAMBAR: 3,                                 // berapa kantor terdekat yang rutenya digambar di peta (sisanya hanya di daftar kartu)
+        KANDIDAT_MAKS: 40,                         // batas jumlah kantor yang dihitung jaraknya lewat jalan
         GAMBAR_DI_PETA: true,                      // false = hanya daftar di kartu, rute tidak digambar di peta
         URL: 'https://router.project-osrm.org/route/v1/driving/',
+        URL_TABEL: 'https://router.project-osrm.org/table/v1/driving/',
         TIMEOUT_MS: 10000,
-        WARNA: ['#c0334d', '#d97706', '#2f5d94'],  // warna rute 1, 2, 3
+        WARNA: ['#1e3a5f', '#2f5d94', '#4a8fd8'],  // EDIT: warna rute 1, 2, 3 (biru tua ke biru muda, senada tema)
         POSISI_LABEL: [0.5, 0.35, 0.65]            // letak label di sepanjang garis (supaya tidak bertumpuk)
     };
+    function radius() { return W.config.RADIUS_M || 2500; }
 
     /* ---------- alat bantu ---------- */
     function esc(t) {
@@ -35,7 +37,7 @@
         return s.length > n ? s.slice(0, n - 1) + '…' : s;
     }
 
-    // Label di peta (tetap tegak walau peta diputar karena memakai pane titik biasa)
+    // Label di peta (gaya ada di css/rute-bank.css)
     function tag(ll, nomor, warna, teks, z) {
         var html = '<div class="wgf-rtag-i">' +
             (nomor ? '<b style="background:' + warna + '">' + nomor + '</b>' : '') +
@@ -68,6 +70,7 @@
     /* ---------- rute jalan (OSRM) + simpanan sementara ---------- */
     var cacheRute = {}, cacheDaftar = {};
 
+    // Garis rute satu pasang kantor
     function ambilRute(a, b) {
         var key = a.id + '>' + b.id;
         if (cacheRute[key]) return cacheRute[key];
@@ -96,17 +99,64 @@
         return p;
     }
 
-    // Daftar kantor terdekat dari satu bank (hanya yang sedang tampil di peta)
+    // Jarak + waktu lewat jalan dari satu kantor ke banyak kantor sekaligus (satu permintaan)
+    function ambilTabel(rec, cand) {
+        var koord = [rec].concat(cand.map(function (n) { return n.rec; }))
+            .map(function (r) { return r.ll.lng + ',' + r.ll.lat; }).join(';');
+        var url = CFG.URL_TABEL + koord + '?sources=0&annotations=distance,duration';
+        var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctl) ctl.abort(); }, CFG.TIMEOUT_MS);
+        return fetch(url, ctl ? { signal: ctl.signal } : undefined)
+            .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(function (j) {
+                clearTimeout(timer);
+                var d = j && j.distances && j.distances[0];
+                var t = j && j.durations && j.durations[0];
+                if (!d && !t) throw new Error('tabel kosong');
+                return cand.map(function (n, i) {
+                    var jd = (d && d[i + 1] != null) ? d[i + 1] : null;
+                    var wt = (t && t[i + 1] != null) ? t[i + 1] : null;
+                    return {
+                        rec: n.rec,
+                        jarak: jd != null ? jd : n.d,
+                        menit: wt != null ? Math.max(1, Math.round(wt / 60)) : null,
+                        jalan: jd != null,
+                        titik: null
+                    };
+                });
+            })
+            .catch(function (err) {
+                clearTimeout(timer);
+                console.warn('[rute-bank.js] tabel jarak gagal, dipakai garis lurus:', err && err.message);
+                return cand.map(function (n) { return { rec: n.rec, jarak: n.d, menit: null, jalan: false, titik: null }; });
+            });
+    }
+
+    // Semua kantor lain dalam radius 2,5 km dari satu bank (hanya yang sedang tampil di peta)
     function ambil(rec) {
         var pool = W.visible().filter(function (r) { return r !== rec; });
-        var t = W.nearest(rec.ll, CFG.JUMLAH, pool);
-        var key = rec.id + ':' + t.map(function (n) { return n.rec.id; }).join(',');
+        var cand = W.nearest(rec.ll, 0, pool)
+            .filter(function (n) { return n.d <= radius(); })
+            .slice(0, CFG.KANDIDAT_MAKS);
+        if (!cand.length) return Promise.resolve([]);
+        var key = rec.id + ':' + cand.map(function (n) { return n.rec.id; }).join(',');
         if (cacheDaftar[key]) return cacheDaftar[key];
-        var p = Promise.all(t.map(function (n) {
-            return ambilRute(rec, n.rec).then(function (r) {
-                return { rec: n.rec, jarak: r.jarak, menit: r.menit, jalan: r.jalan, titik: r.titik };
-            });
-        })).then(function (daftar) {
+
+        function urut(a, b) { return a.jarak - b.jarak; }
+        var p = ambilTabel(rec, cand).then(function (daftar) {
+            // batas 2,5 km juga berlaku untuk jarak lewat jalan
+            daftar = daftar.filter(function (r) { return !r.jalan || r.jarak <= radius(); }).sort(urut);
+            // garis rute hanya untuk beberapa yang terdekat
+            return Promise.all(daftar.map(function (r, i) {
+                if (i >= CFG.GAMBAR) return r;
+                return ambilRute(rec, r.rec).then(function (rt) {
+                    r.titik = rt.titik;
+                    if (rt.jalan) { r.jarak = rt.jarak; r.menit = rt.menit; r.jalan = true; }
+                    return r;
+                });
+            }));
+        }).then(function (daftar) {
+            daftar.sort(urut);
             if (daftar.length && daftar.every(function (r) { return !r.jalan; })) delete cacheDaftar[key];
             return daftar;
         });
@@ -137,9 +187,10 @@
             if (saya !== token || W.active() !== rec) return;      // pilihan sudah berganti
             var g = L.layerGroup();
             daftar.forEach(function (r, i) {
+                if (!r.titik) return;                              // hanya yang terdekat yang digambar
                 var warna = CFG.WARNA[i % CFG.WARNA.length];
-                g.addLayer(L.polyline(r.titik, { pane: PANE, color: '#ffffff', weight: 8, opacity: 0.9, lineCap: 'round', lineJoin: 'round', interactive: false }));
-                g.addLayer(L.polyline(r.titik, { pane: PANE, color: warna, weight: 4.5, opacity: 1, dashArray: r.jalan ? null : '7 8', lineCap: 'round', lineJoin: 'round', interactive: false }));
+                g.addLayer(L.polyline(r.titik, { pane: PANE, color: '#ffffff', weight: 7.5, opacity: 0.9, lineCap: 'round', lineJoin: 'round', interactive: false }));
+                g.addLayer(L.polyline(r.titik, { pane: PANE, color: warna, weight: 4, opacity: 1, dashArray: r.jalan ? null : '7 8', lineCap: 'round', lineJoin: 'round', interactive: false }));
                 // lencana nomor di atas bank tujuan
                 g.addLayer(L.marker(r.rec.ll, {
                     icon: L.divIcon({ className: 'wgf-rno', html: '<span style="background:' + warna + '">' + (i + 1) + '</span>', iconSize: [26, 26], iconAnchor: [13, 36] }),
@@ -147,20 +198,23 @@
                 }));
                 // label di sepanjang garis
                 var frac = CFG.POSISI_LABEL[i % CFG.POSISI_LABEL.length];
-                g.addLayer(tag(titikPada(r.titik, frac), i + 1, warna, pendek(r.rec.name, 26) + ' · ' + teksJarak(r) + (r.jalan ? '' : ' (lurus)')));
+                g.addLayer(tag(titikPada(r.titik, frac), i + 1, warna, pendek(r.rec.name, 24) + ' · ' + teksJarak(r) + (r.jalan ? '' : ' (lurus)')));
             });
             g.addTo(map);
             grup = g;
         });
     }
 
-    // Zoom supaya bank terpilih dan semua rutenya kelihatan
+    // Zoom supaya bank terpilih dan semua kantor terdekatnya kelihatan
     function lihat(rec) {
         rec = rec || W.active();
         if (!rec) return;
         ambil(rec).then(function (daftar) {
             var b = L.latLngBounds([rec.ll]);
-            daftar.forEach(function (r) { r.titik.forEach(function (p) { b.extend(p); }); });
+            daftar.forEach(function (r) {
+                b.extend(r.rec.ll);
+                if (r.titik) r.titik.forEach(function (p) { b.extend(p); });
+            });
             var o = U.viewPadding(100); o.maxZoom = 16; o.duration = 0.8;
             map.flyToBounds(b.pad(0.08), o);
         });
@@ -182,15 +236,22 @@
         var rec = cariRec(node);
         if (!rec) { node.hidden = true; return; }
         var isi = node.querySelector('.pk-dekat-isi');
+        var judul = node.querySelector('.pk-dekat-h span');
         var tombol = node.querySelector('.pk-dekat-lihat');
+        var km = U.fmtNum(radius() / 1000, 1);
         if (tombol && !tombol._terpasang) {
             tombol._terpasang = true;
             tombol.addEventListener('click', function () { lihat(rec); });
         }
-        U.clear(isi).appendChild(h('p', { 'class': 'pk-dekat-muat' }, [icon('spinner fa-spin'), ' Mencari rute…']));
+        U.clear(isi).appendChild(h('p', { 'class': 'pk-dekat-muat' }, [icon('spinner fa-spin'), ' Mencari kantor terdekat…']));
         ambil(rec).then(function (daftar) {
             U.clear(isi);
-            if (!daftar.length) { node.hidden = true; return; }
+            if (judul) judul.textContent = daftar.length ? 'Terdekat · ' + daftar.length + ' kantor dalam ' + km + ' km' : 'Kantor bank terdekat';
+            if (!daftar.length) {
+                isi.appendChild(h('p', { 'class': 'pk-dekat-muat', text: 'Tidak ada kantor bank lain dalam radius ' + km + ' km.' }));
+                if (selesai) selesai();
+                return;
+            }
             daftar.forEach(function (r, i) {
                 isi.appendChild(h('button', {
                     type: 'button', 'class': 'pk-dekat-baris', title: 'Lihat ' + r.rec.name,

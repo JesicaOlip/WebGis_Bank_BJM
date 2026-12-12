@@ -60,14 +60,20 @@
         return ada;
     }
 
-    // Bayangan tampil kalau layer "Wilayah Kecamatan" aktif (dan tidak sedang pakai peta dasar, kalau diatur begitu)
+        // GANTI (Tahap 2): bayangan tampil kalau SALAH SATU layer kecamatan aktif
+    var LAYER_KEC = ['layer_WilayahKecamatan_0', 'layer_JumlahKantorperKecamatan_1', 'layer_KepadatanKantorperKecamatan_2'];
+    function adaLayerKecamatan() {
+        return LAYER_KEC.some(function (n) { return window[n] && map.hasLayer(window[n]); });
+    }
+
+    // Bayangan tampil kalau ada layer kecamatan aktif (dan tidak sedang pakai peta dasar, kalau diatur begitu)
     function sinkron() {
-        var perlu = map.hasLayer(layer_WilayahKecamatan_0);
+        var perlu = adaLayerKecamatan();
         if (perlu && B.sembunyiDenganBasemap && adaBasemap()) perlu = false;
         if (perlu && !map.hasLayer(layerBayangan)) map.addLayer(layerBayangan);
         if (!perlu && map.hasLayer(layerBayangan)) map.removeLayer(layerBayangan);
     }
-    layer_WilayahKecamatan_0.on('add remove', sinkron);
+    LAYER_KEC.forEach(function (n) { if (window[n]) window[n].on('add remove', sinkron); });
     map.on('layeradd layerremove', function (e) {
         if (e.layer instanceof L.TileLayer) setTimeout(sinkron, 80);   // peta dasar diganti
     });

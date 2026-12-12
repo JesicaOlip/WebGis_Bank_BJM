@@ -136,7 +136,7 @@
         renderCard();
         if (opts.zoom !== false) {
             var o = U.viewPadding(150);
-            o.maxZoom = CFG.ZOOM_MAKS; o.duration = 0.7;
+            o.maxZoom = CFG.ZOOM_MAKS; o.duration = 0.5;
             map.flyToBounds(k.bounds, o);
         }
         W.emit('kecamatan', k.name);
@@ -158,40 +158,59 @@
         if (pop && src && !W.recOfLayer(src)) map.closePopup(pop);
     }
 
-        /* TAMBAH (Tahap 5): zoom bertahap tiap klik */
-    var kunci = false;                       // cegah klik beruntun selagi peta masih bergerak
-    function kunciSebentar(ms) {
-        kunci = true;
-        setTimeout(function () { kunci = false; }, ms || 850);
-    }
+        /* GANTI (Tahap 2, revisi): klik kecamatan bertahap
+       klik 1 -> zoom ke kecamatan | klik 2 (kecamatan sama) -> zoom ke titik yang dipencet | klik 3 -> keluar */
+    var terakhirKlik = 0;        // supaya dobel-klik tidak terhitung dua kali
+    var zoomTitikDi = null;      // nama kecamatan yang klik ke-2 nya sudah dipakai
+
+    // Kecamatan dipilih / dilepas -> hitungan klik mulai dari awal lagi
+    W.on('kecamatan', function () { zoomTitikDi = null; });
 
     function kembaliKeAwal() {
         clear();                              // lepas sorotan kecamatan
-        kunciSebentar(1000);
+        if (window.resetTampilan) { window.resetTampilan(); return; }
         var o = U.viewPadding(40);
-        o.duration = 0.9;
+        o.duration = 0.6;
         map.flyToBounds(L.latLngBounds(CFG.tampilanAwal), o);
     }
 
-    function zoomBertahap(latlng) {
-        var maks = Math.min(CFG.zoomKlikMaks, map.getMaxZoom());
-        var z = map.getZoom();
-        if (z >= maks - 0.01) { kembaliKeAwal(); return; }      // sudah mentok -> kembali ke awal
-        kunciSebentar();
-        map.flyTo(latlng, Math.min(z + CFG.langkahZoom, maks), { duration: 0.7 });
+    // Zoom ke titik yang dipencet; titik diletakkan di tengah area yang tidak tertutup panel
+    function zoomKeTitik(latlng) {
+        var z = Math.min(CFG.zoomKlikMaks, map.getMaxZoom(), map.getZoom() + CFG.langkahZoom);
+        var o = U.viewPadding(40);
+        var dx = (o.paddingTopLeft[0] - o.paddingBottomRight[0]) / 2;
+        var dy = (o.paddingTopLeft[1] - o.paddingBottomRight[1]) / 2;
+        var pusat = map.unproject(map.project(latlng, z).subtract([dx, dy]), z);
+        map.flyTo(pusat, z, { duration: 0.5 });
     }
 
-    /* GANTI: klik area kecamatan di peta (bukan klik titik bank) */
+    // Klik area kecamatan di peta (bukan titik bank)
     W.clicks.add(function (ctx) {
         if (ctx.bank) return false;
+        var sekarang = Date.now();
+        if (sekarang - terakhirKlik < 450) return false;      // abaikan klik kedua dari dobel-klik
         var k = K.at(ctx.latlng);
-        if (!k) { return false; }
-        if (CFG.TUTUP_POPUP_POLIGON) setTimeout(closeKecPopup, 0);
-        if (kunci) return false;
-        if (k !== cur) { kunciSebentar(); focus(k); return false; }   // klik pertama: pilih + zoom ke kecamatan
-        zoomBertahap(ctx.latlng);                                     // klik berikutnya: makin dekat / kembali
+        if (k && CFG.TUTUP_POPUP_POLIGON) setTimeout(closeKecPopup, 0);
+        if (!k) {                                             // klik di luar kota -> keluar
+            if (cur) { terakhirKlik = sekarang; kembaliKeAwal(); }
+            return false;
+        }
+        terakhirKlik = sekarang;
+        if (k !== cur) {
+            focus(k);                                         // klik 1: zoom ke kecamatan
+        } else if (zoomTitikDi !== k.name) {
+            zoomKeTitik(ctx.latlng);                          // klik 2: zoom ke titik yang dipencet
+            zoomTitikDi = k.name;
+        } else {
+            kembaliKeAwal();                                  // klik 3: keluar
+        }
         return false;
     }, 50);
+
+    // Tombol Esc = keluar dari sorotan kecamatan
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && cur && !(W.mode && W.mode.current())) kembaliKeAwal();
+    });    
 
     if (CFG.matikanZoomDobelKlik) map.doubleClickZoom.disable();       // TAMBAH
 

@@ -396,7 +396,14 @@ function fnc_format(values, context) {
 };
 
 function fnc_format_number(values, context) {
-    return false;
+    var angka = Number(values[0]);
+    if (isNaN(angka)) return '';
+    var desimal = (values[1] == null) ? 0 : values[1];
+    return angka.toLocaleString(values[2] || 'id', {
+        minimumFractionDigits: desimal,
+        maximumFractionDigits: desimal,
+        useGrouping: !values[3]
+    });
 };
 
 function fnc_format_date(values, context) {

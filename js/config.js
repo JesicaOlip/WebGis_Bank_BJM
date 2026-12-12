@@ -26,8 +26,7 @@ window.CONFIG = {
     },
 
     // Tampilan heatmap (radius & blur dalam piksel; naikkan kalau terlalu tipis)
-    heatmap: { radius: 25, blur: 20, max: 1 },
-
+    heatmap: { radius: 30, blur: 25, max: 4, minOpacity: 0.05, maxZoom: 12 },   // EDIT: max kecil = lebih pekat/merah, max besar = lebih pucat
         // Basemap: 0 = poligon transparan penuh, 1 = buram penuh
     basemap: { transparansiPoligon: 0.55 },     // GANTI: tambahkan koma di ujung baris ini
 
@@ -84,6 +83,21 @@ window.CONFIG = {
     // Ukuran titik heatmap
     var heat = window.layer_PetaPanasKantorBank_3;
     if (heat && heat.setOptions && CONFIG.heatmap) heat.setOptions(CONFIG.heatmap);
+
+        // TAMBAH (Tahap 2): heatmap membesar mengikuti zoom + dipasang di pane sendiri
+    if (heat) {
+        var pasangPane = function () {
+            var p = map.getPane('pane_PetaPanasKantorBank_3');
+            if (p && heat._canvas && heat._canvas.parentNode !== p) p.appendChild(heat._canvas);
+        };
+        var skalaZoom = function () {
+            var r = Math.max(18, Math.min(60, 14 + (map.getZoom() - 10) * 6));   // EDIT: angka 6 = seberapa cepat membesar
+            heat.setOptions({ radius: r, blur: Math.round(r * 0.8) });
+        };
+        heat.on('add', function () { pasangPane(); skalaZoom(); });
+        map.on('zoomend', function () { if (map.hasLayer(heat)) skalaZoom(); });
+        if (map.hasLayer(heat)) { pasangPane(); skalaZoom(); }
+    }
 
     // Masukkan heatmap ke panel layer (bagian ini aman dihapus kalau panel jadi aneh)
     try {

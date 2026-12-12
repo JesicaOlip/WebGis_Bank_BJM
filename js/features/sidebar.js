@@ -658,11 +658,39 @@
         return parts;
     }
 
-    function renderList() {
+        function renderList() {
         if (!L_.list) return;
         var recs = searchRecs(), total = records.length;
         clear(L_.list);
+
+        // EDIT (Tahap 1): urut per kecamatan / jenis kantor -> ada judul kelompok
+        function kunciGrup(r) {
+            if (state.sort === 'kec') return r.kec || 'Tanpa kecamatan';
+            if (state.sort === 'kantor') return r.kantor || '-';
+            return null;
+        }
+        function judulGrup(k) {
+            if (state.sort === 'kantor') {
+                var nama = CONFIG.KANTOR_NAMA[String(k).toUpperCase()];
+                return nama ? k + ' · ' + nama : k;
+            }
+            return k;
+        }
+        var jumlahGrup = {}, grupSekarang = null;
         recs.forEach(function (r) {
+            var k = kunciGrup(r);
+            if (k) jumlahGrup[k] = (jumlahGrup[k] || 0) + 1;
+        });
+
+        recs.forEach(function (r) {
+            var gk = kunciGrup(r);
+            if (gk && gk !== grupSekarang) {
+                grupSekarang = gk;
+                L_.list.appendChild(h('li', { 'class': 'wgf-grup' }, [
+                    h('span', { 'class': 'wgf-grup-n', text: judulGrup(gk) }),
+                    h('span', { 'class': 'wgf-grup-c', text: String(jumlahGrup[gk]) })
+                ]));
+            }
             var li = h('li', { 'class': 'wgf-li' }, [
                 h('button', {
                     type: 'button', 'class': 'wgf-item' + (state.active === r ? ' is-active' : ''), 'data-id': r.id,

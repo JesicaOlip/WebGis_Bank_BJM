@@ -1,31 +1,14 @@
 var obj2 = {};
 var obj3 = {};
 
- // Inisialisasi peta & zoom awal ke Banjarmasin
+            // Inisialisasi peta & zoom awal ke Banjarmasin
+    // (zoom awal yang pas dengan panel diatur di js/app.js)
     var map = L.map('map', {
-        zoomControl:false, maxZoom:19, minZoom:1,
-        rotate: true,
-        bearing: 0,
-        rotateControl: false,
-   }).fitBounds([[-3.4596243827055106,114.5510606957152],[-3.3186439655088087,114.72518824910534]]);
-   
-   if (map.shiftKeyRotate && map.shiftKeyRotate.disable) map.shiftKeyRotate.disable();
-   if (map.touchRotate && map.touchRotate.disable) map.touchRotate.disable();
+        zoomControl: false, maxZoom: 19, minZoom: 1
+    }).fitBounds([[-3.4596243827055106,114.5510606957152],[-3.3186439655088087,114.72518824910534]]);
 
-    // Pane buatan sendiri harus masuk ke rotatePane supaya ikut berputar.
-    (function () {
-        if (!map.getPane('rotatePane')) {
-            console.warn('rotatePane tidak ditemukan, plugin leaflet-rotate belum aktif');
-            return;
-        }
-        var asli = map.createPane;
-        map.createPane = function (nama, kontainer) {
-            return asli.call(this, nama, kontainer || this.getPane('rotatePane'));
-        };
-    })();
+    // L.Hash (sinkron posisi dengan URL) dimatikan supaya peta selalu mulai dari tampilan awal yang rapi
     
-        // Sinkronisasi posisi peta dengan URL
-        var hash = new L.Hash(map);
         // Atribusi peta
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         // Ubah teks URL di popup jadi link

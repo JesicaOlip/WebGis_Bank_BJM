@@ -94,8 +94,19 @@
     function isi(nama) {
         elNama.textContent = H.awalan + ' ' + nama;
         var n = hitungKantor(nama);
-        elInfo.textContent = (n === null) ? '' : n + ' kantor bank';
-        elInfo.style.display = (n === null) ? 'none' : '';
+        var teks = '';
+        if (n !== null) {
+            var kep = window.layer_KepadatanKantorperKecamatan_2;
+            var k = window.WGF && WGF.kec && WGF.kec.get(nama);
+            if (kep && map.hasLayer(kep) && k && k.areaKm2) {
+                // layer Kepadatan menyala -> tampilkan kepadatan (ikut filter yang aktif)
+                teks = (n / k.areaKm2).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' kantor/km²';
+            } else {
+                teks = n + ' kantor bank';
+            }
+        }
+        elInfo.textContent = teks;
+        elInfo.style.display = teks ? '' : 'none';
     }
 
     function posisi(p) {

@@ -25,7 +25,7 @@
     function pendek(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; }   // TAMBAH
 
     /* ---- kartu di tab Analisis ----------------------------------------- */
-    var panel = W.ui.tab('analisis', { label: 'Analisis', icon: 'bullseye', order: 30 });
+    var panel = W.ui.tab('analisis', { label: 'Sekitarku', icon: 'location-arrow', order: 30 });
     var res = h('div', { 'class': 'wgf-nres', 'aria-live': 'polite' });
     var routeBox = h('div', { 'class': 'wgf-routebox', hidden: true, 'aria-live': 'polite' });
     var btnGPS = h('button', { type: 'button', 'class': 'wgf-btn wgf-btn--primary', onclick: useGPS }, [icon('location-arrow'), h('span', { text: 'Gunakan lokasi saya' })]);
@@ -33,8 +33,8 @@
     var btnClear = h('button', { type: 'button', 'class': 'wgf-btn', hidden: true, onclick: reset }, [icon('times'), h('span', { text: 'Hapus' })]);
 
     var card = h('section', { 'class': 'wgf-card', id: 'wgf-nearest', 'aria-labelledby': 'wgf-nearest-h' }, [
-        h('h3', { id: 'wgf-nearest-h' }, [icon('location-arrow'), 'Bank terdekat dari lokasi saya']),
-        h('p', { 'class': 'wgf-help', text: 'Cari 5 kantor bank terdekat dari posisimu. Kalau GPS tidak tersedia, tandai lokasimu langsung di peta.' }),
+        h('h3', { id: 'wgf-nearest-h' }, [icon('location-arrow'), 'Bank terdekat']),
+        h('p', { 'class': 'wgf-help', text: 'Lihat 5 kantor bank terdekat dari lokasimu.' }),
         h('div', { 'class': 'wgf-acts' }, [btnGPS, btnPick, btnClear]),
         res, routeBox
     ]);
@@ -140,13 +140,13 @@
         btnPick.classList.toggle('is-on', W.mode.current() === 'nearest');
         if (!origin) return;
         var pool = W.visible();
-        var srcLabel = origin.src === 'gps' ? 'GPS' + (origin.acc ? ' (±' + U.fmtNum(origin.acc) + ' m)' : '') : 'dipilih di peta';
+        var srcLabel = origin.src === 'gps' ? 'Lokasi GPS' + (origin.acc ? ', akurasi ±' + U.fmtNum(origin.acc) + ' m' : '') : 'Titik yang kamu pilih';
         var kec = W.kec.at(origin.ll);
         res.appendChild(h('div', { 'class': 'wgf-origin' }, [
             icon('map-pin'),
             h('div', {}, [
                 h('b', { text: kec ? 'Kecamatan ' + kec.name.replace(/^Banjarmasin\s+/, 'Banjarmasin ') : 'Di luar batas Kota Banjarmasin' }),
-                h('small', { text: coord(origin.ll) + ' · ' + srcLabel })
+                h('small', { text: srcLabel })
             ])
         ]));
         if (!kec && W.kec.list.length) res.appendChild(note('Lokasi ini di luar Kota Banjarmasin; jarak tetap dihitung ke kantor di kota.', 'warn'));
@@ -156,9 +156,9 @@
             return;
         }
         var list = W.nearest(origin.ll, CFG.JUMLAH, pool);
-        var scope = W.filterActive() ? 'Dihitung dari ' + pool.length + ' kantor yang tampil (filter aktif).' : 'Dihitung dari semua ' + pool.length + ' kantor.';
+        var scope = W.filterActive() ? 'Hanya dari ' + pool.length + ' kantor yang tampil (filter aktif). ' : '';
         res.appendChild(h('p', { 'class': 'wgf-scope' }, [
-            scope + ' Jarak garis lurus. ',
+            scope + 'Jarak diukur lurus. Tekan ikon jalan untuk melihat rutenya. ',
             W.filterActive() ? h('button', { type: 'button', 'class': 'wgf-link', text: 'Pakai semua kantor', onclick: W.resetFilter }) : null
         ]));
         var ol = h('div', { 'class': 'wgf-blist', role: 'list' });

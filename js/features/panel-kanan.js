@@ -13,7 +13,7 @@
 
     // EDIT: pengaturan
     var CFG = {
-        BUKA_MIN_LEBAR: 1200,   // layar selebar ini atau lebih: panel kanan terbuka sendiri saat web dibuka
+        BUKA_MIN_LEBAR: 1500,   // layar selebar ini atau lebih: panel kanan terbuka sendiri saat web dibuka
         LEBAR_TOTAL: 356,       // = lebar panel + 12, harus sama dengan (--pk-w + 12) di panel-kanan.css
         // EDIT: tab yang dipindah dari panel kiri ke panel kanan.
         // Isinya id tab, sama dengan W.ui.tab('...') di nearest.js, coverage.js, chart.js
@@ -160,7 +160,7 @@
         h('header', { 'class': 'wgf-head' }, [
             h('div', { 'class': 'wgf-title' }, [
                 icon('info-circle'),
-                h('div', {}, [h('b', { text: 'Informasi' }), h('small', { text: 'Info, analisis, dan grafik' })])   // EDIT: judul panel kanan
+                h('div', {}, [h('b', { text: 'Informasi' }), h('small', { text: 'Info, sekitar, dan grafik' })])   // EDIT: judul panel kanan
             ]),
             h('button', {
                 type: 'button', 'class': 'wgf-collapse', 'aria-label': 'Sembunyikan panel informasi', title: 'Sembunyikan panel',

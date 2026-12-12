@@ -117,3 +117,78 @@
     background-size: 10px 10px;
     background-color: var(--f-bg);
 }
+
+/* ===== Tab Daftar: dirapikan (Tahap 1) ===== */
+.wgf-listbar { padding: 4px 12px 8px; border-bottom: 1px solid var(--f-line); }
+.wgf-count { font-size: 12px; font-weight: 500; }
+
+/* Dropdown urutan: bentuk pil + panah, senada dengan kotak pencarian */
+.wgf-select {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 32px;
+    max-width: 160px;
+    padding: 0 30px 0 14px;
+    border: 1px solid var(--f-line);
+    border-radius: 999px;
+    background-color: var(--f-surface);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 11px center;
+    color: var(--f-text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+.wgf-select:hover { border-color: var(--f-accent); background-color: var(--f-hover); }
+.wgf-select:focus-visible {
+    outline: none;
+    border-color: var(--f-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--f-accent) 22%, transparent);
+}
+.wgf-select option { background: var(--f-surface); color: var(--f-text); }
+
+/* Item daftar */
+.wgf-list { padding: 6px 8px 12px; }
+.wgf-item {
+    padding: 9px 10px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    transition: background .15s, border-color .15s;
+}
+.wgf-item:hover { background: var(--f-hover); border-color: var(--f-line); }
+.wgf-item.is-active { background: var(--f-on); border-color: var(--f-accent); box-shadow: none; }
+.wgf-item-main b { font-size: 13px; font-weight: 600; }
+.wgf-item > i { transition: transform .15s, color .15s, opacity .15s; }
+.wgf-item:hover > i { color: var(--f-accent); opacity: 1; transform: translateX(2px); }
+
+/* Judul kelompok (saat urut per kecamatan / jenis kantor) */
+.wgf-grup {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 12px 2px 4px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--f-bg);
+    color: var(--f-primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+.wgf-grup:first-child { margin-top: 2px; }
+.wgf-grup-c {
+    min-width: 24px;
+    padding: 1px 7px;
+    border: 1px solid var(--f-line);
+    border-radius: 999px;
+    background: var(--f-surface);
+    color: var(--f-text2);
+    font-size: 11px;
+    letter-spacing: 0;
+    text-align: center;
+}
