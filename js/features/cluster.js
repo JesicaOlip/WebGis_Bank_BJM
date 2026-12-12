@@ -2,7 +2,7 @@
     'use strict';
 
     if (!window.WGF) { console.warn('[cluster.js] sidebar.js belum termuat.'); return; }
-    var W = window.WGF, U = W.util;
+    var W = window.WGF, U = W.util, h = U.h;   // EDIT: tambah h
     if (typeof L.markerClusterGroup !== 'function') { console.warn('[cluster.js] leaflet.markercluster.js belum termuat.'); return; }
     if (W.records.some(function (r) { return r.externalCluster; })) {
         console.info('[cluster.js] peta.js sudah membuat cluster sendiri (cluster_*), cluster.js tidak ikut campur.');
@@ -11,6 +11,7 @@
 
     var CFG = { RADIUS_PX: 44, ZOOM_PECAH: 15, AKTIF_AWAL: true };
     var group = null;
+    var cek = null;     // EDIT: kotak centang cluster di panel kiri (tab Filter)
 
     function makeGroup() {
         return L.markerClusterGroup({
@@ -33,12 +34,16 @@
         });
     }
 
+    // EDIT: samakan kotak centang dengan keadaan cluster
+    function sync() { if (cek) cek.checked = !!group; }
+
     function enable() {
         if (group) return;
         group = makeGroup();
         map.addLayer(group);
         W.records.forEach(function (r) { W.setHost(r, group); });
         W.quick.refresh();
+        sync();
     }
 
     function disable() {
@@ -48,6 +53,7 @@
         W.records.forEach(function (r) { W.setHost(r, r.source); });
         map.removeLayer(g);
         W.quick.refresh();
+        sync();
     }
 
     function toggle() {
@@ -55,12 +61,26 @@
         W.ui.toast(group ? 'Cluster marker aktif' : 'Cluster marker dimatikan');
     }
 
-    W.quick.add({
-        id: 'cluster', group: 'view', order: 80, label: 'Cluster', icon: 'cubes',
-        title: 'Gabungkan titik yang berdekatan (cluster)',
-        pressed: function () { return !!group; },
-        onClick: toggle
-    });
+    // EDIT: tombol cepat "Cluster" di bawah peta dihapus -> diganti kotak centang di tab Filter.
+    // Dipasang setelah semua script termuat supaya posisinya di paling bawah tab Filter.
+    function pasangSaklar() {
+        var panel = W.ui.tab('filter', { label: 'Filter', icon: 'sliders-h' });
+        cek = h('input', {
+            type: 'checkbox', 'class': 'lp-cek', id: 'wgf-cluster-cek',
+            onchange: function (e) { if (e.target.checked !== !!group) toggle(); }
+        });
+        panel.appendChild(h('section', { 'class': 'wgf-card', 'aria-label': 'Tampilan titik' }, [
+            h('h3', {}, [U.icon('cubes'), 'Tampilan titik']),
+            h('label', { 'class': 'lp-row', 'for': 'wgf-cluster-cek' }, [
+                cek,
+                h('span', { 'class': 'lp-label', text: 'Gabungkan titik berdekatan (cluster)' })
+            ]),
+            h('p', { 'class': 'wgf-help', text: 'Titik yang berdekatan digabung jadi satu lingkaran berangka. Zoom lebih dekat untuk memisahkannya.' })
+        ]));
+        sync();
+    }
+    if (document.readyState === 'complete') pasangSaklar();
+    else window.addEventListener('load', pasangSaklar);
 
     if (CFG.AKTIF_AWAL) enable();
 

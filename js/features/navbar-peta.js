@@ -24,7 +24,7 @@
     // ----- Kembali ke tampilan awal + bersihkan filter & pencarian -----
     if (tombolReset) {
         tombolReset.addEventListener('click', function () {
-            if (window.WGF && WGF.resetAll) WGF.resetAll({ view: true });   // BARU: sama dengan tombol "Reset Peta"
+            if (window.WGF && WGF.resetAll) WGF.resetAll({ view: true });   // sama dengan "Reset Peta" lama
             else if (window.resetTampilan) window.resetTampilan();           // cadangan
         });
     }

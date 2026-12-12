@@ -158,3 +158,10 @@
     .nav-lokasi span { display: none; }              /* di HP "Lokasi Saya" jadi ikon saja */
     .nav-pemisah { display: none; }
 }
+
+/* ===== Tombol Reset Peta: ikon + tulisan ===== */
+.nav-reset { width: auto; gap: 8px; padding: 0 14px; font-size: 14px; font-weight: 600; }
+@media (max-width: 720px) {
+    .nav-reset { width: 36px; padding: 0; }
+    .nav-reset span { display: none; }      /* di HP ikon saja */
+}

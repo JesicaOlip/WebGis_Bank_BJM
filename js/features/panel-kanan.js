@@ -254,13 +254,15 @@
         jendelaLeg.remove();
     }
 
-    // ----- Tombol cepat "Info" di bawah peta -----
-    W.quick.add({
-        id: 'info', group: 'panel', order: 1, label: 'Info', icon: 'info-circle',
-        title: 'Buka / tutup panel informasi',
-        pressed: function () { return terbuka; },
-        onClick: function () { setBuka(!terbuka); }
-    });
+    /* ----- EDIT (Tahap 3): tombol "Info" bernama di kanan atas peta (menggantikan tombol cepat di bawah) ----- */
+    var tombolInfo = h('button', {
+        type: 'button', 'class': 'wgf-pbtn', title: 'Buka / tutup panel informasi', 'aria-label': 'Buka / tutup panel informasi',
+        onclick: function (e) { e.currentTarget.blur(); setBuka(!terbuka); }
+    }, [icon('info-circle'), h('span', { text: 'Info' })]);
+    var kotakInfo = h('div', { 'class': 'leaflet-control wgf-pctl wgf-pctl--kanan' }, [tombolInfo]);
+    L.DomEvent.disableClickPropagation(kotakInfo);
+    var sudutKanan = mapEl.querySelector('.leaflet-top.leaflet-right');
+    if (sudutKanan) sudutKanan.insertBefore(kotakInfo, sudutKanan.firstChild); else mapEl.appendChild(kotakInfo);
 
     // ----- Sambungan ke fitur lain -----
     W.on('select', function (e) {

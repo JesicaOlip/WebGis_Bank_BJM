@@ -529,6 +529,7 @@
      * ================================================================= */
     var UI = { root: null, tabsEl: null, bodyEl: null, stats: null, open: false };
     var tabs = {}, tabOrder = [];
+    var TAB_URUT = { peta: 10, filter: 20, daftar: 30 };
 
     var ui = {
         tab: function (id, opts) {
@@ -540,14 +541,14 @@
                 onclick: function () { ui.show(id); }
             }, [icon(opts.icon || 'circle'), h('span', { text: opts.label || id })]);
             var panel = h('div', { 'class': 'wgf-panel', role: 'tabpanel', id: 'wgf-panel-' + id, 'aria-labelledby': 'wgf-tab-' + id, hidden: true });
-            tabs[id] = { btn: btn, panel: panel, order: opts.order == null ? 50 : opts.order, id: id };
-            tabOrder.push(tabs[id]);
+            var urut = TAB_URUT[String(opts.label || id).toLowerCase()];   // urutan dari TAB_URUT, kalau tidak ada pakai opts.order
+            tabs[id] = { btn: btn, panel: panel, order: urut != null ? urut : (opts.order == null ? 50 : opts.order), id: id };            tabOrder.push(tabs[id]);
             tabOrder.sort(function (a, b) { return a.order - b.order; });
             // sisipkan sesuai urutan
             var pos = tabOrder.indexOf(tabs[id]);
             UI.tabsEl.insertBefore(btn, UI.tabsEl.children[pos] || null);
             UI.bodyEl.insertBefore(panel, UI.bodyEl.children[pos] || null);
-            if (tabOrder.length === 1) ui.show(id, true);
+            if (!UI.chosen) ui.show(tabOrder[0].id, true);
             return panel;
         },
         show: function (id, quiet) {
@@ -560,7 +561,7 @@
                 t.panel.hidden = !on;
             });
             UI.cur = id;
-            if (!quiet) ui.openPanel();
+            if (!quiet) { UI.chosen = true; ui.openPanel(); }
             emit('tab', id);
         },
         current: function () { return UI.cur; },
@@ -603,7 +604,7 @@
             clear(quickEl);
             var lastGroup = null;
             quickDefs.forEach(function (d) {
-                if (lastGroup !== null && d.group !== lastGroup) quickEl.appendChild(h('span', { 'class': 'wgf-qsep', 'aria-hidden': 'true' }));
+                if (d.group !== 'panel') return;
                 lastGroup = d.group;
                 var b = h('button', {
                     type: 'button', 'class': 'wgf-q' + (d.cls ? ' ' + d.cls : ''), 'data-q': d.id, title: d.title || d.label,
@@ -816,8 +817,21 @@
     /* =================================================================
      * 8. MEMBANGUN UI
      * ================================================================= */
+    function buatTombolPanel() {
+        var btn = h('button', { type: 'button', 'class': 'wgf-pbtn', id: 'wgf-pbtn', title: 'Buka / tutup panel kantor bank', 'aria-label': 'Buka / tutup panel kantor bank', 'aria-pressed': 'false',
+            onclick: function (e) { e.currentTarget.blur(); ui.toggle(); } }, [icon('columns'), h('span', { text: 'Kantor Bank' })]);
+        var box = h('div', { 'class': 'leaflet-control wgf-pctl' }, [btn]);
+        L.DomEvent.disableClickPropagation(box);
+        var zoom = mapEl.querySelector('.leaflet-control-zoom');
+        if (zoom && zoom.parentNode) zoom.parentNode.insertBefore(box, zoom.nextSibling);   // tepat setelah zoom
+        else {                                                                              // cadangan kalau zoom tidak ketemu
+            var sudut = mapEl.querySelector('.leaflet-top.leaflet-left');
+            if (sudut) sudut.insertBefore(box, sudut.firstChild); else mapEl.appendChild(box);
+        }
+        on('sidebar', function (buka) { btn.setAttribute('aria-pressed', buka ? 'true' : 'false'); btn.classList.toggle('is-on', !!buka); });
+    }
     function buildUI() {
-        UI.stats = h('section', { 'class': 'wgf-stats', 'aria-label': 'Statistik ringkas' });
+        UI.stats = null;
         UI.tabsEl = h('nav', { 'class': 'wgf-tabs', role: 'tablist', 'aria-label': 'Bagian panel' });
         UI.bodyEl = h('div', { 'class': 'wgf-body' });
         UI.root = h('aside', { 'class': 'wgf wgf-sidebar', id: 'wgf-sidebar', 'aria-label': 'Panel kantor bank' }, [
@@ -834,11 +848,10 @@
         quickEl = h('div', { 'class': 'wgf wgf-quick', role: 'toolbar', 'aria-label': 'Tombol cepat' });
         L.DomEvent.disableClickPropagation(quickEl);
         L.DomEvent.disableScrollPropagation(quickEl);
-        mapEl.appendChild(quickEl);
 
-        buildListTab(ui.tab('daftar', { label: 'Daftar', icon: 'list-ul', order: 10 }));
-
-        quick.add({ id: 'panel', group: 'panel', order: 0, label: 'Panel', icon: 'list-ul', title: 'Buka / tutup panel daftar bank', pressed: function () { return UI.open; }, onClick: ui.toggle });
+        buildListTab(ui.tab('daftar', { label: 'Daftar', icon: 'list-ul', order: 30 }));
+        
+        buatTombolPanel();   // EDIT (Tahap 3): menggantikan tombol cepat "Panel"
 
         setOpen(!isMobile() && window.innerWidth >= CONFIG.BUKA_OTOMATIS_MIN_LEBAR);
         renderList();

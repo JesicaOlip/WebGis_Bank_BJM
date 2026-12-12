@@ -5,11 +5,12 @@
     options: { position: 'topleft' },
 
     onAdd: function (map) {
-      var box = L.DomUtil.create('div', 'rotasi-control leaflet-bar');
+      var box = L.DomUtil.create('div', 'rotasi-control leaflet-bar');        // (tetap)
+      // EDIT (Tahap 3): kompas di paling atas (tepat di bawah zoom), diberi huruf U = Utara
+      this._btnReset = this._tombol(box, 'rotasi-kompas', 'Arahkan ke utara', '<span class="kompas-u">U</span><span class="kompas-jarum"></span>');
       this._btnKiri  = this._tombol(box, 'rotasi-kiri',   'Putar ke kiri',    '<i class="fas fa-undo"></i>');
-      this._btnReset = this._tombol(box, 'rotasi-kompas', 'Arahkan ke utara', '<span class="kompas-jarum"></span>');
       this._btnKanan = this._tombol(box, 'rotasi-kanan',  'Putar ke kanan',   '<i class="fas fa-redo"></i>');
-      this._jarum = this._btnReset.querySelector('.kompas-jarum');
+      this._jarum = this._btnReset.querySelector('.kompas-jarum');            // (tetap)
 
       L.DomEvent.disableClickPropagation(box);
       L.DomEvent.on(this._btnKiri,  'click', function () { this._ke(map.getBearing() - STEP); }, this);

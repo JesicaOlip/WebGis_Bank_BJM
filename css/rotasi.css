@@ -17,15 +17,17 @@
 .rotasi-control a:hover { background: #dcecfb; }
 .rotasi-control a:active { transform: scale(.92); }
 
-/* jarum kompas: merah muda (utara) & biru (selatan) */
+/* jarum kompas: merah muda (utara) & biru (selatan). EDIT (Tahap 3): diperkecil + huruf U */
+.rotasi-kompas { flex-direction: column; gap: 2px; }
+.kompas-u { font: 700 9px/1 'Poppins', system-ui, sans-serif; color: #d6455f; }
 .kompas-jarum {
-  width: 14px; height: 20px; position: relative;
+  width: 10px; height: 14px; position: relative;
   transition: transform .1s linear;
 }
 .kompas-jarum::before, .kompas-jarum::after {
   content: ""; position: absolute; left: 0;
-  border-left: 7px solid transparent; border-right: 7px solid transparent;
+  border-left: 5px solid transparent; border-right: 5px solid transparent;
 }
-.kompas-jarum::before { top: 0;    border-bottom: 10px solid #f4768f; }
-.kompas-jarum::after  { bottom: 0; border-top: 10px solid #5aa9e6; }
+.kompas-jarum::before { top: 0;    border-bottom: 7px solid #f4768f; }
+.kompas-jarum::after  { bottom: 0; border-top: 7px solid #5aa9e6; }
 .rotasi-kompas.aktif { background: #e3f1ff; }

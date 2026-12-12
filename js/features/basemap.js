@@ -12,25 +12,17 @@
     var OSM = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
     var CARTO = ' &copy; <a href="https://carto.com/attributions">CARTO</a>';
 
-    // Daftar basemap (layer dibuat saat pertama dipilih)
+        // Daftar basemap. EDIT: "nama" = tulisan di kartu pilihan panel kiri
     var DAFTAR = [
-        { id: 'terang', nama: 'Terang', buat: function () {
-            return L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-                { subdomains: 'abcd', maxZoom: 19, attribution: OSM + CARTO });
-        } },
-        { id: 'gelap', nama: 'Gelap', buat: function () {
-            return L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-                { subdomains: 'abcd', maxZoom: 19, attribution: OSM + CARTO });
-        } },
-        { id: 'osm', nama: 'Peta Jalan (OSM)', buat: function () {
+        { id: 'osm', nama: 'Peta Jalan', buat: function () {
             return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                 { maxZoom: 19, attribution: OSM });
         } },
-        { id: 'satelit', nama: 'Satelit', buat: function () {
+        { id: 'satelit', nama: 'Citra Satelit', buat: function () {
             return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
                 { maxNativeZoom: 18, maxZoom: 19, attribution: 'Tiles &copy; Esri &mdash; Maxar, Earthstar Geographics' });
         } },
-        { id: 'polos', nama: 'Polos (tanpa peta dasar)', buat: null }
+        { id: 'polos', nama: 'Polos', buat: null }
     ];
 
     var cache = {};
@@ -134,20 +126,15 @@
     // Tutup panel saat peta diklik
     map.on('click', function () { if (wadah) wadah.classList.remove('terbuka'); });
 
-    // ----- Basemap awal -----
+        // ----- Basemap awal -----
+    var BASEMAP_AWAL = 'polos';   // EDIT: 'polos', 'osm', atau 'satelit'
     var tersimpan = bacaTersimpan();
     if (tersimpan && ada(tersimpan)) {
         manual = true;
         pilih(tersimpan, false);
     } else {
-        pilih(temaSekarang() === 'dark' ? 'gelap' : 'terang', false);
+        pilih(BASEMAP_AWAL, false);
     }
-
-    // Kalau pengguna belum memilih sendiri, basemap ikut mode terang/gelap
-    document.addEventListener('temaberubah', function (e) {
-        if (manual) return;
-        pilih(e.detail && e.detail.tema === 'dark' ? 'gelap' : 'terang', false);
-    });
 
     // Boleh dipanggil fitur lain
     window.pilihBasemap = function (id) { pilih(id, true); };
