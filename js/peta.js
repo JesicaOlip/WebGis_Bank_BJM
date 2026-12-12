@@ -1,11 +1,17 @@
 var obj2 = {};
 var obj3 = {};
 
-            // Inisialisasi peta & zoom awal ke Banjarmasin
-    // (zoom awal yang pas dengan panel diatur di js/app.js)
+    // Extent dihitung dari layer BatasKecamatan_8 agar seluruh wilayah kota tercakup.
+    var BATAS_BANJARMASIN = [
+        [-3.382140004, 114.522281286],
+        [-3.267360337, 114.659589075]
+    ];
+    window.BATAS_BANJARMASIN = BATAS_BANJARMASIN;
+
+    // Inisialisasi peta; padding dan posisi akhir disesuaikan setelah panel siap di app.js.
     var map = L.map('map', {
         zoomControl: false, maxZoom: 19, minZoom: 1
-    }).fitBounds([[-3.4596243827055106,114.5510606957152],[-3.3186439655088087,114.72518824910534]]);
+    }).fitBounds(BATAS_BANJARMASIN, { padding: [16, 16] });
 
     // L.Hash (sinkron posisi dengan URL) dimatikan supaya peta selalu mulai dari tampilan awal yang rapi
     
@@ -92,7 +98,41 @@ var obj3 = {};
             position: 'topleft'
         }).addTo(map);
         // Kontrol: lokasi saya
-        L.control.locate({locateOptions: {maxZoom: 19}}).addTo(map);
+        var bahasaUI = 'id';
+        try { bahasaUI = localStorage.getItem('bahasa-webgis') || 'id'; } catch (e) {}
+        var teksLokasi = bahasaUI === 'en'
+            ? {
+                title: 'Show me where I am',
+                metersUnit: 'meters',
+                feetUnit: 'feet',
+                popup: 'You are within {distance} {unit} from this point',
+                outsideMapBoundsMsg: 'You seem located outside the boundaries of the map'
+            }
+            : {
+                title: 'Tampilkan lokasi saya',
+                metersUnit: 'meter',
+                feetUnit: 'kaki',
+                popup: 'Lokasi Anda berjarak {distance} {unit} dari titik ini',
+                outsideMapBoundsMsg: 'Lokasi Anda berada di luar batas peta'
+            };
+        L.control.locate({
+            strings: teksLokasi,
+            onLocationError: function (err) {
+                var pesan = bahasaUI === 'en'
+                    ? {
+                        1: 'Location permission denied. Enable location access for this site in your browser.',
+                        2: 'Your location could not be determined. Try again.',
+                        3: 'The location request timed out. Try again.'
+                    }
+                    : {
+                        1: 'Izin lokasi ditolak. Aktifkan izin lokasi untuk situs ini di browser.',
+                        2: 'Lokasi tidak bisa didapat. Coba lagi.',
+                        3: 'Pencarian lokasi terlalu lama. Coba lagi.'
+                    };
+                alert(pesan[err && err.code] || (bahasaUI === 'en' ? 'Unable to determine your location.' : 'Lokasi tidak bisa didapat.'));
+            },
+            locateOptions: {maxZoom: 19}
+        }).addTo(map);
         // Kontrol: ukur jarak & luas
         var measureControl = new L.Control.Measure({
             position: 'topleft',

@@ -16,8 +16,10 @@
         zoomKlikMaks: 18,
         langkahZoom: 2,
         matikanZoomDobelKlik: true,
-        // tampilan awal = sama dengan fitBounds di peta.js
-        tampilanAwal: [[-3.4596243827055106, 114.5510606957152], [-3.3186439655088087, 114.72518824910534]]
+        tampilanAwal: window.BATAS_BANJARMASIN || [
+            [-3.382140004, 114.522281286],
+            [-3.267360337, 114.659589075]
+        ]
     }, (window.CONFIG && CONFIG.kecamatanSorot) || {});
 
     /* pane khusus supaya sorotan berada di bawah titik bank (pane bank z-index 409-411 di peta.js) */

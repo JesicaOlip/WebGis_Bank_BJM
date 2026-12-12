@@ -4,9 +4,11 @@
     'use strict';
     if (!window.map || !window.L) return;
 
-    // Batas Kota Banjarmasin (sama dengan di peta.js)
-    var BATAS = L.latLngBounds([[-3.4596243827055106, 114.5510606957152], [-3.3186439655088087, 114.72518824910534]]);
+    var BATAS = L.latLngBounds(window.BATAS_BANJARMASIN);
     var JARAK = 16;     // EDIT: jarak kota dari tepi peta / panel (px)
+    var kurangGerak = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var disentuh = false;
 
     // 1) Matikan sinkron posisi lewat URL (#13/-3.3/114.5), supaya posisi lama tidak menimpa tampilan awal
     try {
@@ -47,7 +49,7 @@
         map.options.zoomSnap = 0.25;          // sementara, supaya zoom bisa pas (tidak melompat ke bilangan bulat)
         try {
             var o = opsi(animasi);
-            if (animasi) map.flyToBounds(BATAS, o);
+            if (animasi && !kurangGerak) map.flyToBounds(BATAS, o);
             else map.fitBounds(BATAS, o);
         } finally {
             map.options.zoomSnap = asli;
@@ -56,19 +58,54 @@
 
     // 4) Dipanggil tombol Reset Peta, klik kecamatan (zoom keluar), dan ketukan kedua pada bank
     window.resetTampilan = function () {
+        map.closePopup();
+        disentuh = false;
         fitPas(true);
         document.dispatchEvent(new CustomEvent('tampilanreset'));   // zoom.js mendengarkan kabar ini
     };
 
-    // 5) Pas-kan saat pertama dibuka
+    // 5) Pas-kan setelah semua fitur dan panel selesai dibuat
     map.invalidateSize({ animate: false });
     fitPas(false);
 
-    // Setelah semua file selesai dimuat, rapikan sekali lagi (kecuali pengguna sudah menggeser peta)
-    var disentuh = false;
+    // Interaksi di panel bukan interaksi peta dan tidak boleh membatalkan koreksi setelah load.
+    function tandaiInteraksi(e) {
+        if (e.target.closest && e.target.closest('.wgf, .wgf-pctl')) return;
+        disentuh = true;
+    }
     ['mousedown', 'touchstart', 'wheel'].forEach(function (nama) {
-        map.getContainer().addEventListener(nama, function () { disentuh = true; }, { passive: true });
+        map.getContainer().addEventListener(nama, tandaiInteraksi, { passive: true });
     });
+
+    // Jika panel berubah sebelum pengguna mengatur peta, sesuaikan area kota yang terlihat.
+    function jadwalkanFit() {
+        if (disentuh) return;
+        window.requestAnimationFrame(function () {
+            if (!disentuh) {
+                map.invalidateSize({ animate: false });
+                fitPas(false);
+            }
+        });
+    }
+    if (window.MutationObserver) {
+        var pengamatPanel = new MutationObserver(jadwalkanFit);
+        ['wgf-sidebar', 'wgf-kanan'].forEach(function (id) {
+            var panel = document.getElementById(id);
+            if (panel) pengamatPanel.observe(panel, { attributes: true, attributeFilter: ['class'] });
+        });
+    }
+
+    // Tunggu perubahan ukuran bawaan Leaflet selesai sebelum menghitung ulang tampilan.
+    var timerResize;
+    window.addEventListener('resize', function () {
+        window.clearTimeout(timerResize);
+        timerResize = window.setTimeout(function () {
+            map.invalidateSize({ animate: false });
+            if (!disentuh) fitPas(false);
+        }, 250);
+    });
+
+    // Aset eksternal dapat menunda load; pastikan ukuran aktual dipakai sebelum tampilan final.
     window.addEventListener('load', function () {
         map.invalidateSize({ animate: false });
         if (!disentuh) fitPas(false);

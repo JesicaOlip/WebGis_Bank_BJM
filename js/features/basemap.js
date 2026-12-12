@@ -73,6 +73,7 @@
             layerAktif.bringToBack();
         }
         idAktif = id;
+        map.getContainer().setAttribute('data-basemap', id);
         aturPoligon();
         document.dispatchEvent(new CustomEvent('basemapberubah', { detail: { id: id } }));
 

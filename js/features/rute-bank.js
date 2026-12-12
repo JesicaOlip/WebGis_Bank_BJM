@@ -22,8 +22,9 @@
         URL: 'https://router.project-osrm.org/route/v1/driving/',
         URL_TABEL: 'https://router.project-osrm.org/table/v1/driving/',
         TIMEOUT_MS: 10000,
-        WARNA: ['#1e3a5f', '#2f5d94', '#4a8fd8'],  // EDIT: warna rute 1, 2, 3 (biru tua ke biru muda, senada tema)
-        POSISI_LABEL: [0.5, 0.35, 0.65]            // letak label di sepanjang garis (supaya tidak bertumpuk)
+        WARNA: ['#1e5b9a', '#c46a12', '#138477'],
+        POSISI_LABEL: [0.32, 0.55, 0.78],
+        OFFSET_LABEL: [[0, -68], [104, 24], [-104, 78]]
     };
     function radius() { return W.config.RADIUS_M || 2500; }
 
@@ -38,14 +39,46 @@
     }
 
     // Label di peta (gaya ada di css/rute-bank.css)
-    function tag(ll, nomor, warna, teks, z) {
-        var html = '<div class="wgf-rtag-i">' +
-            (nomor ? '<b style="background:' + warna + '">' + nomor + '</b>' : '') +
-            '<span>' + esc(teks) + '</span></div>';
-        return L.marker(ll, {
-            icon: L.divIcon({ className: 'wgf-rtag', html: html, iconSize: [0, 0] }),
+    function tag(ll, nomor, warna, teks, z, detail, varian, offset) {
+        var kelas = 'wgf-rtag-i' + (varian ? ' wgf-rtag-i--' + esc(varian) : '');
+        var warnaStyle = warna ? ' style="--route-color:' + esc(warna) + '"' : '';
+        var html = '<div class="' + kelas + '">' +
+            (nomor ? '<b class="wgf-rtag-no"' + warnaStyle + '>' + esc(nomor) + '</b>' : '') +
+            '<span class="wgf-rtag-copy"><strong>' + esc(teks) + '</strong>' +
+            (detail ? '<small>' + esc(detail) + '</small>' : '') + '</span></div>';
+        var marker = L.marker(ll, {
+            pane: LABEL_PANE,
+            icon: L.divIcon({
+                className: 'wgf-rtag',
+                html: html,
+                iconSize: [0, 0],
+                iconAnchor: [0, 0]
+            }),
             interactive: false, keyboard: false, zIndexOffset: z || 600
         });
+        function posisiLabel() {
+            if (!marker._icon) return;
+            var label = marker._icon.querySelector('.wgf-rtag-i');
+            if (!label) return;
+            var ukuran = map.getSize(), titik = map.latLngToContainerPoint(ll);
+            var kotak = label.getBoundingClientRect(), margin = 8;
+            var minX = Math.min(kotak.width / 2 + margin, ukuran.x / 2);
+            var maxX = Math.max(ukuran.x - kotak.width / 2 - margin, ukuran.x / 2);
+            var minY = Math.min(kotak.height / 2 + margin, ukuran.y / 2);
+            var maxY = Math.max(ukuran.y - kotak.height / 2 - margin, ukuran.y / 2);
+            var tujuanX = Math.max(minX, Math.min(maxX, titik.x + (offset ? offset[0] : 0)));
+            var tujuanY = Math.max(minY, Math.min(maxY, titik.y + (offset ? offset[1] : 0)));
+            label.style.setProperty('--wgf-tag-offset-x', (tujuanX - titik.x) + 'px');
+            label.style.setProperty('--wgf-tag-offset-y', (tujuanY - titik.y) + 'px');
+        }
+        marker.on('add', function () {
+            map.on('moveend zoomend resize', posisiLabel);
+            requestAnimationFrame(posisiLabel);
+        });
+        marker.on('remove', function () {
+            map.off('moveend zoomend resize', posisiLabel);
+        });
+        return marker;
     }
 
     // Titik di sepanjang garis. pts = daftar [lat,lng] atau LatLng; frac 0 - 1
@@ -171,6 +204,9 @@
     /* ---------- gambar di peta ---------- */
     var PANE = 'wgf-rute-pane';
     if (!map.getPane(PANE)) map.createPane(PANE).style.zIndex = 634;   // di bawah pane alat (635)
+    var LABEL_PANE = 'wgf-route-label-pane';
+    if (!map.getPane(LABEL_PANE)) map.createPane(LABEL_PANE).style.zIndex = 640;
+    U.routeMarkerPane = LABEL_PANE;
 
     var grup = null, token = 0;
 
@@ -189,17 +225,55 @@
             daftar.forEach(function (r, i) {
                 if (!r.titik) return;                              // hanya yang terdekat yang digambar
                 var warna = CFG.WARNA[i % CFG.WARNA.length];
-                g.addLayer(L.polyline(r.titik, { pane: PANE, color: '#ffffff', weight: 7.5, opacity: 0.9, lineCap: 'round', lineJoin: 'round', interactive: false }));
-                g.addLayer(L.polyline(r.titik, { pane: PANE, color: warna, weight: 4, opacity: 1, dashArray: r.jalan ? null : '7 8', lineCap: 'round', lineJoin: 'round', interactive: false }));
+                g.addLayer(L.polyline(r.titik, {
+                    pane: PANE, color: '#28365d', weight: 20, opacity: 0.2,
+                    lineCap: 'round', lineJoin: 'round', interactive: false,
+                    className: 'wgf-route-ground'
+                }));
+                g.addLayer(L.polyline(r.titik, {
+                    pane: PANE, color: '#ffffff', weight: 12, opacity: 0.82,
+                    lineCap: 'round', lineJoin: 'round', interactive: false,
+                    className: 'wgf-route-casing'
+                }));
+                g.addLayer(L.polyline(r.titik, {
+                    pane: PANE, color: warna, weight: 6, opacity: 0.98,
+                    dashArray: r.jalan ? null : '8 9', lineCap: 'round', lineJoin: 'round',
+                    interactive: false, className: 'wgf-route-line'
+                }));
+                if (r.jalan) {
+                    g.addLayer(L.polyline(r.titik, {
+                        pane: PANE, color: '#ffffff', weight: 2, opacity: 0.7,
+                        dashArray: '1 13', lineCap: 'round', lineJoin: 'round',
+                        interactive: false, className: 'wgf-route-flow'
+                    }));
+                }
                 // lencana nomor di atas bank tujuan
                 g.addLayer(L.marker(r.rec.ll, {
-                    icon: L.divIcon({ className: 'wgf-rno', html: '<span style="background:' + warna + '">' + (i + 1) + '</span>', iconSize: [26, 26], iconAnchor: [13, 36] }),
+                    pane: LABEL_PANE,
+                    icon: L.divIcon({ className: 'wgf-rno', html: '<span style="--route-color:' + warna + '">' + (i + 1) + '</span>', iconSize: [30, 30], iconAnchor: [15, 34] }),
                     interactive: false, keyboard: false, zIndexOffset: 700
                 }));
                 // label di sepanjang garis
                 var frac = CFG.POSISI_LABEL[i % CFG.POSISI_LABEL.length];
-                g.addLayer(tag(titikPada(r.titik, frac), i + 1, warna, pendek(r.rec.name, 24) + ' · ' + teksJarak(r) + (r.jalan ? '' : ' (lurus)')));
+                var detail = teksJarak(r) + (r.jalan ? ' · via jalan' : ' · garis lurus');
+                g.addLayer(tag(
+                    titikPada(r.titik, frac), i + 1, warna,
+                    pendek(r.rec.name, 24), 650, detail, 'direct',
+                    CFG.OFFSET_LABEL[i % CFG.OFFSET_LABEL.length]
+                ));
             });
+            if (daftar.some(function (r) { return !!r.titik; })) {
+                g.addLayer(L.marker(rec.ll, {
+                    icon: L.divIcon({
+                        className: 'wgf-rstart',
+                        html: '<span><i class="fas fa-crosshairs" aria-hidden="true"></i></span>',
+                        iconSize: [34, 34],
+                        iconAnchor: [17, 17]
+                    }),
+                    pane: LABEL_PANE,
+                    interactive: false, keyboard: false, zIndexOffset: 720
+                }));
+            }
             g.addTo(map);
             grup = g;
         });

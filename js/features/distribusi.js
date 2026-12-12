@@ -6,7 +6,7 @@
     var panel = document.querySelector('.panel-data');
     if (!wadahDist || !wadahRank || !panel) return;
 
-    // EDIT: segmen bar = kolom di file data (kode) + tulisan legenda (label)
+    // Jenis kantor dibaca dari kolom pada file data dan dipakai untuk warna matriks.
     var JENIS = [
         { kode: 'KCU',  label: 'KCU',  kelas: 'kcu' },
         { kode: 'KCP',  label: 'KCP',  kelas: 'kcp' },
@@ -57,52 +57,73 @@
         });
     }
 
-    // Panel kiri: dari kecamatan dengan kantor terbanyak
+    // Panel kiri: satu titik mewakili satu kantor; warna menunjukkan jenis kantor.
     var urutTotal = baris.slice().sort(function (a, b) { return b.total - a.total; });
-    var terbesar = urutTotal[0].total || 1;
     urutTotal.forEach(function (b, i) {
         var item = buat('div', 'dist-baris');
         item.style.setProperty('--urut', i);
 
         var atas = buat('div', 'dist-atas');
         atas.appendChild(buat('span', 'dist-nama', 'Kec. ' + b.nama));
-        var rincian = JENIS.map(function (j) { return b[j.kode]; }).join(' / ');
-        var angka = buat('span', 'dist-angka');
-        angka.appendChild(document.createTextNode(rincian + ' '));
-        angka.appendChild(buat('b', '', '(' + b.total + ')'));
-        atas.appendChild(angka);
+        atas.appendChild(buat('span', 'dist-angka', format(b.total, 0) + ' kantor'));
         item.appendChild(atas);
 
-        var bar = buat('div', 'dist-bar');
-        bar.setAttribute('role', 'img');
+        var matriks = buat('div', 'dist-baris-matriks');
+        matriks.setAttribute('role', 'img');
         var ringkas = [];
         JENIS.forEach(function (j) {
             var n = b[j.kode];
-            if (!n) return;
-            var seg = buat('span', 'seg seg-' + j.kelas);
-            seg.style.setProperty('--lebar', (n / terbesar * 100) + '%');
-            seg.title = j.label + ': ' + n + ' kantor';
-            bar.appendChild(seg);
+            var grup = buat('div', 'dist-grup dist-grup--' + j.kelas);
+            var kepala = buat('div', 'dist-grup-kepala');
+            kepala.appendChild(buat('span', 'dist-grup-nama', j.label));
+            kepala.appendChild(buat('b', 'dist-grup-jumlah', format(n, 0)));
+            grup.appendChild(kepala);
+
+            var titik = buat('span', 'dist-grup-titik');
+            titik.setAttribute('aria-hidden', 'true');
+            for (var k = 0; k < n; k++) {
+                var lingkaran = buat('i', 'dist-titik dist-titik--' + j.kelas);
+                lingkaran.style.setProperty('--titik-urut', k);
+                titik.appendChild(lingkaran);
+            }
+            grup.appendChild(titik);
+            matriks.appendChild(grup);
             ringkas.push(n + ' ' + j.label);
         });
-        bar.setAttribute('aria-label', b.nama + ': ' + ringkas.join(', '));
-        item.appendChild(bar);
+        matriks.setAttribute('aria-label', b.nama + ': ' + ringkas.join(', ') + ', total ' + format(b.total, 0) + ' kantor.');
+        item.appendChild(matriks);
         wadahDist.appendChild(item);
     });
 
-    // Panel kanan: kepadatan (kantor per km2) dari tertinggi
-    baris.slice().sort(function (a, b) { return b.padat - a.padat; }).forEach(function (b, i) {
-        var li = buat('li', 'rank-baris');
-        li.appendChild(buat('span', 'rank-no', '0' + (i + 1)));
-        var info = buat('div', 'rank-info');
-        info.appendChild(buat('span', 'rank-nama', 'Kec. ' + b.nama));
-        info.appendChild(buat('span', 'rank-sub', b.total + ' kantor \u00b7 ' + format(b.luas, 2) + ' km\u00b2'));
-        li.appendChild(info);
-        var nilai = buat('div', 'rank-nilai');
+    // Panel kanan: kepadatan tetap diurutkan tertinggi; skala hanya mengatur panjang visual.
+    var urutPadat = baris.slice().sort(function (a, b) { return b.padat - a.padat; });
+    var skalaMaks = urutPadat.reduce(function (maks, b) { return Math.max(maks, b.padat); }, 0) || 1;
+    var skala = buat('div', 'rank-skala');
+    skala.appendChild(buat('span', '', '0'));
+    skala.appendChild(buat('span', '', format(skalaMaks, 2) + ' kantor/km\u00b2'));
+    wadahRank.appendChild(skala);
+
+    urutPadat.forEach(function (b, i) {
+        var lajur = buat('div', 'rank-baris' + (i === 0 ? ' rank-baris--maks' : ''));
+        lajur.style.setProperty('--urut', i);
+
+        var atas = buat('div', 'rank-atas');
+        atas.appendChild(buat('span', 'rank-nama', 'Kec. ' + b.nama));
+        var nilai = buat('span', 'rank-nilai');
         nilai.appendChild(buat('b', '', format(b.padat, 2)));
         nilai.appendChild(buat('small', '', 'kantor/km\u00b2'));
-        li.appendChild(nilai);
-        wadahRank.appendChild(li);
+        atas.appendChild(nilai);
+        lajur.appendChild(atas);
+
+        var track = buat('div', 'rank-track');
+        track.setAttribute('role', 'img');
+        track.setAttribute('aria-label', 'Kepadatan ' + format(b.padat, 2) + ' kantor per km persegi di ' + b.nama);
+        var garis = buat('span', 'rank-garis');
+        garis.style.setProperty('--rank-porsi', (b.padat / skalaMaks * 100) + '%');
+        track.appendChild(garis);
+        lajur.appendChild(track);
+        lajur.appendChild(buat('span', 'rank-sub', format(b.total, 0) + ' kantor \u00b7 luas ' + format(b.luas, 2) + ' km\u00b2'));
+        wadahRank.appendChild(lajur);
     });
 
     // Animasi bar mulai saat panel terlihat

@@ -103,29 +103,59 @@
             EDIT: data-hitung = angka tujuan animasi, tulisan di dalam <span> = angka yang tampil kalau JS mati.
             Keduanya harus sama. data-desimal = jumlah angka di belakang koma, data-akhiran = satuan -->
         <div class="statistik">
-            <div class="stat-kartu">
-                <span class="stat-label">Total Kantor Bank</span>
+            <div class="stat-kartu stat-kartu--kantor">
+                <div class="stat-head">
+                    <span class="stat-label">Total Kantor Bank</span>
+                    <span class="stat-ikon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9h18M5 9v9m4-9v9m6-9v9m4-9v9M3 20h18M12 3 3 7h18L12 3Z"/>
+                        </svg>
+                    </span>
+                </div>
                 <span class="stat-angka" data-hitung="62">62</span>
                 <span class="stat-ket">KCU, KCP, dan Unit</span>
             </div>
-            <div class="stat-kartu">
-                <span class="stat-label">Wilayah Kecamatan</span>
+            <div class="stat-kartu stat-kartu--wilayah">
+                <div class="stat-head">
+                    <span class="stat-label">Wilayah Kecamatan</span>
+                    <span class="stat-ikon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                            <circle cx="12" cy="10" r="2.5"/>
+                        </svg>
+                    </span>
+                </div>
                 <span class="stat-angka" data-hitung="5">5</span>
                 <span class="stat-ket">Utara, Timur, Selatan, Barat, Tengah</span>
             </div>
-            <div class="stat-kartu">
-                <span class="stat-label">Kelompok Bank</span>
+            <div class="stat-kartu stat-kartu--kelompok">
+                <div class="stat-head">
+                    <span class="stat-label">Kelompok Bank</span>
+                    <span class="stat-ikon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+                            <path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>
+                        </svg>
+                    </span>
+                </div>
                 <span class="stat-angka" data-hitung="3">3</span>
                 <span class="stat-ket">BUMN, Swasta, dan BPD</span>
             </div>
-            <div class="stat-kartu">
-                <span class="stat-label">Radius Jangkauan</span>
+            <div class="stat-kartu stat-kartu--radius">
+                <div class="stat-head">
+                    <span class="stat-label">Radius Jangkauan</span>
+                    <span class="stat-ikon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"/>
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v3m10 7h-3M12 22v-3M2 12h3"/>
+                        </svg>
+                    </span>
+                </div>
                 <span class="stat-angka" data-hitung="2.5" data-desimal="1" data-akhiran=" km">2,5 km</span>
                 <span class="stat-ket">Dihitung dari tiap kantor bank</span>
             </div>
         </div>
-
-        <!-- TAHAP 3B: panel "Distribusi per Kecamatan" akan ditaruh di sini -->
 
         <!-- Panel distribusi + peringkat (diisi otomatis oleh distribusi.js dari file data) -->
         <div class="panel-data">
@@ -137,7 +167,7 @@
                     </div>
                     <div class="legenda-dist" id="legenda-dist"></div>
                 </header>
-                <div id="distribusi"></div>
+                <div id="distribusi" class="dist-matriks" role="group" aria-label="Matriks titik distribusi kantor bank menurut kecamatan dan jenis kantor"></div>
             </article>
 
             <article class="panel-kartu">
@@ -147,7 +177,7 @@
                         <p>Kecamatan dengan kantor bank per km² tertinggi</p>
                     </div>
                 </header>
-                <ol class="peringkat" id="peringkat"></ol>
+                <div class="rank-chart" id="peringkat" role="group" aria-label="Perbandingan kepadatan kantor bank per kecamatan"></div>
             </article>
         </div>
 

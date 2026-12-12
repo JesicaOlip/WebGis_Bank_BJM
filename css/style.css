@@ -11,6 +11,7 @@ body { font-family: var(--font-isi); }
 .leaflet-container {
     background: var(--warna-latar);
     font-family: var(--font-isi);
+    padding: 0;
 }
 .fa, .leaflet-container, a {
     color: var(--warna-teks) !important;

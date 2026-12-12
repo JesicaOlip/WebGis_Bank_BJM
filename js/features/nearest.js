@@ -14,6 +14,8 @@
 
     var TOOL_PANE = 'wgf-tool-pane';
     if (!map.getPane(TOOL_PANE)) map.createPane(TOOL_PANE).style.zIndex = 635;
+    var MARKER_PANE = U.routeMarkerPane || 'wgf-near-marker-pane';
+    if (!map.getPane(MARKER_PANE)) map.createPane(MARKER_PANE).style.zIndex = 640;
 
     var origin = null;          // { ll, src: 'gps' | 'peta', acc }
     var layers = null, meMarker = null, lineToNearest = null, routeLayer = null;
@@ -105,7 +107,8 @@
         // GANTI (Putaran 3): "pane: TOOL_PANE" dihapus dari marker ini, supaya memakai pane titik yang tidak ikut berputar
         meMarker = L.marker(origin.ll, {
             draggable: true, keyboard: false, title: 'Lokasimu (geser untuk memindahkan)', zIndexOffset: 800,
-            icon: L.divIcon({ className: 'wgf-me', html: '<span></span>', iconSize: [24, 24] })
+            pane: MARKER_PANE,
+            icon: L.divIcon({ className: 'wgf-me wgf-me--' + origin.src, html: '<span></span>', iconSize: [28, 28] })
         }).addTo(g);
         meMarker.on('dragend', function () { setOriginQuiet(meMarker.getLatLng()); });
         drawLine();
@@ -117,9 +120,39 @@
         if (!origin || routeLayer) return;
         var n = W.nearest(origin.ll, 1)[0];
         if (!n) return;
-        var isi = [L.polyline([origin.ll, n.rec.ll], { pane: TOOL_PANE, color: accent(), weight: 2.5, dashArray: '6 7', opacity: 0.9, interactive: false })];
+        var isi = [
+            L.polyline([origin.ll, n.rec.ll], {
+                pane: TOOL_PANE, color: '#28365d', weight: 18, opacity: 0.2,
+                lineCap: 'round', lineJoin: 'round', interactive: false,
+                className: 'wgf-route-ground'
+            }),
+            L.polyline([origin.ll, n.rec.ll], {
+                pane: TOOL_PANE, color: '#ffffff', weight: 8, opacity: 0.78,
+                lineCap: 'round', lineJoin: 'round', interactive: false,
+                className: 'wgf-route-casing'
+            }),
+            L.polyline([origin.ll, n.rec.ll], {
+                pane: TOOL_PANE, color: accent(), weight: 3.5, dashArray: '7 8',
+                opacity: 0.96, lineCap: 'round', lineJoin: 'round',
+                interactive: false, className: 'wgf-route-line wgf-route-line--preview'
+            })
+        ];
+        isi.push(L.marker(n.rec.ll, {
+            pane: MARKER_PANE,
+            icon: L.divIcon({
+                className: 'wgf-rno',
+                html: '<span>1</span>',
+                iconSize: [30, 30],
+                iconAnchor: [15, 34]
+            }),
+            interactive: false, keyboard: false, zIndexOffset: 700
+        }));
         if (U.tag && U.titikPada) {
-            isi.push(U.tag(U.titikPada([origin.ll, n.rec.ll], 0.5), 1, accent(), pendek(n.rec.name, 26) + ' · ' + U.fmtDist(n.d) + ' (lurus)'));
+            isi.push(U.tag(
+                U.titikPada([origin.ll, n.rec.ll], 0.5),
+                1, accent(), pendek(n.rec.name, 26), 650,
+                U.fmtDist(n.d) + ' · jarak lurus', 'nearest'
+            ));
         }
         lineToNearest = L.layerGroup(isi).addTo(ensureLayers());
     }
@@ -142,8 +175,8 @@
         var pool = W.visible();
         var srcLabel = origin.src === 'gps' ? 'Lokasi GPS' + (origin.acc ? ', akurasi ±' + U.fmtNum(origin.acc) + ' m' : '') : 'Titik yang kamu pilih';
         var kec = W.kec.at(origin.ll);
-        res.appendChild(h('div', { 'class': 'wgf-origin' }, [
-            icon('map-pin'),
+        res.appendChild(h('div', { 'class': 'wgf-origin', 'data-source': origin.src }, [
+            icon(origin.src === 'gps' ? 'location-arrow' : 'crosshairs'),
             h('div', {}, [
                 h('b', { text: kec ? 'Kecamatan ' + kec.name.replace(/^Banjarmasin\s+/, 'Banjarmasin ') : 'Di luar batas Kota Banjarmasin' }),
                 h('small', { text: srcLabel })
@@ -179,7 +212,9 @@
         routeToken++;
         routeState = null;
         if (routeLayer) { ensureLayers().removeLayer(routeLayer); routeLayer = null; }
-        routeBox.hidden = true; U.clear(routeBox);
+        routeBox.hidden = true;
+        routeBox.removeAttribute('data-source');
+        U.clear(routeBox);
     }
 
     function showRouteBox(kids) {
@@ -188,14 +223,54 @@
         if (routeBox.scrollIntoView) routeBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
 
-    // GANTI (Putaran 3): parameter ketiga "label" = tulisan di tag tengah rute
-    function drawRoute(latlngs, dashed, label) {
+    function drawRoute(latlngs, dashed, rec, detail) {
         if (routeLayer) ensureLayers().removeLayer(routeLayer);
         if (lineToNearest) { ensureLayers().removeLayer(lineToNearest); lineToNearest = null; }
-        var casing = L.polyline(latlngs, { pane: TOOL_PANE, color: '#ffffff', weight: dashed ? 0 : 9, opacity: 0.9, interactive: false });
-        var main = L.polyline(latlngs, { pane: TOOL_PANE, color: accent(), weight: dashed ? 3 : 5, opacity: 1, dashArray: dashed ? '7 8' : null, lineCap: 'round', lineJoin: 'round', interactive: false });
-        var isi = [casing, main];
-        if (label && U.tag && U.titikPada) isi.push(U.tag(U.titikPada(latlngs, 0.5), 1, accent(), label));
+        var casing = L.polyline(latlngs, {
+            pane: TOOL_PANE, color: '#ffffff', weight: dashed ? 8 : 12,
+            opacity: 0.82, lineCap: 'round', lineJoin: 'round',
+            interactive: false, className: 'wgf-route-casing'
+        });
+        var main = L.polyline(latlngs, {
+            pane: TOOL_PANE, color: accent(), weight: dashed ? 3.5 : 6,
+            opacity: 0.98, dashArray: dashed ? '8 9' : null,
+            lineCap: 'round', lineJoin: 'round', interactive: false,
+            className: 'wgf-route-line' + (dashed ? ' wgf-route-line--preview' : '')
+        });
+        var isi = [
+            L.polyline(latlngs, {
+                pane: TOOL_PANE, color: '#28365d', weight: dashed ? 14 : 20,
+                opacity: 0.2, dashArray: dashed ? '8 9' : null,
+                lineCap: 'round', lineJoin: 'round', interactive: false,
+                className: 'wgf-route-ground'
+            }),
+            casing, main
+        ];
+        if (!dashed) {
+            isi.push(L.polyline(latlngs, {
+                pane: TOOL_PANE, color: '#ffffff', weight: 2, opacity: 0.7,
+                dashArray: '1 13', lineCap: 'round', lineJoin: 'round',
+                interactive: false, className: 'wgf-route-flow'
+            }));
+        }
+        if (rec) {
+            isi.push(L.marker(rec.ll, {
+                pane: MARKER_PANE,
+                icon: L.divIcon({
+                    className: 'wgf-rno',
+                    html: '<span>1</span>',
+                    iconSize: [30, 30],
+                    iconAnchor: [15, 34]
+                }),
+                interactive: false, keyboard: false, zIndexOffset: 700
+            }));
+        }
+        if (rec && U.tag && U.titikPada) {
+            isi.push(U.tag(
+                U.titikPada(latlngs, 0.5),
+                1, accent(), pendek(rec.name, 26), 650, detail, 'nearest'
+            ));
+        }
         routeLayer = L.layerGroup(isi).addTo(ensureLayers());
         var o = U.viewPadding(90); o.maxZoom = 17;
         map.flyToBounds(L.latLngBounds(latlngs).pad(0.08), Object.assign(o, { duration: 0.7 }));
@@ -205,6 +280,7 @@
         if (!origin) return;
         var token = ++routeToken;
         routeState = { rec: rec };
+        routeBox.setAttribute('data-source', origin.src);
         render();
         showRouteBox([h('p', { 'class': 'wgf-note' }, [icon('spinner'), ' Mencari rute ke ' + rec.name + '…'])]);
         var url = CFG.ROUTE_URL + origin.ll.lng + ',' + origin.ll.lat + ';' + rec.ll.lng + ',' + rec.ll.lat + '?overview=full&geometries=geojson';
@@ -220,7 +296,7 @@
             if (!rt || !rt.geometry) throw new Error('rute kosong');
             var pts = rt.geometry.coordinates.map(function (c) { return [c[1], c[0]]; });
             var min = Math.max(1, Math.round(rt.duration / 60));
-            drawRoute(pts, false, pendek(rec.name, 26) + ' · ' + U.fmtDist(rt.distance) + ' · ' + min + ' mnt');
+            drawRoute(pts, false, rec, U.fmtDist(rt.distance) + ' · ±' + min + ' mnt · via jalan');
             showRouteBox([
                 h('div', { 'class': 'wgf-route-h' }, [icon('road'), h('b', { text: 'Rute ke ' + rec.name })]),
                 h('div', { 'class': 'wgf-route-n' }, [
@@ -234,7 +310,7 @@
             if (token !== routeToken) return;
             console.warn('[nearest.js] rute jalan gagal:', err && err.message);
             var jarakLurus = straight != null ? straight : origin.ll.distanceTo(rec.ll);
-            drawRoute([origin.ll, rec.ll], true, pendek(rec.name, 26) + ' · ' + U.fmtDist(jarakLurus) + ' (lurus)');
+            drawRoute([origin.ll, rec.ll], true, rec, U.fmtDist(jarakLurus) + ' · garis lurus');
             showRouteBox([
                 h('div', { 'class': 'wgf-route-h' }, [icon('exclamation-triangle'), h('b', { text: 'Rute jalan belum bisa dimuat' })]),
                 h('p', { 'class': 'wgf-note wgf-note--warn', text: 'Layanan rute tidak bisa dihubungi (cek koneksi internet). Ditampilkan garis lurus ' + U.fmtDist(jarakLurus) + ' ke ' + rec.name + '.' }),
