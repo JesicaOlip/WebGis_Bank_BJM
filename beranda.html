@@ -13,8 +13,12 @@
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/beranda.css">
     <link rel="stylesheet" href="css/dark-mode.css">
-</head>
+    <!-- EDIT: animasi perpindahan halaman -->
+    <link rel="stylesheet" href="css/transisi.css">
+    <script>try{var v=(sessionStorage.getItem('transisi-arah')||'').split('|');if(v[0]&&Date.now()-v[1]<8000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('transisi-masuk')}catch(e){}</script></head>
 <body>
+
+    <script src="js/features/transisi.js"></script>   <!-- EDIT: dipasang di atas supaya layar loading langsung tampil -->
 
     <!-- Navbar -->
     <header class="nav">

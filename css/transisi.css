@@ -1,0 +1,43 @@
+/* ===== Animasi perpindahan halaman beranda <-> peta ===== */
+/* File BARU: css/transisi.css */
+
+:root {
+    --transisi-durasi: 320ms;                                   /* EDIT: lama layar bergeser (samakan dengan DURASI di transisi.js) */
+    --transisi-warna: linear-gradient(135deg, #1e3a5f 0%, #2f5d94 55%, #3b82c4 100%);   /* EDIT: warna layar */
+}
+
+/* Layar penutup */
+.transisi {
+    position: fixed; inset: 0; z-index: 2147483000;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: var(--transisi-warna); color: #fff;
+    font-family: 'Poppins', system-ui, sans-serif;
+    pointer-events: none;
+    transform: translateY(100%);            /* awal: di bawah layar (menuju peta) */
+    will-change: transform;
+}
+.transisi--atas { transform: translateY(-100%); }   /* awal: di atas layar (menuju beranda) */
+
+.transisi.is-tutup { transform: none; transition: transform var(--transisi-durasi) cubic-bezier(.77, 0, .18, 1); pointer-events: auto; }
+.transisi.is-keluar-atas  { transform: translateY(-100%); transition: transform var(--transisi-durasi) cubic-bezier(.77, 0, .18, 1); }
+.transisi.is-keluar-bawah { transform: translateY(100%);  transition: transform var(--transisi-durasi) cubic-bezier(.77, 0, .18, 1); }
+
+/* Isi layar: logo + nama + garis loading */
+.transisi-logo { width: 64px; height: 64px; }
+.transisi-nama { font-size: 22px; font-weight: 600; letter-spacing: .14em; }
+.transisi-nama span { color: #e9c46a; }
+.transisi-garis { width: 120px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .25); overflow: hidden; }
+.transisi-garis i { display: block; width: 45%; height: 100%; border-radius: 2px; background: #e9c46a; animation: transisi-jalan 1s ease-in-out infinite; }
+@keyframes transisi-jalan { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+
+/* Penutup sementara sejak gambar pertama muncul di halaman tujuan (mencegah kilatan isi halaman) */
+html.transisi-masuk::after {
+    content: ''; position: fixed; inset: 0; z-index: 2147482999;
+    background: var(--transisi-warna);
+    animation: transisi-aman 0s linear 3s forwards;      /* jaga-jaga: hilang sendiri setelah 3 detik kalau JS gagal */
+}
+@keyframes transisi-aman { to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .transisi, html.transisi-masuk::after { display: none !important; }
+}
