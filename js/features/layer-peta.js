@@ -21,7 +21,7 @@
         ] },
         { judul: 'Wilayah kecamatan', ikon: 'map', item: [
             { layer: 'layer_WilayahKecamatan_0',            label: 'Wilayah kecamatan (warna)',      ikon: 'palette' },
-            { layer: 'layer_BatasKecamatan_8',              label: 'Batas kecamatan',                ikon: 'draw-polygon' },
+            { layer: 'layer_BatasKecamatan_8',              label: 'Batas kecamatan',                ikon: 'object-group' },
             { layer: 'layer_JumlahKantorperKecamatan_1',    label: 'Jumlah kantor per kecamatan',    ikon: 'hashtag' },
             { layer: 'layer_KepadatanKantorperKecamatan_2', label: 'Kepadatan kantor per kecamatan', ikon: 'chart-area' }
         ] },
@@ -32,7 +32,7 @@
         ] },
         { judul: 'Jalan dan sungai', ikon: 'road', item: [
             { layer: 'layer_Jalan_7',  label: 'Jalan',  ikon: 'road' },
-            { layer: 'layer_Sungai_6', label: 'Sungai', ikon: 'water' }
+            { layer: 'layer_Sungai_6', label: 'Sungai', ikon: 'stream' }
         ] }
     ];
 
