@@ -1,5 +1,5 @@
 // ===== Fitur #2: Mode terang/gelap =====
-// Dipakai di peta.html (peta) dan beranda.html
+// Dipakai di peta.html (peta) dan index.html
 (function () {
     var KUNCI = 'tema-webgis';
 

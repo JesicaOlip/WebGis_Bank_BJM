@@ -15,7 +15,7 @@
 
     var data = window.json_JumlahKantorperKecamatan_1;
     if (!data || !data.features || !data.features.length) {
-        console.warn('[distribusi] json_JumlahKantorperKecamatan_1 tidak ditemukan. Cek urutan tag <script> di beranda.html');
+        console.warn('[distribusi] json_JumlahKantorperKecamatan_1 tidak ditemukan. Cek urutan tag <script> di index.html');
         wadahDist.textContent = 'Data belum dapat dimuat.';
         wadahRank.textContent = 'Data belum dapat dimuat.';
         return;

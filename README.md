@@ -20,7 +20,7 @@ Mata kuliah Geoinformatika. Dibuat dengan QGIS + Leaflet (qgis2web).
 ## Pembagian tugas
 
 ### Jesica
-- [ ] #1 Beranda: `beranda.html`, `css/beranda.css`
+- [ ] #1 Beranda: `index.html`, `css/beranda.css`
 - [ ] #2 Mode terang/gelap: `js/features/theme.js`, `css/dark-mode.css`
 - [ ] #3 Identitas visual: `css/variables.css`, `css/style.css`
 - [ ] #4 Tampilan HP: `css/style.css`

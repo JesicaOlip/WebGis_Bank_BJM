@@ -1,4 +1,4 @@
-// ===== Tombol bahasa EN | ID (dipakai di peta.html dan beranda.html, muat PALING AKHIR) =====
+// ===== Tombol bahasa EN | ID (dipakai di peta.html dan index.html, muat PALING AKHIR) =====
 (function () {
     var KUNCI = 'bahasa-webgis';
     var bahasa = 'id';

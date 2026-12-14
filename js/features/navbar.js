@@ -1,5 +1,5 @@
 // ===== Navbar beranda: buka/tutup menu di HP =====
-// Dipakai di beranda.html saja
+// Dipakai di index.html saja
 (function () {
     var tombol = document.querySelector('.nav-toggle');
     var menu = document.querySelector('.nav-menu');
