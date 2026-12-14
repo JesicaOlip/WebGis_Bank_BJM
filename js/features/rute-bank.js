@@ -2,8 +2,7 @@
 // Tugas:
 //  1. Saat satu bank dipilih: cari SEMUA kantor bank lain dalam radius 2,5 km,
 //     ambil jarak lewat jalan (OSRM), gambar rute 3 terdekat di peta.
-//  2. Mengisi bagian "Kantor bank terdekat" di kartu info (lihat popup.js).
-//  3. Menyediakan U.tag (label di peta) dan U.titikPada (titik di sepanjang garis),
+//  2. Menyediakan U.tag (label di peta) dan U.titikPada (titik di sepanjang garis),
 //     dipakai juga oleh nearest.js dan coverage.js.
 (function () {
     'use strict';
@@ -12,13 +11,13 @@
         console.warn('[rute-bank.js] sidebar.js belum termuat.');
         return;
     }
-    var W = window.WGF, U = W.util, h = U.h, icon = U.icon;
+    var W = window.WGF, U = W.util;
 
     // EDIT: pengaturan
     var CFG = {
-        GAMBAR: 3,                                 // berapa kantor terdekat yang rutenya digambar di peta (sisanya hanya di daftar kartu)
+        GAMBAR: 3,                                 // berapa rute kantor terdekat yang digambar di peta
         KANDIDAT_MAKS: 40,                         // batas jumlah kantor yang dihitung jaraknya lewat jalan
-        GAMBAR_DI_PETA: true,                      // false = hanya daftar di kartu, rute tidak digambar di peta
+        GAMBAR_DI_PETA: false,                     // tampilan rute kantor terdekat otomatis di peta dinonaktifkan
         URL: 'https://router.project-osrm.org/route/v1/driving/',
         URL_TABEL: 'https://router.project-osrm.org/table/v1/driving/',
         TIMEOUT_MS: 10000,
@@ -294,56 +293,10 @@
         });
     }
 
-    /* ---------- isi bagian "terdekat" di kartu ---------- */
-    function cariRec(node) {
-        var id = node.getAttribute('data-id');
-        if (id && W.byId[id]) return W.byId[id];
-        var la = Number(node.getAttribute('data-lat')), ln = Number(node.getAttribute('data-lng'));
-        for (var i = 0; i < W.records.length; i++) {
-            var r = W.records[i];
-            if (Math.abs(r.ll.lat - la) < 1e-7 && Math.abs(r.ll.lng - ln) < 1e-7) return r;
-        }
-        return null;
-    }
-
-    function isiKartu(node, selesai) {
-        var rec = cariRec(node);
-        if (!rec) { node.hidden = true; return; }
-        var isi = node.querySelector('.pk-dekat-isi');
-        var judul = node.querySelector('.pk-dekat-h span');
-        var tombol = node.querySelector('.pk-dekat-lihat');
-        var km = U.fmtNum(radius() / 1000, 1);
-        if (tombol && !tombol._terpasang) {
-            tombol._terpasang = true;
-            tombol.addEventListener('click', function () { lihat(rec); });
-        }
-        U.clear(isi).appendChild(h('p', { 'class': 'pk-dekat-muat' }, [icon('spinner fa-spin'), ' Mencari kantor terdekat…']));
-        ambil(rec).then(function (daftar) {
-            U.clear(isi);
-            if (judul) judul.textContent = daftar.length ? 'Terdekat · ' + daftar.length + ' kantor dalam ' + km + ' km' : 'Kantor bank terdekat';
-            if (!daftar.length) {
-                isi.appendChild(h('p', { 'class': 'pk-dekat-muat', text: 'Tidak ada kantor bank lain dalam radius ' + km + ' km.' }));
-                if (selesai) selesai();
-                return;
-            }
-            daftar.forEach(function (r, i) {
-                isi.appendChild(h('button', {
-                    type: 'button', 'class': 'pk-dekat-baris', title: 'Lihat ' + r.rec.name,
-                    onclick: function () { W.focusBank(r.rec); }
-                }, [
-                    h('span', { 'class': 'pk-dekat-no', style: { background: CFG.WARNA[i % CFG.WARNA.length] }, text: String(i + 1) }),
-                    h('span', { 'class': 'pk-dekat-nama', text: r.rec.name }),
-                    h('span', { 'class': 'pk-dekat-jarak', text: teksJarak(r) + (r.jalan ? '' : ' (lurus)') })
-                ]));
-            });
-            if (selesai) selesai();
-        });
-    }
-
     /* ---------- sambungan ke fitur lain ---------- */
     W.on('select', function (e) { gambar(e && e.rec); });
     W.on('filter', function () { if (W.active()) gambar(W.active()); });
     W.on('reset', bersih);
 
-    W.ruteBank = { isiKartu: isiKartu, ambil: ambil, gambar: gambar, bersih: bersih, lihat: lihat };
+    W.ruteBank = { ambil: ambil, gambar: gambar, bersih: bersih, lihat: lihat };
 })();

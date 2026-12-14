@@ -75,23 +75,18 @@ window.CONFIG = {
     window.setLayerState = function (nama, aktif) {
         var lyr = window[nama];
         if (!lyr) return;
+        if (nama === 'layer_PetaPanasKantorBank_3' && typeof window.setHeatmapState === 'function') {
+            window.setHeatmapState(aktif);
+            return;
+        }
         if (aktif) {
             if (!map.hasLayer(lyr)) map.addLayer(lyr);
         } else {
-            if (nama === 'layer_PetaPanasKantorBank_3') {
-                if (lyr._canvas) {
-                    var overlay = map.getPanes().overlayPane;
-                    if (lyr._canvas.parentNode !== overlay) overlay.appendChild(lyr._canvas);
-                }
-                if (typeof lyr.setLatLngs === 'function') lyr.setLatLngs([]);
+            if (nama === 'layer_PetaPanasKantorBank_3' && lyr._canvas) {
+                var overlay = map.getPanes().overlayPane;
+                if (lyr._canvas.parentNode !== overlay) overlay.appendChild(lyr._canvas);
             }
             if (map.hasLayer(lyr)) map.removeLayer(lyr);
-            if (nama === 'layer_PetaPanasKantorBank_3') {
-                if (lyr._canvas) {
-                    if (lyr._canvas.parentNode) lyr._canvas.parentNode.removeChild(lyr._canvas);
-                    lyr._canvas = null;
-                }
-            }
         }
     };
 

@@ -1,5 +1,4 @@
 // ===== Fitur #11-#14: Popup kartu, Google Maps, foto kantor, status buka/tutup =====
-// EDIT (Putaran 3): kartu bank dapat bagian "Kantor bank terdekat · via jalan" (diisi rute-bank.js)
 (function () {
     if (!window.map) return;
 
@@ -61,17 +60,9 @@
             '" data-id="' + esc(id) + '" data-urut="0"></div>';
     }
     // Coba ekstensi lain kalau gagal, hapus kotak foto kalau semuanya gagal
-    // EDIT (Putaran 3): sekaligus mengisi bagian "Kantor bank terdekat" (jalan terus walau kartu tanpa foto)
     function pasangFoto(popup) {
         var el = (popup.getElement && popup.getElement()) || popup._container;
         if (!el) return;
-
-        // TAMBAH (Putaran 3): isi daftar bank terdekat (rute-bank.js)
-        var dekat = el.querySelector('.pk-dekat');
-        if (dekat) {
-            if (window.WGF && WGF.ruteBank) WGF.ruteBank.isiKartu(dekat, function () { if (popup.update) popup.update(); });
-            else dekat.hidden = true;
-        }
 
         var img = el.querySelector('.pk-foto img');
         if (!img) return;
@@ -172,19 +163,30 @@
         return '<div class="pk-baris"><span>Jam Operasional</span><b>' + badge + daftar + '</b></div>';
     }
 
-    // TAMBAH (Putaran 3): wadah "Kantor bank terdekat · via jalan" (isinya diisi rute-bank.js setelah kartu tampil)
-    function htmlDekat(p, ll) {
-        return '<div class="pk-dekat" data-id="' + esc(ada(p['ID']) ? p['ID'] : '') + '" data-lat="' + ll.lat + '" data-lng="' + ll.lng + '">' +
-            '<div class="pk-dekat-h"><span>Kantor bank terdekat · via jalan</span>' +
-            '<button type="button" class="pk-dekat-lihat">Lihat di peta</button></div>' +
-            '<div class="pk-dekat-isi"></div>' +
-        '</div>';
+    function koordinatValid(lat, lng) {
+        return ada(lat) && ada(lng) && isFinite(Number(lat)) && isFinite(Number(lng)) &&
+            Number(lat) >= -90 && Number(lat) <= 90 && Number(lng) >= -180 && Number(lng) <= 180;
+    }
+
+    function urlGoogleMaps(p, ll) {
+        var lat = ll && ll.lat, lng = ll && ll.lng;
+        if (!koordinatValid(lat, lng)) {
+            lat = p['Latitude'];
+            lng = p['Longitude'];
+        }
+        if (koordinatValid(lat, lng)) {
+            return 'https://www.google.com/maps/dir/?api=1&destination=' +
+                encodeURIComponent(Number(lat) + ',' + Number(lng));
+        }
+        if (ada(p['Alamat'])) {
+            return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p['Alamat']);
+        }
+        return '';
     }
 
     // ----- Kartu popup bank (#11, #12) -----
     function htmlBank(p, ll, g) {
-        // Tombol Google Maps memakai koordinat titik bank
-        var maps = 'https://www.google.com/maps/search/?api=1&query=' + ll.lat + ',' + ll.lng;
+        var maps = urlGoogleMaps(p, ll);
         return '<div class="pk">' +
             '<div class="pk-kepala">' +
                 '<div class="pk-kelompok"><i class="pk-titik pk-' + g.kelas + '"></i>Bank ' + g.kelompok + '</div>' +
@@ -197,8 +199,7 @@
                 baris('Kecamatan', p['Kecamatan']) +
                 baris('Alamat', p['Alamat']) +
                 htmlJam(p['Jam Operas']) +
-                htmlDekat(p, ll) +      // TAMBAH (Putaran 3)
-                '<a class="pk-tombol" href="' + maps + '" target="_blank" rel="noopener">Buka di Google Maps ↗</a>' +
+                (maps ? '<a class="pk-tombol" href="' + maps + '" target="_blank" rel="noopener">Buka di Google Maps ↗</a>' : '') +
             '</div>' +
         '</div>';
     }

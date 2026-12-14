@@ -48,7 +48,7 @@
     var DATA_LOADED = {};
     var DATA_LOADING = {};
 
-    function muatData(nama, selesai) {
+    function muatData(nama, selesai, gagal) {
         var info = DATA_OPSIONAL[nama];
         if (!info) { selesai && selesai(); return; }
         if (DATA_LOADED[nama] || window[info.json]) {
@@ -57,10 +57,10 @@
             return;
         }
         if (DATA_LOADING[nama]) {
-            DATA_LOADING[nama].push(selesai);
+            DATA_LOADING[nama].push({ selesai: selesai, gagal: gagal });
             return;
         }
-        DATA_LOADING[nama] = [selesai];
+        DATA_LOADING[nama] = [{ selesai: selesai, gagal: gagal }];
         var s = document.createElement('script');
         s.src = info.file;
         s.async = true;
@@ -68,11 +68,13 @@
             DATA_LOADED[nama] = true;
             var antrean = DATA_LOADING[nama] || [];
             DATA_LOADING[nama] = null;
-            antrean.forEach(function (cb) { if (cb) cb(); });
+            antrean.forEach(function (cb) { if (cb.selesai) cb.selesai(); });
         };
         s.onerror = function () {
+            var antrean = DATA_LOADING[nama] || [];
             DATA_LOADING[nama] = null;
             if (window.WGF) WGF.ui.toast('Data lapisan tidak dapat dimuat.');
+            antrean.forEach(function (cb) { if (cb.gagal) cb.gagal(); });
         };
         document.body.appendChild(s);
     }
@@ -93,14 +95,45 @@
         }
     }
 
-    function hilangkanHeat(lyr) {
-        if (!lyr) return;
-        if (typeof lyr.setLatLngs === 'function') lyr.setLatLngs([]);
-        if (lyr._canvas) {
-            if (lyr._canvas.parentNode) lyr._canvas.parentNode.removeChild(lyr._canvas);
-            lyr._canvas = null;
+    var heatmapToggle = null;
+    var heatmapRequest = 0;
+    var heatmapLoading = false;
+    function batalkanRedrawHeatmap(lyr) {
+        if (lyr._frame != null) {
+            L.Util.cancelAnimFrame(lyr._frame);
+            lyr._frame = null;
         }
     }
+
+    function setHeatmapState(aktif) {
+        var nama = 'layer_PetaPanasKantorBank_3';
+        var lyr = window[nama];
+        if (!lyr) return;
+        var request = ++heatmapRequest;
+        heatmapLoading = false;
+        if (!aktif) {
+            batalkanRedrawHeatmap(lyr);
+            if (lyr._canvas) {
+                var overlay = map.getPanes().overlayPane;
+                if (lyr._canvas.parentNode !== overlay) overlay.appendChild(lyr._canvas);
+            }
+            if (map.hasLayer(lyr)) map.removeLayer(lyr);
+            return;
+        }
+        heatmapLoading = true;
+        muatData(nama, function () {
+            if (request !== heatmapRequest) return;
+            heatmapLoading = false;
+            if (!map.hasLayer(lyr)) map.addLayer(lyr);
+            isiDataLapisan(nama, lyr);
+        }, function () {
+            if (request !== heatmapRequest) return;
+            heatmapLoading = false;
+            if (heatmapToggle) heatmapToggle.checked = false;
+            setHeatmapState(false);
+        });
+    }
+    window.setHeatmapState = setHeatmapState;
 
     // Kelas gambar pratinjau peta dasar (gambarnya ada di panel-kiri.css, Langkah 3)
     var PRATINJAU = { osm: 'pt-bm-img--osm', satelit: 'pt-bm-img--satelit', polos: 'pt-bm-img--polos' };
@@ -116,19 +149,19 @@
         if (!lyr) return null;      // layer tidak ada di peta.js -> dilewati
         var sw = h('input', { type: 'checkbox', 'class': 'pt-sw', role: 'switch', 'aria-label': it.label });
         sw.checked = map.hasLayer(lyr);
+        if (it.layer === 'layer_PetaPanasKantorBank_3') heatmapToggle = sw;
         sw.addEventListener('change', function () {
+            if (it.layer === 'layer_PetaPanasKantorBank_3') {
+                setHeatmapState(sw.checked);
+                return;
+            }
             if (sw.checked) {
                 muatData(it.layer, function () {
                     isiDataLapisan(it.layer, lyr);
                     if (!map.hasLayer(lyr)) map.addLayer(lyr);
                 });
             } else {
-                if (it.layer === 'layer_PetaPanasKantorBank_3' && lyr._canvas) {
-                    var overlay = map.getPanes().overlayPane;
-                    if (lyr._canvas.parentNode !== overlay) overlay.appendChild(lyr._canvas);
-                }
                 if (map.hasLayer(lyr)) map.removeLayer(lyr);
-                if (it.layer === 'layer_PetaPanasKantorBank_3') hilangkanHeat(lyr);
             }
         });
         saklar.push({ lyr: lyr, sw: sw });
@@ -198,7 +231,10 @@
 
     // Samakan saklar & pilihan dengan keadaan peta sekarang
     function sinkron() {
-        saklar.forEach(function (c) { c.sw.checked = map.hasLayer(c.lyr); });
+        saklar.forEach(function (c) {
+            if (c.lyr === window.layer_PetaPanasKantorBank_3 && heatmapLoading) return;
+            c.sw.checked = map.hasLayer(c.lyr);
+        });
         var aktif = window.ambilBasemap ? window.ambilBasemap() : null;
         radios.forEach(function (r) { r.checked = (r.value === aktif); });
     }
