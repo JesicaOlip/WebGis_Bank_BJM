@@ -59,6 +59,11 @@
     // 4) Dipanggil tombol Reset Peta, klik kecamatan (zoom keluar), dan ketukan kedua pada bank
     window.resetTampilan = function () {
         map.closePopup();
+        if (window.CONFIG && window.CONFIG.layerAwal) {
+            Object.keys(window.CONFIG.layerAwal).forEach(function (nama) {
+                if (window.setLayerState) window.setLayerState(nama, window.CONFIG.layerAwal[nama]);
+            });
+        }
         disentuh = false;
         fitPas(true);
         document.dispatchEvent(new CustomEvent('tampilanreset'));   // zoom.js mendengarkan kabar ini

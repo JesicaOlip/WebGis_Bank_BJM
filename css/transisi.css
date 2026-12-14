@@ -26,6 +26,15 @@
 .transisi-logo { width: 64px; height: 64px; }
 .transisi-nama { font-size: 22px; font-weight: 600; letter-spacing: .14em; }
 .transisi-nama span { color: #e9c46a; }
+.transisi-status {
+    min-height: 18px;
+    margin-top: -4px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .02em;
+    text-align: center;
+    color: rgba(255, 255, 255, .88);
+}
 .transisi-garis { width: 120px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .25); overflow: hidden; }
 .transisi-garis i { display: block; width: 45%; height: 100%; border-radius: 2px; background: #e9c46a; animation: transisi-jalan 1s ease-in-out infinite; }
 @keyframes transisi-jalan { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }

@@ -72,12 +72,32 @@ window.CONFIG = {
 (function () {
     if (!window.map || !window.CONFIG || !CONFIG.layerAwal) return;
 
-    Object.keys(CONFIG.layerAwal).forEach(function (nama) {
+    window.setLayerState = function (nama, aktif) {
         var lyr = window[nama];
         if (!lyr) return;
+        if (aktif) {
+            if (!map.hasLayer(lyr)) map.addLayer(lyr);
+        } else {
+            if (nama === 'layer_PetaPanasKantorBank_3') {
+                if (lyr._canvas) {
+                    var overlay = map.getPanes().overlayPane;
+                    if (lyr._canvas.parentNode !== overlay) overlay.appendChild(lyr._canvas);
+                }
+                if (typeof lyr.setLatLngs === 'function') lyr.setLatLngs([]);
+            }
+            if (map.hasLayer(lyr)) map.removeLayer(lyr);
+            if (nama === 'layer_PetaPanasKantorBank_3') {
+                if (lyr._canvas) {
+                    if (lyr._canvas.parentNode) lyr._canvas.parentNode.removeChild(lyr._canvas);
+                    lyr._canvas = null;
+                }
+            }
+        }
+    };
+
+    Object.keys(CONFIG.layerAwal).forEach(function (nama) {
         var aktif = CONFIG.layerAwal[nama];
-        if (aktif && !map.hasLayer(lyr)) map.addLayer(lyr);
-        if (!aktif && map.hasLayer(lyr)) map.removeLayer(lyr);
+        window.setLayerState(nama, aktif);
     });
 
     // Ukuran titik heatmap

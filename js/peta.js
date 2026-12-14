@@ -367,7 +367,7 @@ var obj3 = {};
         map.createPane('pane_JumlahKantorperKecamatan_1');
         map.getPane('pane_JumlahKantorperKecamatan_1').style.zIndex = 401;
         map.getPane('pane_JumlahKantorperKecamatan_1').style['mix-blend-mode'] = 'normal';
-        var layer_JumlahKantorperKecamatan_1 = new L.geoJson(json_JumlahKantorperKecamatan_1, {
+        var layer_JumlahKantorperKecamatan_1 = new L.geoJson(window.json_JumlahKantorperKecamatan_1 || {type: 'FeatureCollection', features: []}, {
             attribution: '',
             interactive: true,
             dataVar: 'json_JumlahKantorperKecamatan_1',
@@ -487,7 +487,7 @@ var obj3 = {};
         map.createPane('pane_KepadatanKantorperKecamatan_2');
         map.getPane('pane_KepadatanKantorperKecamatan_2').style.zIndex = 402;
         map.getPane('pane_KepadatanKantorperKecamatan_2').style['mix-blend-mode'] = 'normal';
-        var layer_KepadatanKantorperKecamatan_2 = new L.geoJson(json_KepadatanKantorperKecamatan_2, {
+        var layer_KepadatanKantorperKecamatan_2 = new L.geoJson(window.json_KepadatanKantorperKecamatan_2 || {type: 'FeatureCollection', features: []}, {
             attribution: '',
             interactive: true,
             dataVar: 'json_KepadatanKantorperKecamatan_2',
@@ -497,7 +497,6 @@ var obj3 = {};
             style: style_KepadatanKantorperKecamatan_2_0,
         });
         bounds_group.addLayer(layer_KepadatanKantorperKecamatan_2);
-        map.addLayer(layer_KepadatanKantorperKecamatan_2);
         // ===== LAYER 3: Peta Panas / Heatmap =====
         // Popup
         function pop_PetaPanasKantorBank_3(feature, layer) {
@@ -547,7 +546,7 @@ var obj3 = {};
         map.createPane('pane_PetaPanasKantorBank_3');
         map.getPane('pane_PetaPanasKantorBank_3').style.zIndex = 403;
         map.getPane('pane_PetaPanasKantorBank_3').style['mix-blend-mode'] = 'normal';
-        var PetaPanasKantorBank_3_hm = geoJson2heat(json_PetaPanasKantorBank_3,
+        var PetaPanasKantorBank_3_hm = geoJson2heat(window.json_PetaPanasKantorBank_3 || {type: 'FeatureCollection', features: []},
                                       '');
         var layer_PetaPanasKantorBank_3 = new L.heatLayer(PetaPanasKantorBank_3_hm, {
             attribution: '',
@@ -625,7 +624,7 @@ var obj3 = {};
         map.createPane('pane_JangkauanBank25km_4');
         map.getPane('pane_JangkauanBank25km_4').style.zIndex = 404;
         map.getPane('pane_JangkauanBank25km_4').style['mix-blend-mode'] = 'normal';
-        var layer_JangkauanBank25km_4 = new L.geoJson(json_JangkauanBank25km_4, {
+        var layer_JangkauanBank25km_4 = new L.geoJson(window.json_JangkauanBank25km_4 || {type: 'FeatureCollection', features: []}, {
             attribution: '',
             interactive: false,
             dataVar: 'json_JangkauanBank25km_4',
@@ -697,7 +696,7 @@ var obj3 = {};
         map.createPane('pane_AreadiLuarJangkauan_5');
         map.getPane('pane_AreadiLuarJangkauan_5').style.zIndex = 405;
         map.getPane('pane_AreadiLuarJangkauan_5').style['mix-blend-mode'] = 'normal';
-        var layer_AreadiLuarJangkauan_5 = new L.geoJson(json_AreadiLuarJangkauan_5, {
+        var layer_AreadiLuarJangkauan_5 = new L.geoJson(window.json_AreadiLuarJangkauan_5 || {type: 'FeatureCollection', features: []}, {
             attribution: '',
             interactive: false,
             dataVar: 'json_AreadiLuarJangkauan_5',
@@ -842,7 +841,7 @@ var obj3 = {};
         map.createPane('pane_Sungai_6');
         map.getPane('pane_Sungai_6').style.zIndex = 406;
         map.getPane('pane_Sungai_6').style['mix-blend-mode'] = 'normal';
-        var layer_Sungai_6 = new L.geoJson(json_Sungai_6, {
+        var layer_Sungai_6 = new L.geoJson(window.json_Sungai_6 || {type: 'FeatureCollection', features: []}, {
             attribution: '',
             interactive: false,
             dataVar: 'json_Sungai_6',
@@ -852,7 +851,6 @@ var obj3 = {};
             style: style_Sungai_6_0,
         });
         bounds_group.addLayer(layer_Sungai_6);
-        map.addLayer(layer_Sungai_6);
         // ===== LAYER 7: Jalan =====
         // Popup
         function pop_Jalan_7(feature, layer) {
@@ -1159,7 +1157,7 @@ var obj3 = {};
         map.createPane('pane_Jalan_7');
         map.getPane('pane_Jalan_7').style.zIndex = 407;
         map.getPane('pane_Jalan_7').style['mix-blend-mode'] = 'normal';
-        var layer_Jalan_7 = new L.geoJson.multiStyle(json_Jalan_7, {
+        var layer_Jalan_7 = new L.geoJson.multiStyle(window.json_Jalan_7 || {type: 'FeatureCollection', features: []}, {
             attribution: '',
             interactive: false,
             dataVar: 'json_Jalan_7',
@@ -1169,7 +1167,6 @@ var obj3 = {};
             styles: [style_Jalan_7_0,style_Jalan_7_1,]
         });
         bounds_group.addLayer(layer_Jalan_7);
-        map.addLayer(layer_Jalan_7);
         // ===== LAYER 8: Batas Kecamatan =====
         // Popup
         function pop_BatasKecamatan_8(feature, layer) {

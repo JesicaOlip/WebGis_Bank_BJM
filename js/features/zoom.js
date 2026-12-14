@@ -16,8 +16,20 @@
 
     // Terbang ke titik; titik diletakkan agak ke bawah supaya popup di atasnya muat
     function terbang(ll, zoom) {
-        var geser = Math.round(map.getSize().y * 0.28);
-        var pusat = map.unproject(map.project(ll, zoom).subtract([0, geser]), zoom);
+        var ukuran = map.getSize();
+        var geser;
+        var titikPusat;
+        if (window.matchMedia('(max-width: 720px)').matches) {
+            var panel = document.getElementById('wgf-kanan');
+            var tinggiPanel = panel && panel.classList.contains('is-open') ? panel.offsetHeight : 0;
+            var areaTerlihat = Math.max(180, ukuran.y - tinggiPanel);
+            geser = Math.round(Math.min(areaTerlihat * 0.28, ukuran.y * 0.22));
+            titikPusat = map.project(ll, zoom).add([0, geser]);
+        } else {
+            geser = Math.round(ukuran.y * 0.28);
+            titikPusat = map.project(ll, zoom).subtract([0, geser]);
+        }
+        var pusat = map.unproject(titikPusat, zoom);
         map.flyTo(pusat, zoom, { duration: DURASI, animate: !kurangGerak });
     }
 
@@ -30,6 +42,20 @@
         waktuBuka = Date.now();
         terbang(sumber.getLatLng(), Math.max(map.getZoom(), ZOOM_BANK));
     });
+
+    if (window.MutationObserver) {
+        var panel = document.getElementById('wgf-kanan');
+        if (panel) {
+            var timerPanel;
+            new MutationObserver(function () {
+                if (!terpilih || !window.matchMedia('(max-width: 720px)').matches) return;
+                clearTimeout(timerPanel);
+                timerPanel = setTimeout(function () {
+                    terbang(terpilih.getLatLng(), Math.max(map.getZoom(), ZOOM_BANK));
+                }, 180);
+            }).observe(panel, { attributes: true, attributeFilter: ['class', 'style'] });
+        }
+    }
 
     // Ketukan kedua pada bank yang sama -> zoom out ke tampilan awal
     function ketukBank(e) {

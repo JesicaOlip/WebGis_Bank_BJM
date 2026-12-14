@@ -36,6 +36,72 @@
         ] }
     ];
 
+    var DATA_OPSIONAL = {
+        layer_JumlahKantorperKecamatan_1: { file: 'data/JumlahKantorperKecamatan_1.js', json: 'json_JumlahKantorperKecamatan_1' },
+        layer_KepadatanKantorperKecamatan_2: { file: 'data/KepadatanKantorperKecamatan_2.js', json: 'json_KepadatanKantorperKecamatan_2' },
+        layer_PetaPanasKantorBank_3: { file: 'data/PetaPanasKantorBank_3.js', json: 'json_PetaPanasKantorBank_3', heat: true },
+        layer_JangkauanBank25km_4: { file: 'data/JangkauanBank25km_4.js', json: 'json_JangkauanBank25km_4' },
+        layer_AreadiLuarJangkauan_5: { file: 'data/AreadiLuarJangkauan_5.js', json: 'json_AreadiLuarJangkauan_5' },
+        layer_Sungai_6: { file: 'data/Sungai_6.js', json: 'json_Sungai_6' },
+        layer_Jalan_7: { file: 'data/Jalan_7.js', json: 'json_Jalan_7' }
+    };
+    var DATA_LOADED = {};
+    var DATA_LOADING = {};
+
+    function muatData(nama, selesai) {
+        var info = DATA_OPSIONAL[nama];
+        if (!info) { selesai && selesai(); return; }
+        if (DATA_LOADED[nama] || window[info.json]) {
+            DATA_LOADED[nama] = true;
+            selesai && selesai();
+            return;
+        }
+        if (DATA_LOADING[nama]) {
+            DATA_LOADING[nama].push(selesai);
+            return;
+        }
+        DATA_LOADING[nama] = [selesai];
+        var s = document.createElement('script');
+        s.src = info.file;
+        s.async = true;
+        s.onload = function () {
+            DATA_LOADED[nama] = true;
+            var antrean = DATA_LOADING[nama] || [];
+            DATA_LOADING[nama] = null;
+            antrean.forEach(function (cb) { if (cb) cb(); });
+        };
+        s.onerror = function () {
+            DATA_LOADING[nama] = null;
+            if (window.WGF) WGF.ui.toast('Data lapisan tidak dapat dimuat.');
+        };
+        document.body.appendChild(s);
+    }
+
+    function isiDataLapisan(nama, lyr) {
+        var info = DATA_OPSIONAL[nama];
+        if (!info) return;
+        var geojson = window[info.json];
+        if (!geojson) return;
+        if (info.heat) {
+            var data = geojson.features.map(function (feature) {
+                return [feature.geometry.coordinates[1], feature.geometry.coordinates[0], 1];
+            });
+            lyr.setLatLngs(data);
+        } else if (typeof lyr.clearLayers === 'function' && typeof lyr.addData === 'function') {
+            lyr.clearLayers();
+            lyr.addData(geojson);
+        }
+    }
+
+    function hilangkanHeat(lyr) {
+        if (!lyr) return;
+        if (typeof lyr.setLatLngs === 'function') lyr.setLatLngs([]);
+        if (lyr._canvas) {
+            if (lyr._canvas.parentNode) lyr._canvas.parentNode.removeChild(lyr._canvas);
+            lyr._canvas = null;
+        }
+    }
+
     // Kelas gambar pratinjau peta dasar (gambarnya ada di panel-kiri.css, Langkah 3)
     var PRATINJAU = { osm: 'pt-bm-img--osm', satelit: 'pt-bm-img--satelit', polos: 'pt-bm-img--polos' };
 
@@ -51,8 +117,19 @@
         var sw = h('input', { type: 'checkbox', 'class': 'pt-sw', role: 'switch', 'aria-label': it.label });
         sw.checked = map.hasLayer(lyr);
         sw.addEventListener('change', function () {
-            if (sw.checked) { if (!map.hasLayer(lyr)) map.addLayer(lyr); }
-            else if (map.hasLayer(lyr)) map.removeLayer(lyr);
+            if (sw.checked) {
+                muatData(it.layer, function () {
+                    isiDataLapisan(it.layer, lyr);
+                    if (!map.hasLayer(lyr)) map.addLayer(lyr);
+                });
+            } else {
+                if (it.layer === 'layer_PetaPanasKantorBank_3' && lyr._canvas) {
+                    var overlay = map.getPanes().overlayPane;
+                    if (lyr._canvas.parentNode !== overlay) overlay.appendChild(lyr._canvas);
+                }
+                if (map.hasLayer(lyr)) map.removeLayer(lyr);
+                if (it.layer === 'layer_PetaPanasKantorBank_3') hilangkanHeat(lyr);
+            }
         });
         saklar.push({ lyr: lyr, sw: sw });
         var kotakIkon = it.logo
@@ -110,8 +187,11 @@
         Object.keys(awal).forEach(function (nama) {
             var lyr = window[nama];
             if (!lyr) return;
-            if (awal[nama] && !map.hasLayer(lyr)) map.addLayer(lyr);
-            if (!awal[nama] && map.hasLayer(lyr)) map.removeLayer(lyr);
+            if (window.setLayerState) window.setLayerState(nama, awal[nama]);
+            else {
+                if (awal[nama] && !map.hasLayer(lyr)) map.addLayer(lyr);
+                if (!awal[nama] && map.hasLayer(lyr)) map.removeLayer(lyr);
+            }
         });
         sinkron();
     }

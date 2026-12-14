@@ -23,7 +23,9 @@
         var el = document.createElement('div');
         el.className = 'transisi' + (dariAtas ? ' transisi--atas' : '');
         el.setAttribute('aria-hidden', 'true');
-        el.innerHTML = LOGO + '<div class="transisi-nama">PARAK<span>BANK</span></div><div class="transisi-garis"><i></i></div>';
+        el.innerHTML = LOGO + '<div class="transisi-nama">PARAK<span>BANK</span></div>' +
+            '<div class="transisi-status" role="status" aria-live="polite">Menyiapkan peta…</div>' +
+            '<div class="transisi-garis" aria-hidden="true"><i></i></div>';
         document.body.appendChild(el);
         return el;
     }
@@ -62,12 +64,23 @@
             layarMasuk.classList.add(arahMasuk === 'peta' ? 'is-keluar-atas' : 'is-keluar-bawah');
             setTimeout(function () { if (layarMasuk && layarMasuk.parentNode) layarMasuk.parentNode.removeChild(layarMasuk); }, DURASI + 150);
         };
-        // tunggu sampai halaman siap, tapi jangan lebih dari 8 detik
+        // Tunggu komponen peta siap; tetap ada batas waktu untuk koneksi lambat.
+        var status = layarMasuk.querySelector('.transisi-status');
+        var siapPeta = function () {
+            if (status) status.textContent = 'Peta siap digunakan';
+            setTimeout(keluar, TAHAN);
+        };
         requestAnimationFrame(function () { requestAnimationFrame(function () {
-            // cukup tunggu script selesai jalan (bukan semua gambar/ubin peta), supaya cepat
-            if (document.readyState !== 'loading') setTimeout(keluar, TAHAN);
-            else document.addEventListener('DOMContentLoaded', function () { setTimeout(keluar, TAHAN); });
-            setTimeout(keluar, 8000);   // EDIT: batas tunggu maksimal (ms)
+            if (arahMasuk === 'peta') {
+                if (window.map && typeof window.map.whenReady === 'function') window.map.whenReady(siapPeta);
+                else if (document.readyState !== 'loading') setTimeout(siapPeta, TAHAN);
+                else document.addEventListener('DOMContentLoaded', function () { setTimeout(siapPeta, TAHAN); });
+            } else if (document.readyState !== 'loading') {
+                setTimeout(keluar, TAHAN);
+            } else {
+                document.addEventListener('DOMContentLoaded', function () { setTimeout(keluar, TAHAN); });
+            }
+            setTimeout(keluar, 8000);
         }); });
     } else {
         bersihkanPenutup();
