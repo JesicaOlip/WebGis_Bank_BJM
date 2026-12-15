@@ -1,85 +1,133 @@
-# PARAKBANK: Peta Kantor Bank Banjarmasin
+# 🏦 PARAK BANK
 
-Sistem Informasi Pemetaan Perbankan: **Sebaran Kantor Bank di Kota Banjarmasin**.
+**Peta dan Analisis Spasial Sebaran Kantor Bank di Kota Banjarmasin**
 
-Project mata kuliah **Geoinformatika**, Program Studi Teknologi Informasi, Fakultas Teknik, Universitas Lambung Mangkurat (2026).
+WebGIS untuk mengenali pola persebaran, kepadatan, dan jangkauan potensial layanan perbankan.
 
-- **Dosen pengampu:** Erika Maulidya, S.Kom., M.Kom
-- **Disusun oleh (Kelompok 4):** Farissa (NIM 2510817120016) dan Jesica Olivia Putri (NIM 2510817120018)
+🌐 **Akses website:** [parakbank.github.io](https://parakbank.github.io/)
 
-## Deskripsi
+---
 
-WebGIS ini memetakan **62 kantor bank umum** (KCU, KCP, dan Unit) di lima kecamatan Kota Banjarmasin (Utara, Tengah, Timur, Selatan, Barat). Inklusi keuangan belum tentu berarti akses perbankan yang merata, sehingga peta ini menunjukkan sebaran, kepadatan, dan jangkauan layanan kantor bank per kecamatan. Tujuannya membantu masyarakat menemukan kantor bank terdekat dan membantu melihat wilayah yang belum terlayani. Data diolah di QGIS (termasuk analisis jangkauan layanan 2,5 km), lalu dipublikasikan sebagai peta web interaktif.
+## 📍 Latar Belakang
 
-## Fitur
+Keberadaan kantor bank di suatu kota belum tentu mencerminkan pemerataan akses layanan perbankan. Konsentrasi kantor bank pada wilayah tertentu berpotensi menimbulkan perbedaan akses antarkecamatan.
 
-- **Halaman Beranda** berisi ringkasan data, grafik distribusi kantor per kecamatan, peringkat kepadatan, dan profil tim.
-- **Peta interaktif** dengan peta dasar OpenStreetMap atau citra satelit, mode terang dan gelap, serta rotasi peta dengan kompas penunjuk utara.
-- Titik kantor bank dibedakan menurut kelompok **BUMN, Swasta, dan BPD**, dengan klaster titik saat peta di-zoom out.
-- **Panel kiri** dengan tab **Peta** (nyalakan atau matikan layer), **Filter** (jenis bank, jenis kantor, kecamatan), dan **Daftar** (pencarian bank, kecamatan, atau alamat, dengan pengurutan).
-- **Panel kanan** dengan tab **Info** (detail titik bank, info kecamatan, legenda), **Analisis**, dan **Grafik**.
-- **Bank terdekat**: cari 5 kantor bank terdekat dari lokasi pengguna (GPS atau dipilih di peta), lengkap dengan rute jalan.
-- **Cek jangkauan 2,5 km**: klik titik di peta untuk melihat apakah ada kantor bank dalam radius 2,5 km dan berapa jumlahnya.
-- Layer tematik: kepadatan kantor per kecamatan, peta panas (heatmap), area jangkauan layanan, dan area di luar jangkauan.
-- Popup informasi kantor bank dengan foto, jam operasional, dan tautan ke Google Maps.
-- Animasi perpindahan halaman antara Beranda dan Peta.
+PARAK BANK dikembangkan sebagai proyek akhir mata kuliah Geoinformatika untuk menyajikan informasi spasial mengenai lokasi, distribusi, kepadatan, dan jangkauan potensial kantor bank di Kota Banjarmasin. Sistem ini juga membantu pengguna mencari kantor bank terdekat melalui peta interaktif.
 
-## Struktur Repository
+## 📊 Cakupan Data
 
-```
-parakbank/
-├── index.html          # Halaman Beranda (halaman pertama yang dibuka)
-├── peta.html           # Halaman Peta (WebGIS, Leaflet)
-├── css/                # Gaya halaman (variabel warna, beranda, panel, popup, mode gelap, dll.)
-├── js/
-│   ├── peta.js         # Logika peta hasil ekspor qgis2web
-│   ├── config.js       # Pengaturan peta
-│   ├── app.js
-│   └── features/       # Fitur kustom (sidebar, filter, analisis, grafik, cluster, rotasi, transisi, dll.)
-├── data/               # Data layer GeoJSON hasil ekspor qgis2web (bank, kecamatan, jangkauan, jalan, sungai)
-├── images/             # Foto dan gambar halaman Beranda
-├── markers/            # Ikon titik bank (BUMN, Swasta, BPD)
-├── legend/             # Gambar legenda layer
-└── webfonts/           # Font ikon (Font Awesome)
-```
+| Indikator | Cakupan |
+| --- | ---: |
+| Kantor bank | 62 |
+| Kecamatan | 5 |
+| Kelompok bank | 3 (BUMN, Swasta, BPD) |
+| Jenis kantor | KCU, KCP, Unit |
+| Radius analisis buffer | 2,5 km |
 
-## Data
+### Distribusi kantor bank
 
-Layer yang digunakan dalam peta:
-
-| Layer | Keterangan |
-|---|---|
-| Bank BUMN, Bank Swasta, Bank BPD | Titik 62 kantor bank menurut kelompok bank |
-| Wilayah Kecamatan, Batas Kecamatan | Poligon dan garis batas lima kecamatan |
-| Jumlah Kantor per Kecamatan | Jumlah KCU, KCP, dan Unit per kecamatan |
-| Kepadatan Kantor per Kecamatan | Jumlah kantor per km² |
-| Peta Panas Kantor Bank | Heatmap kepadatan titik kantor bank |
-| Jangkauan Bank 2,5 km | Area layanan radius 2,5 km di sekitar tiap kantor |
-| Area di Luar Jangkauan | Wilayah yang tidak masuk radius 2,5 km |
-| Jalan, Sungai | Pendukung konteks wilayah |
-
-Jumlah kantor bank per kecamatan:
-
-| Kecamatan | KCU | KCP | Unit | Total | Kantor per km² |
-|---|---|---|---|---|---|
+| Kecamatan | KCU | KCP | Unit | Total | Kantor/km² |
+| --- | ---: | ---: | ---: | ---: | ---: |
 | Banjarmasin Tengah | 20 | 9 | 3 | 32 | 4,80 |
 | Banjarmasin Timur | 3 | 6 | 2 | 11 | 0,65 |
 | Banjarmasin Utara | 0 | 7 | 3 | 10 | 0,43 |
 | Banjarmasin Barat | 1 | 0 | 5 | 6 | 0,46 |
 | Banjarmasin Selatan | 0 | 0 | 3 | 3 | 0,08 |
-| **Total** | **24** | **22** | **16** | **62** | |
+| **Total** | **24** | **22** | **16** | **62** | — |
 
-**Sumber data:** Google Maps (lokasi kantor bank), diverifikasi dengan situs resmi bank dan OJK; Badan Pusat Statistik (batas wilayah kecamatan); OpenStreetMap (jalan, sungai, dan peta dasar).
+### Sumber data
 
-**Catatan:** data bersifat statis. Alamat, jam operasional, dan lokasi kantor bisa berubah sewaktu-waktu, jadi sebaiknya hubungi bank terlebih dahulu sebelum berkunjung.
+- Google Maps: lokasi kantor bank, dengan verifikasi melalui situs resmi bank dan OJK.
+- Badan Pusat Statistik (BPS): data batas wilayah kecamatan.
+- OpenStreetMap: jaringan jalan, sungai, dan peta dasar.
 
-## Pengolahan Data
+## 🧭 Eksplorasi WebGIS
 
-Seluruh pengolahan spasial dilakukan di QGIS, lalu peta dikembangkan lebih lanjut dengan kode kustom. Alurnya:
+| Fitur | Fungsi |
+| --- | --- |
+| Beranda | Ringkasan data, grafik distribusi, peringkat kepadatan, dan profil tim. |
+| Peta interaktif | Peta dasar jalan atau satelit, rotasi, kompas, serta mode terang dan gelap. |
+| Layer control | Mengatur visibilitas layer tematik dan titik kantor bank. |
+| Filter dan pencarian | Menelusuri bank berdasarkan nama, alamat, kecamatan, kelompok bank, dan jenis kantor. |
+| Marker dan klaster | Membedakan kelompok bank serta mengelompokkan titik pada skala peta tertentu. |
+| Informasi kantor | Menampilkan detail lokasi, foto, jam operasional, dan tautan Google Maps. |
+| Bank terdekat | Menampilkan lima kantor bank terdekat berdasarkan GPS atau titik pilihan, beserta rute jalan. |
+| Cek jangkauan | Memeriksa keberadaan dan jumlah kantor bank dalam radius 2,5 km dari titik pilihan. |
+| Panel analisis dan grafik | Menampilkan informasi kecamatan, legenda, hasil analisis, dan grafik. |
 
-1. **Pengumpulan data:** titik kantor bank beserta nama, jenis bank (BUMN, Swasta, BPD), jenis kantor (KCU, KCP, Unit), alamat, kecamatan, dan koordinat.
-2. **Pengolahan spasial (QGIS):** membuat layer titik, menghitung jumlah dan kepadatan kantor per kecamatan, membuat area jangkauan radius 2,5 km di sekitar tiap kantor, menentukan area di luar jangkauan, dan membuat peta panas.
-3. **Simbologi:** mengatur warna dan ikon titik menurut kelompok bank, serta warna poligon kecamatan berdasarkan jumlah dan kepadatan kantor.
-4. **Ekspor:** mengekspor peta dengan plugin **qgis2web** menjadi proyek Leaflet.
-5. **Pengembangan web:** menambahkan halaman Beranda, panel kiri dan kanan, filter, pencarian, analisis bank terdekat dan jangkauan, grafik, rotasi peta, serta mode terang dan gelap dengan HTML, CSS, dan JavaScript di Visual Studio Code.
-6. **Publikasi:** mengunggah proyek dan menayangkannya sebagai situs statis di Vercel.
+## 🗺️ Analisis Spasial
+
+- **Distribusi:** mengidentifikasi jumlah dan pola persebaran kantor bank per kecamatan.
+- **Kepadatan:** menghitung jumlah kantor bank per kilometer persegi.
+- **Buffer:** memetakan jangkauan potensial radius 2,5 km dan wilayah di luar jangkauan tersebut.
+- **Heatmap:** memvisualisasikan konsentrasi titik kantor bank.
+
+Layer pendukung meliputi batas dan wilayah kecamatan, titik bank menurut kelompok, jumlah dan kepadatan kantor, jaringan jalan, serta sungai.
+
+## 💡 Temuan Utama
+
+Sebanyak **51,61% (32 dari 62 kantor bank)** terkonsentrasi di Kecamatan Banjarmasin Tengah, dengan kepadatan 4,80 kantor/km². Sebaliknya, Banjarmasin Selatan memiliki tiga kantor bank dengan kepadatan 0,08 kantor/km².
+
+Temuan tersebut menunjukkan adanya perbedaan distribusi spasial kantor bank antarkecamatan. Analisis buffer dan heatmap melengkapi informasi tersebut dengan gambaran cakupan potensial dan konsentrasi layanan.
+
+## ⚙️ Proses Pengembangan
+
+1. **Inventarisasi data** — Mengumpulkan koordinat, nama, alamat, kelompok bank, jenis kantor, dan kecamatan.
+2. **Pengolahan QGIS** — Membentuk layer spasial, menghitung distribusi dan kepadatan, serta melakukan analisis buffer dan heatmap.
+3. **Kartografi** — Mengatur simbologi, klasifikasi, dan visualisasi peta tematik.
+4. **Ekspor peta** — Menggunakan plugin qgis2web untuk menghasilkan peta berbasis Leaflet.
+5. **Pengembangan antarmuka** — Menambahkan beranda, panel, filter, grafik, pencarian, analisis interaktif, serta animasi transisi halaman.
+6. **Publikasi** — Menyediakan akses WebGIS melalui GitHub Pages.
+
+## 🛠️ Teknologi
+
+| Teknologi | Penggunaan |
+| --- | --- |
+| QGIS & qgis2web | Pengolahan data spasial dan ekspor peta |
+| Leaflet.js | Visualisasi peta interaktif |
+| HTML, CSS, JavaScript | Pengembangan antarmuka dan fitur web |
+| GeoJSON | Representasi data spasial |
+| OpenStreetMap | Peta dasar dan konteks wilayah |
+| Visual Studio Code | Pengembangan kode |
+| GitHub Pages | Publikasi website |
+
+## 📁 Struktur Repository
+
+```text
+parakbank/
+├── index.html       # Halaman beranda
+├── peta.html        # Halaman peta interaktif
+├── css/             # Gaya dan tampilan antarmuka
+├── js/
+│   ├── peta.js      # Logika peta hasil ekspor qgis2web
+│   ├── config.js    # Konfigurasi peta
+│   ├── app.js      # Logika aplikasi
+│   └── features/   # Modul fitur interaktif
+├── data/            # Data layer spasial
+├── images/          # Aset gambar website
+├── markers/         # Ikon titik kantor bank
+├── legend/          # Aset legenda
+└── webfonts/        # Font ikon
+```
+
+## ▶️ Cara Menggunakan
+
+Buka [website PARAK BANK](https://parakbank.github.io/), masuk ke halaman peta, kemudian pilih layer, filter, atau fitur analisis sesuai kebutuhan.
+
+Untuk menjalankan proyek secara lokal, unduh repository, buka folder proyek di Visual Studio Code, lalu jalankan `index.html` menggunakan server lokal seperti Live Server.
+
+
+## 🎓 Tim Pengembang
+
+**Kelompok 4 — Geoinformatika (2026)**
+
+- Farissa
+- Jesica Olivia Putri
+
+**Dosen pengampu:** Erika Maulidya, S.Kom., M.Kom.
+
+Program Studi Teknologi Informasi · Fakultas Teknik · Universitas Lambung Mangkurat
+
+---
+
+*PARAK BANK 
